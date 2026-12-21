@@ -20,5 +20,20 @@ with sync_playwright() as pw:
         const r=await runMatching(bank,ledger,configDefaults,new AbortController().signal,s=>times[s]=Math.round(performance.now()-start))
         clearInterval(timer);sample()
         if(r.exact.length!==n)throw Error('count')
+        const {totals}=await import('/src/features/reconciliation/reporting/report.ts')
+        const {movements,compareBalances}=await import('/src/features/reconciliation/review/balances.ts')
+        const expected=BigInt(n)*(BigInt(n)+1n)/2n
+        const controls=new Map(totals({result:r}))
+        if(controls.size!==4)throw Error('unexpected subtotal')
+        for(const side of ['bank','ledger']){
+          for(const label of ['eligible','matched']){
+            if(controls.get(side+' '+label+' / NPR / inflow')!==String(expected))throw Error('incorrect report total')
+          }
+          const {groups,unresolved,empty}=movements(r.input[side].data)
+          const g=groups.get('NPR')
+          if(unresolved||empty||groups.size!==1||g.count!==n||g.outgoing!==0n||
+             compareBalances('7',String(expected+7n),g.incoming)?.difference!==0n)throw Error('incorrect closing balance')
+        }
+        times.verifiedPerSide=String(expected)
         return {times,total:Math.round(last-start),ticks,gap,peak}
         }""",n),flush=True)

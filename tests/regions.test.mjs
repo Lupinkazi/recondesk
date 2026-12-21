@@ -39,3 +39,13 @@ test('portable v1 profiles round trip without accepting signs or fallback curren
   for (const change of [{version:2},{profile:'constructor'},{currency:'XYZ'},{delimiter:'unknown'},{accepted:true},{name:null},{format:'auto'},{encoding:'ANSI'}])
     assert.throws(()=>parseProfile(JSON.stringify({...split,...change})))
 })
+
+test('Nepali candidate stays outside runtime and matches the reviewed English key set', async () => {
+  const {readFileSync} = await import('node:fs')
+  const candidate = JSON.parse(readFileSync(new URL('../docs/ne.review.json',import.meta.url),'utf8'))
+  assert.equal(candidate.status,'draft')
+  assert.deepEqual(Object.keys(candidate.messages).sort(),Object.keys(messages()).sort())
+  assert.ok(Object.values(candidate.messages).every(value=>value.trim()))
+  for(const locale of [candidate.locale,'ne-NP','constructor','__proto__','unknown'])
+    assert.equal(messages(locale),messages())
+})
