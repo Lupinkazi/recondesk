@@ -1,0 +1,20 @@
+# Release gate register — 2026-12-21
+
+**Technical NO-GO. Commercial NO-GO.** Supplements [Block 14](FINAL_PRODUCTION_READINESS_REPORT.md), not a waiver. No release, remote migration or live checkout.
+
+## Phase A — Windows local baseline
+
+Clean main, only branch and one commit: 0fb480bd46c2349674d49df67450b1651f3e8b50. Work branch feature/recondesk-global-evolution. Local configuration copied outside Git before validation. No private environment file found. Node 24.21.0 pinned; npm 11.12.1 matches prior evidence, not pinned in package.json. Lock v3.
+
+Workspace npm ci failed EPERM unlinking the loaded Lightning CSS native module. Disregard subsequent partial-install results. Fresh git archive of the exact commit: npm ci passed (321 added); restored missing workspace dependencies from that install. Forced tsc 7.30 s, ESLint 11.78 s, npm test 72/72 (4.44 s runner), production build 11.74 s passed. Historical 70-test result is not the current count. Entry JS 398,038 bytes, parser worker 968,603, workbook chunk 931,954, raw WASM 39,362,651. node scripts/package.mjs --pages passed on disposable output.
+
+Synthetic tests/import-benchmark.mjs, single sample milliseconds (CSV / XLSX / both normalizations): 1k 12/169/56; 10k 50/316/214; 100k 197/3025/1843. Prior 100k 266/3473/2715; not a controlled speedup. [Prior measurements](PERFORMANCE_AUDIT.md) show 1084.7 ms review gap and 23.5 s save; page heap excludes worker and WASM memory.
+
+Local tests/stage.py + RECON_BROWSER=chromium RECON_JOURNEY=1 AXE_PATH pointing to isolated axe-core, python -B tests/archive_browser.py: Chromium 156.0.8078.4 passed mapping through draft/finalized/reopened exports, backup, clean restore, read-only revision, privacy and responsive checks. Eleven axe runs returned no violations. No discrepancy observed; not independent certification of every total.
+
+## Open gates
+
+- B: npm audit five moderate, zero high/critical; glob via archiver-utils, zip-stream, archiver and ExcelJS. Filesystem ignore operation not identified in browser buffer path. No waiver or incompatible major override. CycloneDX generated and parsed (312 components). Review embedded code and notices. Bound actual expansion and ExcelJS allocation before untrusted XLSX.
+- G: no designated isolated hosting or D1 credentials. Require staged CSP evidence before enforcement, A/B rollback, offline tests, actual Safari, physical Android/iOS, screen reader, touch, zoom and keyboard review. Other desktop channels have historical evidence only.
+- H: seller, Nepal payout, sandbox catalog, signed transactions, reversals and real mail unverified. Keep PADDLE_LIVE and public checkout disabled. Preserve named-user USD 39/99 once, two/three browsers, perpetual eligible v1 and 12 months of updates.
+- I: verify entity, contact, source rights, privacy obligations, draft policies, counsel and release authorization. Public Git visibility is not a licence.
