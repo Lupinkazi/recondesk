@@ -186,3 +186,23 @@ test('monthly advisory requires consecutive dates and unchanged group totals acr
   assert.match(checks[1].explanation,/bank row 2, 2025-12-10/)
   assert.ok(checks.every(c=>c.approval==='Unapproved'))
 })
+
+test('partial receipts and possible fees stay unapproved and isolated by currency', async () => {
+  const { settlementChecks, settlementSuggestions } = await import('../src/features/reconciliation/matching/settlements.ts')
+  const bank = await prepare(data('b', [
+    { value: '97.50' }, { value: '20', currencyCode: 'EUR' }, { value: '30.10', currencyCode: 'EUR' },
+  ]))
+  const ledger = await prepare(data('l', [
+    { value: '100' }, { value: '25.05', currencyCode: 'EUR' },
+  ]))
+  const result = results({ bank, ledger, config: configDefaults }, [])
+  const before = structuredClone(result)
+  const checks = settlementChecks(result)
+  assert.deepEqual(checks.map(x => [x.bank[0].row.currencyCode, x.value, x.ledgerValue, x.residual, x.larger]), [
+    ['USD', '97.50', '100.00', '2.50', 'Ledger'],
+    ['EUR', '50.10', '25.05', '25.05', 'Bank'],
+  ])
+  assert.ok(checks.every(x => !x.exact && x.approval === 'Unapproved'))
+  assert.deepEqual(settlementSuggestions(result), [])
+  assert.deepEqual(result, before)
+})
