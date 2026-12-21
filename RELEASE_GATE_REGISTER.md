@@ -62,3 +62,7 @@ Backup initiation metadata now survives route changes and clears at lock. Recent
 ## C follow-up — repeatable isolated output
 
 Standalone builds accept repeat generation while rejecting unexpected private files without deletion. Preview and configured-origin tests, forced types, lint, 81/81 tests, production build, local Pages verifier, 19 public axe scans, 12 Chromium archive axe scans and full restore journey passed. Both audits clean; npm ls --all passed and npm audit signatures verified 321 registry signatures and 99 attestations.
+
+## I — local assessment complete; release BLOCKED
+
+Clean Git export at f112f35 plus report drafts: npm ci, forced types, lint, 81/81 tests, both builds, 19 site axe scans, Chromium import recovery, Pages packaging and Worker simulation passed. Technical and commercial gates remain NO-GO. See the final readiness report for unmet product scope, rollback, evidence and external requirements.

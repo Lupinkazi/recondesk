@@ -8,3 +8,9 @@ Use a disposable profile and synthetic data until release approval. Start on Ove
 5. [Activation](LICENCE_ACTIVATION_GUIDE.md) and [troubleshooting](TROUBLESHOOTING.md).
 
 ![Review with synthetic data](screenshots/review-1440.png)
+
+## Global evolution checkpoint
+
+The local site preview includes sample files under Documentation. On the workspace Overview, unlock to see recent saved revisions. Use Reconciliations to search names and filter latest saved status, client and UTC dates. The Review Queue counts outstanding items, including groups; it is not a monetary balance. A backup download indicator is not proof of recovery.
+
+Regional presets set a Gregorian date order and grouping example. Review the original file, choose direction and explicitly confirm any fallback currency. In matching, Preview grouped settlements compares complete reference groups on one day. Inspect source rows independently. Suggestions never change balances or approve matches.
