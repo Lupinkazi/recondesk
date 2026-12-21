@@ -13,4 +13,6 @@ In Export Center generate the PDF summary, detailed Excel workbook or individual
 
 ## International staging checkpoint — 2026-12-21
 
-Preview grouped settlements compares unmatched magnitudes on both sides. Export Settlement checks from review for unapproved evidence. A residual does not prove a fee. Use Reports → Revision history for saved generation metadata, not file recovery. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).
+Preview grouped settlements compares unmatched magnitudes on both sides. Export Settlement checks from review for unapproved evidence. Neither an exact split nor a partial payment is posted or approved by ReconDesk. A residual does not prove a fee. Compare each currency separately with the original rows and settlement statement. Obtain explicit reviewer approval outside ReconDesk before recording any allocation, fee or outstanding balance in the authoritative ledger. Finalizing a reconciliation does not approve suggestions.
+
+Use Reports → Revision history for saved generation metadata, not file recovery. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

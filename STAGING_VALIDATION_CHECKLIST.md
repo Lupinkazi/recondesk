@@ -2,6 +2,16 @@
 
 Record operator, UTC time, browser/OS, artifact hash, deployment IDs, expected/actual and redacted evidence per step. Any failed or unknown control blocks promotion.
 
+## Before any hosted change
+
+- [ ] Owner names the release operator, Cloudflare account, scoped token custodian, approved testers, protected HTTPS origins, change window and rollback authority. Obtain separate approval for provisioning, remote migrations and publishing. No DNS or live payment authorization implied.
+- [ ] Follow [setup](STAGING_SETUP.md) only. Reserve dedicated Pages project `recondesk-international-stage` (branch `staging`), Worker `recondesk-sandbox` and fresh D1 `licensing-sandbox`. Verify sandbox DB UUID, binding, migration hash, environment, cron and Access rules for **all** aliases before exposing any build.
+- [ ] Check [bindings](ENVIRONMENT_VARIABLES.md) against the sandbox inventory. Owner supplies isolated API, signing custody, verified sender and test recipients. Include separate Paddle sandbox products, prices, restricted key, webhook and isolated checkout origin only for authorized sandbox exercises. Keep checkout off otherwise. No live bindings or test edition.
+- [ ] Require a real staging API origin and matching public key map. Reject local trial builds (no API), placeholder origins, test keys, private keys, debug endpoints and source maps. Confirm version, commit, noindex, CSP and asset hashes. Build cleanly, package once with `--pages`, run `node scripts/verify-pages.mjs` and preserve signed-off SHA256SUMS and the exact package. Never publish local smoke artifacts.
+- [ ] Prepare synthetic CSV/XLSX, malformed and multilingual fixtures, independent expected financial totals and a disposable encrypted backup. Save prior Pages and Worker IDs, D1 recovery point and [recovery plan](DISASTER_RECOVERY_PLAN.md). For first deployment without a fallback, plan to close access.
+
+## After authorized staging publication
+
 - [ ] Check every hostname including immutable URLs with no cookies. Require valid TLS, expected DNS ownership, and denial or Access challenge, never an app shell. Do not follow redirects blindly. Repeat for each alias.
 ```powershell
 $origin = Read-Host 'Protected HTTPS staging origin'
