@@ -50,3 +50,7 @@ whole-reference-v1 explicitly opted-in suggestions compare one unmatched row aga
 ## G — local preparation; remote BLOCKED
 
 Added manifest and app icons, offline warning, asset cache guards, packaging verifier, private-reporting guidance and CI workflow. Untracked four generated Python caches. Types, lint, 80/80 tests, build, import, archive with 12 axe checks, packaged Worker simulation and configured synthetic licensing browser passed. Offline reload and failed refresh preserved access; manifest/icons cached without eager DuckDB. Hosted CI has not run. No approved staging identities, DNS, D1, edge metrics, device matrix or rollback pair; CSP stays Report-Only at HTTP layer.
+
+## H — commercial preparation; external verification BLOCKED
+
+Scoped sandbox destination validation passed negative fixtures. Forced types, lint, 81/81 tests, build, Pages verification, Chromium normalization and synthetic activation/offline/recovery passed. Revoked and suspended synthetic grants each passed draft, finalized and reopened exports, encrypted backup, historical restore, privacy and 12 axe scans. No provider contact, real mail, merchant approval or public checkout. See commercial register.

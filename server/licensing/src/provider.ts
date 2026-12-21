@@ -176,18 +176,23 @@ export function paddle(e: Env): PaymentProviderAdapter<Transaction> {
     email,
     async checkout(edition) {
       const { price } = catalog(edition)
+      const target = new URL(e.CHECKOUT_URL)
       requireValid(
-        match(await api<Price>('prices/' + price)) === edition &&
-          new URL(e.CHECKOUT_URL).protocol === 'https:' &&
-          new URL(e.CHECKOUT_URL).origin !== e.APP_ORIGIN,
+        target.protocol === 'https:' &&
+          !target.username && !target.password && !target.hash && !target.search &&
+          target.origin !== new URL(e.APP_ORIGIN).origin,
       )
+      requireValid(match(await api<Price>('prices/' + price)) === edition)
       const t = await api<Transaction>('transactions', {
         items: [{ price_id: price, quantity: 1 }],
         checkout: { url: e.CHECKOUT_URL },
       })
       const url = new URL(t.checkout.url)
       requireValid(
-        url.origin === new URL(e.CHECKOUT_URL).origin &&
+        url.origin === target.origin && url.pathname === target.pathname &&
+          !url.username && !url.password && !url.hash &&
+          /^txn_[a-z0-9]+$/.test(t.id) &&
+          url.searchParams.getAll('_ptxn').length === 1 &&
           url.searchParams.get('_ptxn') === t.id,
       )
       return url.href

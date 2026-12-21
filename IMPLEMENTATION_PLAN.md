@@ -21,3 +21,4 @@ D — workspace checkpoint: see release register for validated scope and outstan
 E — regional starting points: see release register for validated scope and outstanding work.
 F — advisory settlement checkpoint: see release register for validated scope and outstanding work.
 G — local preparation; remote BLOCKED: see release register for validated scope and outstanding work.
+H — commercial preparation; external verification BLOCKED: see release register for validated scope and outstanding work.

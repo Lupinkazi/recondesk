@@ -342,3 +342,26 @@ suite(
     assert.ok((await call('recover', { email: 'unknown@example.org' })).id)
   },
 )
+
+suite('sandbox checkout rejects unsafe destinations before creating a transaction', async ({ env, call, mails }) => {
+  const original = global.fetch
+  let requests = 0
+  global.fetch = async (...args) => { requests++; return original(...args) }
+  try {
+    env.APP_ORIGIN = 'https://workspace.example.org'
+    for (const url of ['https://workspace.example.org/pay', 'http://pay.example.org/',
+      'https://user@pay.example.org/', 'https://pay.example.org/?_ptxn=txn_other', 'https://pay.example.org/#fragment']) {
+      env.CHECKOUT_URL = url
+      assert.ok((await call('checkout', { edition:'Personal' })).error)
+    }
+    assert.equal(requests,0)
+    env.CHECKOUT_URL = 'https://pay.example.org/checkout'
+    for (const suffix of ['/wrong?_ptxn=txn_example','/checkout?_ptxn=txn_example&_ptxn=txn_other','/checkout?_ptxn=txn_other']) {
+      global.fetch = async (url,options) => url.endsWith('/transactions')
+        ? Response.json({data:{ id:'txn_example',checkout:{url:'https://pay.example.org'+suffix} }})
+        : original(url,options)
+      assert.ok((await call('checkout', { edition:'Personal' })).error)
+    }
+    assert.equal(mails.length,0)
+  } finally { global.fetch = original }
+})
