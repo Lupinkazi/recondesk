@@ -4,6 +4,12 @@ ReconDesk is a local-first workspace for professional financial reconciliation. 
 
 **1.0.0-rc.1 — internal preview.** [Release decision](FINAL_PRODUCTION_READINESS_REPORT.md) · [User guide](USER_GUIDE.md) · [Deployment](DEPLOYMENT_GUIDE.md) · [Rollback](ROLLBACK_RUNBOOK.md). The product overview is served at /product.html. Live checkout is disabled.
 
+[Architecture and data flow](ARCHITECTURE.md) · [Current release gates](RELEASE_GATE_REGISTER.md) · [Security reports](SECURITY.md) · [Roadmap](GLOBAL_PRODUCT_ROADMAP.md)
+
+![Synthetic review workspace](public/review.png)
+
+The product site and the private workspace are separate distributions. Run npm run build:site in a clean checkout for a standalone noindex preview. No public demo URL or sales channel is approved. Never publish the unrestricted workspace build.
+
 ## Technology stack
 
 - React and TypeScript

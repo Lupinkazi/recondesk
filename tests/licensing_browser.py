@@ -40,9 +40,14 @@ with sync_playwright() as pw:
     assert page.evaluate('''async () => {
       const keys = await caches.keys()
       const shell = keys.find(k=>k.startsWith('rd-shell-'))
-      return !!shell && !(await (await caches.open(shell)).keys()).some(r=>r.url.endsWith('.wasm') || r.url.includes('duckdb-'))
+      if (!shell) return false
+      const cache = await caches.open(shell)
+      for (const asset of ['/manifest.webmanifest','/icon-192.png','/icon-512.png'])
+        if (!await cache.match(asset)) return false
+      return !(await cache.keys()).some(r=>r.url.endsWith('.wasm') || r.url.includes('duckdb-'))
     }''')
     page.context.set_offline(True)
+    expect(page.get_by_text('Offline. Matching requires',exact=False)).to_be_visible()
     page.reload(wait_until='networkidle')
     verified()
     click('Devices')

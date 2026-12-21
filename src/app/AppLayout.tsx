@@ -55,6 +55,16 @@ function AppSidebar({ page, close }: SidebarProps) {
 
 export default function AppLayout({ page: initialPage }: { page: Page }) {
   const [page, setPage] = useState(initialPage)
+  const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    const sync = () => setOnline(navigator.onLine)
+    window.addEventListener('online', sync)
+    window.addEventListener('offline', sync)
+    return () => {
+      window.removeEventListener('online', sync)
+      window.removeEventListener('offline', sync)
+    }
+  }, [])
   const [openedRevision, resetWorkspace] = useState(0)
   const bank = useFileImport('bank-statement')
   const ledger = useFileImport('accounting-ledger')
@@ -144,6 +154,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
           <span className="local-status">Local-first</span>
         </header>
         <main tabIndex={-1}>
+          {!online && <p role="alert">Offline. Matching requires cached database files. Reconnect if a tool cannot load.</p>}
           {page==='license'?<Licensing/>:<>
           {page !== 'overview' && page !== 'new' && <h1 className="page-title">{pages[page].title}</h1>}
           <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />

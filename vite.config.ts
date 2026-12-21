@@ -132,6 +132,7 @@ export default defineConfig({
           "/index.html",
           "/recondesk.svg",
           "/comparison.svg",
+          "/manifest.webmanifest", "/icon-192.png", "/icon-512.png",
           ...Object.keys(bundle)
             .filter((k) => k.startsWith("assets/"))
             .map((k) => "/" + k),
@@ -151,7 +152,7 @@ self.addEventListener('fetch',event=>{
  if(files.includes(path))event.respondWith(caches.open(version).then(cache=>cache.match(path)).then(async hit=>{
    if(hit)return hit
    const response=await fetch(event.request)
-   if(response.ok&&!response.headers.get('content-type')?.includes('text/html')){
+   if(response.status===200&&!response.redirected&&!response.headers.get('content-type')?.includes('text/html')&&(!path.endsWith('.wasm')||response.headers.get('content-type')?.startsWith('application/wasm'))){
      try{await (await caches.open(version)).put(path,response.clone())}catch{/* Storage pressure must not prevent matching. */}
    }
    return response

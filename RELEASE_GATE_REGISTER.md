@@ -46,3 +46,7 @@ Explicit Nepal, India, US, UK, Germany, Canada and Australia presets reuse exist
 ## F — advisory settlement checkpoint
 
 whole-reference-v1 explicitly opted-in suggestions compare one unmatched row against 2–20 rows on the opposite side. Equal BigInt magnitudes, normalized reference, date, direction and currency required. Excludes duplicates and reserved rows. No posting, approval mutation, persisted schema or exact engine change. Split posting, fees, partial payments, tolerances and balance reconciliation remain open. Forced types, lint, 80/80 tests on rerun, build, Pages package, matching browser, archive restore and 12 axe checks passed. First suite encountered an intermittent ExcelJS Node streaming-reader missing workbook model at worksheet parse; unchanged isolated and full reruns passed. Browser uses in-memory load, not this test-only stream. Keep reliability follow-up open.
+
+## G — local preparation; remote BLOCKED
+
+Added manifest and app icons, offline warning, asset cache guards, packaging verifier, private-reporting guidance and CI workflow. Untracked four generated Python caches. Types, lint, 80/80 tests, build, import, archive with 12 axe checks, packaged Worker simulation and configured synthetic licensing browser passed. Offline reload and failed refresh preserved access; manifest/icons cached without eager DuckDB. Hosted CI has not run. No approved staging identities, DNS, D1, edge metrics, device matrix or rollback pair; CSP stays Report-Only at HTTP layer.

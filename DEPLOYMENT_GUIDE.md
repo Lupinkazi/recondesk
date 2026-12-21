@@ -37,3 +37,9 @@ On the designated staging account create or select isolated resources and bind t
 ## Product site separation
 
 Run npm run build:site from a clean checkout with no dist-site output. The allowlist creates a standalone marketing artifact. By default it is noindex. Only an approved public build should set PUBLIC_SITE_ORIGIN to its bare HTTPS origin; that generates canonical links, Open Graph metadata, sitemap and crawler access. Validate links and 404 behavior on that origin. Public distribution is blocked pending legal drafts, verified contact, domain and notices. Never expose the workspace dist or unrestricted preview; noindex is not access control. Use separate authenticated staging with no public origin setting. No browser storage migration is implied.
+
+## Staging preflight checkpoint
+
+The [Pages limit](https://developers.cloudflare.com/pages/platform/limits/) is 25 MiB per asset. The [Worker limits](https://developers.cloudflare.com/workers/platform/limits/) list 128 MB isolate memory and 10 ms CPU per HTTP request on Free. Do not equate local decoding with edge CPU compliance. Confirm the actual plan, routes, billable requests and available resources before provisioning.
+
+Run node scripts/verify-pages.mjs after packaging. It checks the local SHA-256 manifest, Worker route, GET decoding, HEAD, MIME, immutable caching and no-store fallback. These checks are not a signature, edge test or rollback rehearsal. Keep the private build behind access control. Verify overlapping tabs, cache loss, prior grants and backup restoration before promoting an offline-shell version.

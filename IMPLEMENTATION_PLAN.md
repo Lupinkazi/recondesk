@@ -20,3 +20,4 @@ C: local website and isolated demo validated. Publication remains gated. D reuse
 D — workspace checkpoint: see release register for validated scope and outstanding work.
 E — regional starting points: see release register for validated scope and outstanding work.
 F — advisory settlement checkpoint: see release register for validated scope and outstanding work.
+G — local preparation; remote BLOCKED: see release register for validated scope and outstanding work.
