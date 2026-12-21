@@ -104,3 +104,18 @@ test('prefixed SpreadsheetML with absolute table targets preserves transaction t
   const data = readSheet(await openWorkbook(zipSync(parts).buffer), 1)
   assert.deepEqual(data.rows[4].cells, ['<x:keep>', '2,500.00'])
 })
+
+test('XLSX rejects incorrect expansion sizes and checksum, then recovers', async () => {
+  const { zipSync } = await import('fflate')
+  const bytes = zipSync({ 'xl/workbook.xml': new Uint8Array(65536) })
+  const view = new DataView(bytes.buffer)
+  const directory = view.getUint32(bytes.length - 6, true)
+  view.setUint32(directory + 24, 32, true)
+  await assert.rejects(openWorkbook(bytes.buffer), /expansion exceeds/)
+  view.setUint32(directory + 24, 65537, true)
+  await assert.rejects(openWorkbook(bytes.buffer), /Corrupt/)
+  view.setUint32(directory + 24, 65536, true)
+  bytes[directory + 16] ^= 1
+  await assert.rejects(openWorkbook(bytes.buffer), /checksum/)
+  assert.ok((await open(fixture(true))).usable.length)
+})

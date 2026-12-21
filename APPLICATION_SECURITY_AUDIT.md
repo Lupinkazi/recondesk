@@ -17,3 +17,9 @@ Local Wrangler parsed six rules and returned expected root headers. WASM route s
 ## Block 14 delta
 
 [Installed dependency review](DEPENDENCY_SECURITY_AUDIT.md): high flags cleared; inherited moderate findings remain. The [local WebKit rehearsal](docs/block14/csp/run.txt) substituted Content-Security-Policy for the Report-Only header name on the loopback test server, without changing distributed headers. Mixed import, database, reports and restoration worked. This is functional evidence, not a zero-violation claim or a sandbox-origin test. [Pages emulation](docs/block14/http.txt) retained Report-Only. Real CSP enforcement, provider logs, edge behavior and actual workbook memory bounds remain open.
+
+## Phase B checkpoint — 2026-12-21
+
+The original declaration-only finding above describes Block 14. The parser now limits ZIP directories to 4,096 entries, checks local names and methods against the directory, and accepts stored or raw DEFLATE data. It feeds 1 KiB compressed slices to the existing fflate inflater and rejects output beyond each declared allocation. Checked payloads total at most 128 MiB. Exact byte counts and CRC-32 must agree before repacking stored entries for ExcelJS. CRC detects corruption, not authenticity.
+
+This is **not** a process memory ceiling. Inflater scratch space, repacking, XML strings, shared strings, sparse coordinates, merges and the ExcelJS object graph can consume more. Keep trusted-source restrictions until pre-materialization limits and constrained-device tests pass. Existing file sizes, worker timeout, matching, licensing and vault formats are unchanged.

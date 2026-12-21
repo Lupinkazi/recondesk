@@ -40,3 +40,7 @@ Final local preview ID: 1.0.0-rc.1@2026-12-18T12:45:00.000Z (SOURCE_DATE_EPOCH=1
 [Keyboard preview](docs/block14/screenshots/preview-keyboard.png) · [Review](docs/block14/screenshots/review-1440.png) · [Comparison](docs/block14/screenshots/review-comparison.png) · [PDF](docs/block14/screenshots/export-pdf.png) · [Workbook](docs/block14/screenshots/export-workbook.png) · [Backup](docs/block14/screenshots/archive-backup.png) · [Restored audit](docs/block14/screenshots/archive-restored.png). Synthetic local data only.
 
 Stop at Block 14. Reassess against the [release checklist](RELEASE_CHECKLIST.md) only when missing evidence is available. No automatic promotion.
+
+## Global evolution checkpoint — 2026-12-21
+
+[Current baseline and Phase B evidence](RELEASE_GATE_REGISTER.md) supplements this historical decision. Checked XLSX expansion does not close workbook memory risk. **Technical and commercial NO-GO remain in effect.**

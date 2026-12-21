@@ -18,3 +18,9 @@ Local tests/stage.py + RECON_BROWSER=chromium RECON_JOURNEY=1 AXE_PATH pointing 
 - G: no designated isolated hosting or D1 credentials. Require staged CSP evidence before enforcement, A/B rollback, offline tests, actual Safari, physical Android/iOS, screen reader, touch, zoom and keyboard review. Other desktop channels have historical evidence only.
 - H: seller, Nepal payout, sandbox catalog, signed transactions, reversals and real mail unverified. Keep PADDLE_LIVE and public checkout disabled. Preserve named-user USD 39/99 once, two/three browsers, perpetual eligible v1 and 12 months of updates.
 - I: verify entity, contact, source rights, privacy obligations, draft policies, counsel and release authorization. Public Git visibility is not a licence.
+
+## Phase B — partial, no release clearance
+
+After 3cf25f4, the XLSX importer validates expanded bytes and checksums before passing a stored ZIP to ExcelJS. No new runtime or project dependency. Tests cover short and excess output, checksum failure and subsequent successful import. The extended [benchmark](PERFORMANCE_AUDIT.md) independently verifies both USD sources through 100k rows (500,005,100,000 cents each). No changes to authoritative calculations, UI strings, entitlement, storage or deployment.
+
+Forced TypeScript, lint, 73/73 Node tests, production build and disposable Pages package passed. Same Chromium synthetic archive journey and eleven axe checks passed. Import, replacement, cancellation, navigation, privacy and refresh passed on Chromium, Firefox, Playwright WebKit, Edge and Chrome. Not physical Safari. See [remaining allocation risk](APPLICATION_SECURITY_AUDIT.md). Phase B remains open; C–I not delivered. No technical or commercial promotion.

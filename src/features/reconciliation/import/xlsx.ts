@@ -1,7 +1,34 @@
 import ExcelJS from 'exceljs'
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
+import { Inflate, strFromU8, strToU8, zipSync } from 'fflate'
 import { dimensions, ImportError, limits } from './limits.ts'
 import type { ImportedCellValue, RawData, Sheet } from './model.ts'
+
+const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
+  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0)
+  return value
+})
+
+function unpack(input: Uint8Array, method: number, expected: number, checksum: number) {
+  let output: Uint8Array
+  if (method === 0 && input.length === expected) output = input
+  else if (method === 8) {
+    output = new Uint8Array(expected)
+    let written = 0
+    const inflater = new Inflate(chunk => {
+      if (chunk.length > expected - written) throw new ImportError('Workbook expansion exceeds the declared size.')
+      output.set(chunk, written)
+      written += chunk.length
+    })
+    // Keep transient output small even when the size in the directory is wrong.
+    for (let i = 0; i < input.length; i += 1024)
+      inflater.push(input.subarray(i, i + 1024), i + 1024 >= input.length)
+    if (!input.length || written !== expected) throw new Error()
+  } else throw new Error()
+  let crc = -1
+  for (const byte of output) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 255]
+  if ((~crc >>> 0) !== checksum) throw new ImportError('Workbook checksum failed. Export the original again.')
+  return output
+}
 
 // Check declared ZIP expansion before ExcelJS materializes the document.
 function checkArchive(buffer: ArrayBuffer) {
@@ -14,7 +41,10 @@ function checkArchive(buffer: ArrayBuffer) {
   let pos = u32(end + 16)
   let size = 0
   let workbook = false
-  const decoder = new TextDecoder()
+  const decoder = new TextDecoder('utf-8', { fatal: true })
+  const parts: Record<string, Uint8Array> = Object.create(null)
+  const directory = pos
+  if (u16(end + 10) > 4096 || end + 22 + u16(end + 20) !== buffer.byteLength) throw new Error()
   for (let i = 0; i < u16(end + 10); i++) {
     if (u32(pos) !== 0x02014b50 || u16(pos + 8) & 1) throw new Error()
     size += u32(pos + 24)
@@ -24,21 +54,30 @@ function checkArchive(buffer: ArrayBuffer) {
     if (name.startsWith('/') || name.includes('\\') || name.split('/').includes('..') || /^[a-z]:/i.test(name))
       throw new ImportError('Invalid workbook entry path. Export a plain XLSX file.')
     if (name === 'xl/workbook.xml') workbook = true
+    if (!name || name in parts || name in Object.prototype || name.includes('\0')) throw new Error()
+    const local = u32(pos + 42)
+    const method = u16(pos + 10)
+    if (u32(local) !== 0x04034b50 || u16(local + 6) !== u16(pos + 8) ||
+        u16(local + 8) !== method || u16(local + 26) !== length ||
+        decoder.decode(new Uint8Array(buffer, local + 30, length)) !== name) throw new Error()
+    const start = local + 30 + length + u16(local + 28)
+    const compressed = u32(pos + 20)
+    if (start + compressed > directory) throw new Error()
+    parts[name] = unpack(new Uint8Array(buffer, start, compressed), method, u32(pos + 24), u32(pos + 16))
     if (/vbaProject\.bin$/i.test(name)) throw new ImportError('Macro workbooks are unsupported. Export a plain XLSX file.')
     pos += 46 + length + u16(pos + 30) + u16(pos + 32)
   }
   if (!workbook || pos !== end) throw new Error()
+  return parts
 }
 
 // ExcelJS matches literal element names, not namespace URIs. Some Open XML
 // writers prefix SpreadsheetML elements even in the workbook root.
 function excelInput(buffer: ArrayBuffer) {
-  const bytes = new Uint8Array(buffer)
+  // Pass only checked bytes to ExcelJS, never the original compressed stream.
+  const parts = checkArchive(buffer)
   const path = 'xl/workbook.xml'
-  const root = unzipSync(bytes, { filter: entry => entry.name === path })
-  if (!/<[\w.-]+:workbook\b/.test(strFromU8(root[path]))) return buffer
-
-  const parts = unzipSync(bytes)
+  if (!/<[\w.-]+:workbook\b/.test(strFromU8(parts[path]))) return zipSync(parts, { level: 0 }).buffer as ArrayBuffer
   for (const [name, part] of Object.entries(parts)) {
     // ExcelJS keys worksheet tables by their relative relationship target.
     if (/^xl\/worksheets\/_rels\/sheet\d+\.xml\.rels$/.test(name)) {
@@ -60,7 +99,6 @@ function excelInput(buffer: ArrayBuffer) {
 export async function openWorkbook(buffer: ArrayBuffer) {
   const book = new ExcelJS.Workbook()
   try {
-    checkArchive(buffer)
     await book.xlsx.load(excelInput(buffer))
   } catch (error) {
     if (error instanceof ImportError) throw error
