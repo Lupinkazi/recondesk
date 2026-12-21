@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { settlementSuggestions, settlementVersion } from "./settlements";
+import { settlementChecks, checkVersion } from "./settlements";
 import type { Results } from "./engine";
 
 export function SettlementReview({ result }: { result: Results }) {
@@ -21,17 +21,18 @@ export function SettlementReview({ result }: { result: Results }) {
 
 function Suggestions({ result }: { result: Results }) {
   const [page, move] = useState(0);
-  const suggestions = useMemo(() => settlementSuggestions(result), [result]);
+  const suggestions = useMemo(() => settlementChecks(result), [result]);
   const start = page * 10;
   return (
     <>
       <p>
-        {settlementVersion} · {suggestions.length} suggestions. Same normalized
-        reference, date, currency and direction. One entry against 2–20 entries.
+        {checkVersion} · {suggestions.length} suggestions. Same normalized
+        reference, date, currency and direction. One entry against 1–20 entries.
         Review required. These suggestions do not change matches, reports or
         balances.
       </p>
-      {suggestions.slice(start, start + 10).map(({ bank, ledger, value }) => {
+      {suggestions.slice(start, start + 10).map((check) => {
+        const { bank, ledger, value } = check;
         const row = bank[0].row;
         return (
           <details key={row.id}>
@@ -40,7 +41,8 @@ function Suggestions({ result }: { result: Results }) {
               {value} {row.direction} · {bank.length} bank / {ledger.length}{" "}
               ledger
             </summary>
-            <p>Equal totals · Difference 0 · Same date</p>
+            <p>{check.approval} · {check.explanation}. Bank {value} · Ledger {check.ledgerValue} ·
+              Difference {check.residual} · Larger side: {check.larger}. Magnitudes verified against source decimals.</p>
             {[...bank, ...ledger].map((x) => (
               <p key={x.side + x.row.id}>
                 {x.side} row {x.row.sourceRowNumber} · {x.row.id} ·{" "}

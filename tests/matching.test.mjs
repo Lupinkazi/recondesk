@@ -158,3 +158,19 @@ test('whole-reference-v1 exact grouped settlements are advisory in either direct
     assert.deepEqual(settlementSuggestions(await singles(one,[many[0],{...many[1],...diff}])),[])
   assert.deepEqual(settlementSuggestions(await singles([{value:'2'}],[{value:'1'},{value:'1'}])),[])
 })
+
+test('v2 residual checks verify source decimals, never post, and bound groups', async () => {
+  const { settlementChecks } = await import('../src/features/reconciliation/matching/settlements.ts')
+  const check = async (left,right) => results({bank:await prepare(data('b',left)),ledger:await prepare(data('l',right)),config:configDefaults},[])
+  const one = [{value:'10.01'}], many = [{value:'3.4'},{value:'6.60'}]
+  for (const [a,b,larger] of [[one,many,'Bank'],[many,one,'Ledger'],[one,[{value:'10'}],'Bank']]) {
+    const result = await check(a,b)
+    const [x] = settlementChecks(result)
+    assert.equal(x.residual,'0.01')
+    assert.equal(x.larger,larger)
+    assert.equal(x.approval,'Unapproved')
+    x.bank[0].row.amount.canonical='2.00'
+    assert.deepEqual(settlementChecks(result),[])
+  }
+  assert.deepEqual(settlementChecks(await check(one,Array.from({length:21},(_,i)=>({value:String(i+1)})))),[])
+})

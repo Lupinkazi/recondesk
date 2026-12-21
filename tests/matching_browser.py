@@ -93,9 +93,9 @@ with sync_playwright() as pw:
     settlements = root.get_by_label("Preview grouped settlements")
     expect(settlements).not_to_be_checked()
     settlements.check()
-    expect(root).to_contain_text("whole-reference-v1")
+    expect(root).to_contain_text("settlement-control-v2")
     settlements.uncheck()
-    expect(root).not_to_contain_text("whole-reference-v1")
+    expect(root).not_to_contain_text("settlement-control-v2")
     for text in ["Needs Review (3)","Duplicate Candidates (2)","Bank Only (1)","Ledger Only (1)","Ineligible (1)"]:
         expect(root).to_contain_text(text)
     assert page.evaluate("['RUN_PREPARED','CLOSE_PREPARED','DISCONNECT'].every(x=>sqlCalls.includes(x))")
