@@ -1,0 +1,35 @@
+# Controlled deployment — 1.0.0-rc.1
+No Git metadata, branch, remote, verified domain, DNS, Pages project, remote D1 IDs or deployment credentials were present. Do not promote this local build. Use separate projects/origins, D1 databases, keys and accounts or scoped credentials per environment.
+
+## Build and validation
+Use Node 24.21.0 and npm 11.12.1. From the root run:
+```sh
+npm ci
+npx tsc -b --force
+npm run lint
+npm test
+node scripts/inventory.mjs
+npm run build
+node scripts/package.mjs
+```
+Review the regenerated inventory and public notices, and compare the lock and SBOM against the approved revision. Set SOURCE_DATE_EPOCH to the release commit time in seconds for repeatability; never reuse an ID for changed inputs. Save dist/SHA256SUMS separately with the approved artifact. The manifest is not a signature.
+
+- Development: npm run dev, optional VITE_TEST_EDITION only. Without an API this is an unrestricted preview, not commercial enforcement.
+- Test: node tests/licensing-browser.mjs uses mode test, disposable local SQLite, ephemeral keys and mock mail. No production credentials. For the browser matrix use Python Playwright, PyMuPDF and installed Chrome/Edge plus python -m playwright install chromium firefox webkit. Run node node_modules/vite/bin/vite.js --port 5186, python tests/stage.py and python tests/matrix.py in separate terminals, servers first. Set RECON_JOURNEY=1 for python tests/archive_browser.py. Run one matrix at a time.
+- Staging: isolate Cloudflare preview settings. Run npx tsc -b && npx vite build --mode staging then node scripts/package.mjs --pages. Only synthetic data. For integration set VITE_LICENSE_API to the verified HTTPS sandbox Worker origin, VITE_LICENSE_KEYS to its public kid-to-P-256 JWK JSON, VITE_CHECKOUT=PADDLE_SANDBOX only after test configuration. No VITE_TEST_EDITION. Follow [sandbox setup](server/licensing/README.md). Serve the provider checkout separately; never load its scripts in the reconciliation app.
+- Production: protected approved branch only, automatic production deployment off. Set RELEASE_CHANNEL=commercial, verified production HTTPS Worker origin and public keys. Leave checkout and test edition unset. Standard frontend build is npm run build; Pages requires the additional packaging step below. Never put private signing, email, recovery, webhook or provider secrets in VITE_ variables. Install Worker secrets separately per environment. Live adapter is not approved.
+
+## Pages
+Configure root directory at repository root; pin NODE_VERSION=24.21.0. Install with npm ci. Build command **npm run build && node scripts/package.mjs --pages**, output **dist**. Do not publish plain dist from Vite: the WASM exceeds 25 MiB. Packaging validates WASM, compresses it to a .bin, generates an advanced-mode Worker and exact _routes.json entry, and checks file sizes. Rebuild before packaging again. The Worker streams decoded bytes at the original fingerprinted URL; edge transfer compression is separate. Preserve same origin. Static headers come from [public/_headers](public/_headers); the function and API set their own. Query routes use the root SPA. No custom 404.
+
+Local rehearsal: npx wrangler@4.176.0 pages dev dist --port 8788 --compatibility-date 2026-06-01 after Pages packaging. Check root and /?page=new refresh, /product.html (Pages may canonicalize), headers, WASM SHA-256 and MIME, worker download, retries and archive recovery. On remote staging verify TLS certificate, DNS, branch isolation, CSP console, CORS, migration list, API errors, signed activation, offline refresh, sandbox purchase and actual email delivery. Run [rollback](ROLLBACK_RUNBOOK.md) before seeking approval. No automatic promotion.
+
+References: [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), [build](https://developers.cloudflare.com/pages/configuration/build-configuration/), [limits](https://developers.cloudflare.com/pages/platform/limits/), [headers](https://developers.cloudflare.com/pages/configuration/headers/), [advanced mode](https://developers.cloudflare.com/pages/functions/advanced-mode/), [Vite](https://vite.dev/guide/static-deploy.html).
+
+## Block 14 — staging preflight supersedes initial credential observation
+
+Wrangler authentication allowed read-only listing. [Redacted discovery](docs/block14/discovery.txt) showed one Pages project and two databases, none matching ReconDesk or licensing-sandbox. No designated staging account, domain, matching project or verified sandbox keys supplied. The Worker config still contains REPLACE_sandbox. No remote changes and no staging URL. Do not repurpose unrelated resources.
+
+Local only: [staging build](docs/block14/stage-build.txt), [Pages package hashes](docs/block14/pages-hashes.txt), [sandbox Worker dry run](docs/block14/worker.txt), [fresh local D1](docs/block14/d1.txt), [loopback HTTP](docs/block14/http.txt), [Edge rehearsal](docs/block14/emulator/journey.txt). Wrangler's generated CF_PAGES_URL is not a deployment. Keep this unrestricted local preview off public hosting.
+
+On the designated staging account create or select isolated resources and bind the verified custom hostname. Confirm DNS ownership and a valid certificate chain. Follow the sandbox setup above, with checkout unset until sandbox verification. Check migration history before applying reviewed additive migrations. Verify origin-specific CORS, no-store, malformed-request rejection and synthetic activation on /device, /recover, /verify, /devices, /remove, /resend and /reset. Restrict /support. Test /checkout and /webhook only against the real sandbox. Verify the cold/warm asset hashes, downloads, offline update and [recovery procedure](ROLLBACK_RUNBOOK.md) on the actual host before approving staging.

@@ -1,0 +1,39 @@
+
+> recondesk@1.0.0-rc.1 build
+> tsc -b && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 457 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                             0.95 kB │ gzip:     0.51 kB
+dist/offline.js                                                             2.18 kB
+dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2                    10.30 kB
+dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2                     11.33 kB
+dist/assets/browser-DBvrQnx2.js                                            17.61 kB
+dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2                      18.78 kB
+dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                         18.90 kB
+dist/assets/export.worker-XKWrXX-u.js                                      22.37 kB
+dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2                  25.98 kB
+dist/assets/kdf.worker-QP5igBIO.js                                         28.82 kB
+dist/assets/purify.es-CEjUGlgM.js                                          30.93 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                         48.36 kB
+dist/assets/noto-sans-devanagari-devanagari-400-normal-yv3M94G_.woff2      49.84 kB
+dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2                     85.16 kB
+dist/assets/index.es-D6zB4wKZ.js                                          154.85 kB
+dist/assets/html2canvas-Ce2UCtvE.js                                       199.92 kB
+dist/assets/pdf-Bw_8I3g7.js                                               405.85 kB
+dist/assets/duckdb-browser-mvp.worker-C9hF7LGh.js                         844.64 kB
+dist/assets/workbook-COooscjz.js                                          931.95 kB
+dist/assets/parser.worker-DtnAf3I0.js                                     954.49 kB
+dist/assets/duckdb-mvp-BP0pRkMH.wasm                                   39,362.65 kB │ gzip: 8,863.96 kB
+dist/assets/index-BduqRdXO.css                                             32.89 kB │ gzip:     8.39 kB
+dist/assets/purify.es-D0l3hBMH.js                                          30.45 kB │ gzip:    12.11 kB
+dist/assets/index.es-COtxmjZN.js                                          151.28 kB │ gzip:    48.80 kB
+dist/assets/html2canvas-IMbHjAeZ.js                                       198.81 kB │ gzip:    46.36 kB
+dist/assets/database-7XQqRI0a.js                                          210.15 kB │ gzip:    49.17 kB
+dist/assets/index-DyQ-5C3Z.js                                             397.74 kB │ gzip:   126.61 kB
+dist/assets/pdf-jTonWWgE.js                                               401.11 kB │ gzip:   130.52 kB
+
+✓ built in 2.17s

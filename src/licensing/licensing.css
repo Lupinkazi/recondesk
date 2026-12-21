@@ -1,0 +1,94 @@
+.licensing {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(14px, 4vw, 48px);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.licensing h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.licensing h2 {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.licensing p {
+  color: #475569;
+  margin: 6px 0 14px;
+}
+.licensing fieldset {
+  min-width: 0;
+}
+.licensing article {
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.licensing button,
+.licensing input,
+.licensing textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 9px 13px;
+  margin: 5px 6px 5px 0;
+  max-width: 100%;
+  background: white;
+}
+.licensing button {
+  font-weight: 600;
+  cursor: pointer;
+}
+.licensing button:hover,
+.licensing .state {
+  color: var(--primary);
+}
+.licensing button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.licensing .primary,
+.licensing button[aria-pressed='true'] {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.licensing textarea,
+.licensing input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.licensing textarea {
+  height: 100px;
+  font: 13px monospace;
+}
+.licensing input::file-selector-button {
+  font-weight: 600;
+  color: var(--primary);
+  margin-right: 12px;
+  cursor: pointer;
+}
+.licensing .plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.licensing b {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.licensing .device {
+  border-left: 3px solid var(--primary);
+  padding-left: 15px;
+  margin: 20px 0;
+}
+.licensing [role='status'] {
+  color: #1e40af;
+  font-weight: 600;
+}

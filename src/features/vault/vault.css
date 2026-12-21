@@ -1,0 +1,109 @@
+.archive.vault details:first-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.archive.vault fieldset {
+  min-width: 0;
+}
+.archive.vault button {
+  white-space: normal;
+}
+.vault {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  color: var(--text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vault fieldset,
+.vault .rail > * {
+  min-width: 0;
+}
+.vault :is(form, .rail) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vault form,
+.vault .item,
+.vault details {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.vault form {
+  align-items: end;
+}
+.vault p {
+  color: var(--subtle);
+  font-size: 13px;
+  margin: 6px 0;
+  flex-basis: 100%;
+}
+.vault :is(button, input:not([type='checkbox']), select) {
+  max-width: 100%;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: white;
+  border: 1px solid var(--control-border);
+  font-weight: 500;
+}
+.vault label {
+  max-width: 100%;
+  font-size: 13px;
+}
+.vault form :is(input:not([type='checkbox']), select) {
+  display: block;
+  margin-top: 4px;
+}
+.vault button,
+.vault summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+.vault button {
+  border-color: var(--line);
+  min-height: 44px;
+}
+.vault button:hover,
+.vault button[aria-expanded='true'] {
+  background: var(--wash);
+}
+.vault button.primary {
+  background: var(--primary);
+  color: white;
+}
+.vault .danger,
+.vault [role='alert'] {
+  color: #b91c1c;
+}
+.vault :disabled:not(fieldset) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.vault .rail > div,
+.vault .rail > strong {
+  margin-right: auto;
+}
+.vault .lock {
+  float: right;
+  margin-left: 10px;
+}
+@media (max-width: 600px) {
+  .vault {
+    padding: 12px;
+  }
+  .vault .lock {
+    float: none;
+    margin: 0 0 10px;
+  }
+  .vault .rail > strong {
+    flex-basis: 100%;
+  }
+}

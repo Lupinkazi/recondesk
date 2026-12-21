@@ -1,0 +1,9 @@
+/ 200 text/html; charset=utf-8 no-cache c2f1a822e0ab5ea5659278ef67d1eb9fa1225e9638c0d69ed1a78ac815e2a35b
+default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none' DENY
+?page=new 200 text/html; charset=utf-8 no-cache c2f1a822e0ab5ea5659278ef67d1eb9fa1225e9638c0d69ed1a78ac815e2a35b
+?page=license 200 text/html; charset=utf-8 no-cache c2f1a822e0ab5ea5659278ef67d1eb9fa1225e9638c0d69ed1a78ac815e2a35b
+assets/duckdb-browser-mvp.worker-C9hF7LGh.js 200 application/javascript public, max-age=31536000, immutable b0387027f174e2b60c2d5cfa31cecca9b89d8a9762346b6449a784cd1c4dde3c
+assets/duckdb-mvp-BP0pRkMH.wasm 200 application/wasm public, max-age=31536000, immutable 45d72a81fba8e57693d890da837c7041310e385e75619a8559839b15388dfe97
+assets/export.worker-XKWrXX-u.js 200 application/javascript public, max-age=31536000, immutable 9ced3ff2f72959a7c4a05885d0cfbebfa178fbbef9d44f9517fd3bdfff439718
+assets/kdf.worker-QP5igBIO.js 200 application/javascript public, max-age=31536000, immutable 86d9882c1dfaa6dae8986ad48db614625b942525c1b7edac377def3826cad6c1
+assets/parser.worker-DtnAf3I0.js 200 application/javascript public, max-age=31536000, immutable afaf752c3c90c9ae743e7d532d8462db5b39a3e4a349a1662bf72d81ee0ebe05

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ReconDesk · Sandbox checkout</title>
+<style>body{max-width:38rem;margin:12vh auto;padding:1rem;font:1rem/1.6 system-ui;color:#0f172a}small{color:#1d4ed8}</style>
+<small>ReconDesk · Sandbox only</small>
+<h1>One-time purchase</h1>
+<p role="status">Checkout unavailable. Return to ReconDesk if payment does not open.</p>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // This page belongs on a separate payment origin, never the vault origin.
+  const token = 'REPLACE_WITH_PUBLIC_SANDBOX_CLIENT_TOKEN'
+  const statusText = document.querySelector('[role=status]')
+  if (/^test_[a-zA-Z0-9_]+$/.test(token) && /^txn_[a-z0-9]+$/.test(new URLSearchParams(location.search).get('_ptxn'))) {
+    Paddle.Environment.set('sandbox')
+    let completed = false
+    Paddle.Initialize({token,eventCallback({name}) {
+      if (completed) return
+      if (name === 'checkout.loaded') statusText.textContent = 'Sandbox checkout open. No subscription.'
+      if (name === 'checkout.closed') statusText.textContent = 'Checkout closed. Return to ReconDesk to try again.'
+      if (name === 'checkout.error' || name === 'checkout.payment.failed') statusText.textContent = 'Payment failed. Check your payment details or retry.'
+      if (name === 'checkout.completed') {
+        completed = true
+        statusText.textContent = 'Payment submitted. Verification pending. After verification, open the signed licence email and activate in ReconDesk.'
+      }
+    }})
+  }
+</script>
+</html>

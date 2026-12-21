@@ -1,0 +1,4 @@
+Date,Description,Reference,Amount,Currency,Direction
+25/03/2026,Deposit,0001,"1,234.50",NPR,Cr
+03/04/2026,Transfer,0002,-200.00,NPR,Dr
+05/04/2026,Service,A21,375.50,NPR,Cr

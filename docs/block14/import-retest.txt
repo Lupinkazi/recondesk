@@ -1,0 +1,7 @@
+chromium 156.0.8078.4
+empty six widths passed
+ready six widths passed
+wide preview six widths passed
+13 same-origin GETs, no request bodies or external requests; 0 outgoing WebSocket frames
+Import, replacement, cancellation, navigation, privacy and refresh passed
+import exit 0

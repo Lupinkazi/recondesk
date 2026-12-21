@@ -1,0 +1,78 @@
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/inter/index.css";
+@import "./ui.css";
+
+:root {
+  font-family:
+    "Inter Variable", "Segoe UI",
+    "Aptos",
+    system-ui,
+    sans-serif;
+  color: var(--text);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --color-ink: var(--text);
+  --color-muted: var(--subtle);
+  --color-accent: var(--primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.welcome-main {
+  min-height: calc(100svh - 4.5rem);
+}
+
+.welcome-content {
+  max-width: 48rem;
+  padding-left: clamp(1.5rem, 5vw, 3.5rem);
+  border-left: 2px solid var(--color-accent);
+}
+
+.welcome-label {
+  margin: 0 0 1.25rem;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.welcome-content h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.welcome-description {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .welcome-content {
+    padding-left: 1.25rem;
+  }
+}
+
+
+

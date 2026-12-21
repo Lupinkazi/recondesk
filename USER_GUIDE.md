@@ -1,0 +1,10 @@
+# ReconDesk v1 preview
+Use a disposable profile and synthetic data until release approval. Start on Overview, then choose New Reconciliation. Saving is optional; refreshing can discard unsaved work. A downloaded report is not a restorable archive.
+
+1. [Prepare your browser](INSTALLATION_GUIDE.md) and [create a vault and client](VAULT_GUIDE.md).
+2. [Import and confirm both datasets](IMPORT_GUIDE.md).
+3. [Match, review, finalize and export](RECONCILIATION_GUIDE.md).
+4. Save a revision, [back up and test restore](BACKUP_RESTORE_GUIDE.md).
+5. [Activation](LICENCE_ACTIVATION_GUIDE.md) and [troubleshooting](TROUBLESHOOTING.md).
+
+![Review with synthetic data](screenshots/review-1440.png)

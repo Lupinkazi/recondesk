@@ -1,0 +1,71 @@
+.matching {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.matching .rd-CardContent,
+.match-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.matching :is(p, small) {
+  color: var(--subtle);
+}
+.matching label {
+  align-self: center;
+}
+.matching input {
+  accent-color: var(--primary);
+}
+.match-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.match-detail {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  white-space: pre-wrap;
+}
+.match-detail summary {
+  cursor: pointer;
+  color: var(--primary-hover);
+}
+.matching td {
+  min-width: 130px;
+  max-width: 320px;
+}
+@media (max-width: 680px) {
+  .matching :is(table, tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+  }
+  .matching thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .matching td:not(:last-child) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .matching td::before {
+    display: block;
+    color: var(--subtle);
+    font-weight: 600;
+  }
+  .matching td:nth-child(1)::before {
+    content: 'Bank';
+  }
+  .matching td:nth-child(2)::before {
+    content: 'Ledger';
+  }
+  .matching td:nth-child(3)::before {
+    content: 'Status';
+  }
+}

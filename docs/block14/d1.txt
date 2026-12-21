@@ -1,0 +1,36 @@
+
+ ⛅️ wrangler 4.176.0
+────────────────────
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌──────────┐
+│ name     │
+├──────────┤
+│ 0001.sql │
+└──────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database licensing-sandbox (REPLACE_sandbox) from ..\..\node_modules\.tmp\b14-db\v3\d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 13 commands executed successfully.
+┌──────────┬────────┐
+│ name     │ status │
+├──────────┼────────┤
+│ 0001.sql │ ✅     │
+└──────────┴────────┘

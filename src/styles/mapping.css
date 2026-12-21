@@ -1,0 +1,26 @@
+.mapping { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); }
+.workspace .mapping > h2 { margin-bottom: -8px; }
+.mapping p, .mapping small, .mapping dt { color: var(--subtle); }
+.map-grid { display: grid; gap: 20px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.mapping .rd-CardContent, .header-picker { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); }
+.mapping .rd-CardContent > button, .header-picker > button { justify-self: start; }
+.mapping .selected-map { border-color: var(--primary); }
+.map-line, .mapping dl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.mapping dl { display: grid; gap: 6px; font-size: 13px; }
+.mapping dd { font-weight: 550; }
+.mapping .rd-field { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.header-picker { max-width: 640px; }
+.mapping .column-item { display: grid; gap: 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border); grid-template-columns: 1fr minmax(196px, .85fr) 1.2fr; }
+.column-item > div { min-width: 0; }
+.column-item p { margin-top: 4px; }
+.column-item strong { font-weight: 600; }
+.mapping .sample { font-size: 13px; white-space: pre-wrap; }
+.mapping .raw-preview { margin: 0; }
+.mapping small { display: block; font-weight: 400; }
+.mapping [role=status]:empty { display: none; }
+.mapping .rd-alert button { display: flex; margin-top: 12px; white-space: normal; }
+@media (max-width: 760px) {
+  .map-grid, .mapping .column-item { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .mapping .map-line > button { width: 100%; }
+  .mapping .rd-button { white-space: normal; }
+}

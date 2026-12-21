@@ -1,0 +1,41 @@
+.normalization {
+  margin-top: 24px;
+}
+.normalization .rd-CardContent {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.norm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.normalization :is(p, small) {
+  color: var(--subtle);
+}
+.normalization summary {
+  color: var(--primary-hover);
+  cursor: pointer;
+  font-weight: 550;
+}
+.normalization summary + div {
+  margin-top: 12px;
+}
+.normalization :is(td, th) {
+  max-width: 340px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.normalization th {
+  white-space: nowrap;
+}
+.normalization th details[open] {
+  width: 240px;
+  white-space: pre-wrap;
+}
+.normalization .rd-field {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -1,0 +1,45 @@
+.exports,
+.export-grid,
+.exports .rd-CardContent {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.export-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+.exports .rd-CardContent {
+  padding: 20px;
+  align-content: start;
+  gap: 10px;
+}
+.exports .rd-CardContent > strong {
+  color: var(--primary-hover);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.exports .rv-line > :first-child.rd-button {
+  margin-right: 0;
+}
+.exports iframe {
+  width: 100%;
+  height: 620px;
+  border: 0;
+}
+.exports table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+.rv .exports th,
+.rv .exports td {
+  white-space: normal;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.exports .rd-button {
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+}

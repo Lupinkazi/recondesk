@@ -1,0 +1,12 @@
+chromium Open navigation Escape returned focus
+chromium How it works Escape returned focus
+chromium Tab reached preview
+chromium preview scrolled
+firefox Open navigation Escape returned focus
+firefox How it works Escape returned focus
+firefox Tab reached preview
+firefox preview scrolled
+webkit Open navigation Escape returned focus
+webkit How it works Escape returned focus
+webkit Tab reached preview
+webkit preview scrolled

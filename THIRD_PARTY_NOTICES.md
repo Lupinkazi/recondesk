@@ -1,0 +1,8 @@
+# Distribution review
+[Full generated notices](public/THIRD_PARTY_NOTICES.md) and [report notices](public/report-licenses.txt) ship with the frontend. Run node scripts/inventory.mjs after npm ci. Review [inventory](DEPENDENCY_INVENTORY.md) and [SBOM](sbom.json). Never ship node_modules.
+
+MIT (ExcelJS, DuckDB-Wasm, Papa Parse, jsPDF, fflate, hash-wasm, React), ISC and BSD generally permit commercial use with retained copyright, conditions and disclaimer; respect BSD non-endorsement. Keep Apache Arrow Apache-2.0 terms, applicable NOTICE and attribution, mark changes and review patent terms. Retain both MIT and Zlib for pako, including alteration and origin restrictions. Preserve Blue Oak notices. Choose MIT where explicitly offered instead of GPL, and Apache-2.0 instead of MPL for the dual grant. Do not assume the same for sole GPL/LGPL/MPL grants; none identified as sole required licence in this production inventory. Unlicense/0BSD declarations do not replace origin review.
+
+Inter and Noto Sans Devanagari use OFL 1.1. Retain font author and OFL text. Do not sell the fonts separately; respect reserved names for modified fonts. Reports reference standard Helvetica and rasterize supported Devanagari names using local Noto; no standalone Noto font file is embedded in the PDF. OFL does not relicense the report.
+
+**Not legal clearance.** npm deprecation flags include glob, inflight and lodash.isequal. The regenerated inventory still lacks a standalone notice for saxes 5.0.1 (ISC). Verify the upstream notice before redistribution. Check vendored ExcelJS and native DuckDB notices, version-specific upstream licence copies and bundled optional components with counsel before release.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" fill="none">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#2563eb" opacity=".22"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1d4ed8" flood-opacity=".13"/>
+    </filter>
+  </defs>
+  <rect x="15" y="34" width="308" height="122" fill="url(#dots)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <g transform="translate(76 36) rotate(-10 50 60)">
+      <rect width="101" height="124" rx="9" fill="#fff" stroke="#a7c7fe"/>
+      <path d="M16 29 33 18l17 11zM17 49h32M21 34v10m8-10v10m8-10v10m8-10v10" stroke="#2563eb" stroke-width="3"/>
+      <path d="M18 65h62M18 78h40M18 91h61M18 104h33" stroke="#c4dafe" stroke-width="5"/>
+    </g>
+    <g transform="translate(157 23) rotate(9 54 64)">
+      <rect width="108" height="130" rx="9" fill="white" stroke="#94bafa"/>
+      <path d="M17 21h40" stroke="#2563eb" stroke-width="6"/>
+      <rect x="15" y="36" width="78" height="76" rx="4" fill="#eff6ff" stroke="#b3cffb"/>
+      <path d="M15 54h78M15 73h78M15 92h78M44 36v76M71 36v76" stroke="#b3cffb"/>
+      <path d="M20 45h17m14 0h13m13 0h9" stroke="#6097f8" stroke-width="4"/>
+    </g>
+    <circle cx="173" cy="135" r="27" fill="#2563eb" stroke="white" stroke-width="4"/>
+    <path d="m162 135 7 7 15-16" stroke="white" stroke-width="4"/>
+  </g>
+</svg>

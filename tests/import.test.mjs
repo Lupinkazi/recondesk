@@ -1,0 +1,106 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import ExcelJS from 'exceljs'
+import { fixture } from './workbook.mjs'
+import { parseCsv } from '../src/features/reconciliation/import/csv.ts'
+import { openWorkbook, readSheet } from '../src/features/reconciliation/import/xlsx.ts'
+import { limits, validate } from '../src/features/reconciliation/import/limits.ts'
+
+const csv = text => parseCsv(new TextEncoder().encode(text).buffer)
+async function open(book) {
+  const buffer = await book.xlsx.writeBuffer()
+  return openWorkbook(Uint8Array.from(buffer).buffer)
+}
+
+for (const delimiter of [',', ';', '\t']) {
+  test('CSV dialect ' + JSON.stringify(delimiter), () => {
+    const row = ['0012', '1.2300', '', '03/04/05', '"a, ""b"" é"']
+    const data = csv('\uFEFF' + ['ID','ID','X','Y','Z'].join(delimiter) + '\r\n' + row.join(delimiter) + '\r\n')
+    assert.equal(data.rowCount, 2)
+    assert.deepEqual(data.rows[1].cells, ['0012','1.2300','','03/04/05','a, "b" é'])
+    assert.deepEqual(data.rows[0].cells.slice(0,2), ['ID','ID'])
+  })
+}
+test('CSV preserves blank and uneven records, multiline positions', () => {
+  const data = csv('a,b\n"one\ntwo",3\n\nx,y,z\n')
+  assert.deepEqual(data.rows.map(row => row.sourceRow), [1,2,4,5])
+  assert.deepEqual(data.rows[2].cells, [''])
+  assert.equal(data.columnCount, 3)
+  assert.ok(data.warnings.length)
+})
+test('invalid CSV, limits and terminal newline', () => {
+  for (const text of ['', 'a,b\n1,"broken', 'a,b\n1,a"b', 'a,b\n1,"a"x', 'a\0b', 'a,b\n1,2\r3,4', 'a,b"c,""""']) assert.throws(() => csv(text))
+  assert.throws(() => csv(','.repeat(200)), /columns/)
+  assert.equal(csv('a,b\n'.repeat(100000)).rowCount, 100000)
+  assert.throws(() => csv('a,b\n'.repeat(100001)), /rows/)
+})
+test('file names, unsupported extensions, size and empty files', () => {
+  for (const name of ['', '.csv','x.xls','x.xlsm','x.xlsb','x.ods','x.pdf']) assert.throws(() => validate(new File(['x'],name)))
+  for (const ext of ['csv','xlsx']) {
+    assert.throws(() => validate(new File([], 'x.'+ext)), /Empty/)
+    assert.throws(() => validate({ name:'x.'+ext, size:limits[ext]+1 }), /too large/)
+    assert.equal(validate({ name:'x.'+ext.toUpperCase(), size:limits[ext] }),ext)
+  }
+})
+test('XLSX types, position, blank rows, zero cache and hidden sheets', async () => {
+  const workbook = await open(fixture())
+  assert.deepEqual(workbook.usable.map(s => s.name), ['Ledger'])
+  assert.equal(workbook.sheets.length, 2)
+  const data = readSheet(workbook, 1)
+  assert.equal(data.rowCount,5)
+  assert.equal(data.columnCount,4)
+  assert.deepEqual(data.rows[1].cells, ['0001','Synthetic sample',12.5,true])
+  assert.deepEqual(data.rows[2], {sourceRow:3,cells:[]})
+  assert.equal(data.rows[3].cells[0],null)
+  assert.ok(data.rows[3].cells[1] instanceof Date)
+  assert.equal(data.rows[3].cells[2].formula,'C2*2')
+  assert.equal(data.rows[3].cells[2].result,25)
+  const cells = data.rows[4].cells
+  assert.equal(cells[0].richText,'Rich text')
+  assert.equal(cells[1].hyperlink,'https://example.invalid/private-marker')
+  assert.equal(cells[2].error,'#N/A')
+  assert.equal(cells[3].result,0)
+  assert.throws(() => readSheet(workbook,2))
+})
+test('explicit worksheet choice', async () => {
+  const workbook = await open(fixture(true))
+  assert.equal(workbook.usable.length,2)
+  assert.equal(readSheet(workbook,4).rows[0].cells[0],'Second sheet')
+})
+test('empty, invalid and oversized sheets fail', async () => {
+  await assert.rejects(openWorkbook(new ArrayBuffer(128)), /Corrupt/)
+  const book = new ExcelJS.Workbook()
+  const sheet = book.addWorksheet('Empty')
+  await assert.rejects(open(book), /Empty worksheet/)
+  sheet.getCell(1,201).value = 'test'
+  await assert.rejects(open(book), /columns/)
+  sheet.getCell(100001,1).value = 'test'
+  await assert.rejects(open(book), /rows/)
+})
+
+
+test('workbook rejects traversal entry names before parsing', async () => {
+  const { zipSync } = await import('fflate')
+  const zip = zipSync({'xl/workbook.xml': new Uint8Array(), '../unexpected': new Uint8Array()})
+  await assert.rejects(openWorkbook(zip.buffer), /entry path/)
+})
+
+test('prefixed SpreadsheetML with absolute table targets preserves transaction text', async () => {
+  const { zipSync, unzipSync, strFromU8, strToU8 } = await import('fflate')
+  const book = new ExcelJS.Workbook()
+  book.addWorksheet('Bank').addTable({
+    name: 'Transactions', ref: 'A4', columns: [{name:'Reference'}, {name:'Withdrawal'}],
+    rows: [['<x:keep>', '2,500.00']],
+  })
+  const parts = unzipSync(new Uint8Array(await book.xlsx.writeBuffer()))
+  for (const [name, bytes] of Object.entries(parts)) {
+    const xml = strFromU8(bytes)
+    if (xml.includes('xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"')) {
+      parts[name] = strToU8(xml.replace('xmlns=', 'xmlns:x=').replace(/<(\/?)([a-zA-Z]\w*)(?=[\s/>])/g, '<$1x:$2'))
+    } else if (name.endsWith('sheet1.xml.rels')) {
+      parts[name] = strToU8(xml.replace('../tables/', '/xl/tables/'))
+    }
+  }
+  const data = readSheet(await openWorkbook(zipSync(parts).buffer), 1)
+  assert.deepEqual(data.rows[4].cells, ['<x:keep>', '2,500.00'])
+})

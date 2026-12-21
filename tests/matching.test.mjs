@@ -1,0 +1,138 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { defaults, decimal } from '../src/features/reconciliation/normalization/values.ts'
+import {
+  prepare,
+  verify,
+  classify,
+  results,
+  decide,
+  validate,
+  configDefaults,
+  key,
+} from '../src/features/reconciliation/matching/engine.ts'
+const settings = { ...defaults, calendar: 'AD', profile: 'International', convention: 'Positive inflow' }
+function data(id, records) {
+  return {
+    confirmed: true,
+    revision: 7,
+    sourceDatasetId: id,
+    mapping: { datasetId: id, amount: { kind: 'single' } },
+    settings,
+    rows: records.map(({ date = '2025-12-31', value = '100', ...overrides }, i) => ({
+      id: id + ':' + (i + 2),
+      sourceDatasetId: id,
+      sourceRowNumber: i + 2,
+      transactionDate: { calendar: 'AD', date },
+      reference: '000-A',
+      amount: decimal(value, settings, 'USD'),
+      direction: value.startsWith('-') ? 'outflow' : 'inflow',
+      currencyCode: 'USD',
+      rowStatus: 'ready',
+      ...overrides,
+    })),
+  }
+}
+async function fixture(a = [{}], b = [{}], config = {}) {
+  const bank = data('b', a),
+    ledger = data('l', b),
+    original = structuredClone([bank, ledger])
+  const input = {
+    bank: await prepare(bank),
+    ledger: await prepare(ledger),
+    config: { ...configDefaults, ...config },
+  }
+  const edges = []
+  for (const i of a.keys()) for (const j of b.keys()) edges.push(verify(input, i, j))
+  const r = results(input, classify(input, edges))
+  assert.deepEqual([bank, ledger], original)
+  return r
+}
+test('Unicode, case, punctuation and zeros', async () => {
+  assert.equal(key('  ０００-Ａ  B '), '000-a b')
+  assert.equal((await fixture([{ reference: '000-a' }])).exact[0].matchingRule, 'Exact reference')
+  for (const reference of ['0-A', '000A'])
+    assert.equal((await fixture([{ reference }])).pending[0].referenceComparison, 'Conflict')
+  for (const reference of [null, ''])
+    assert.equal((await fixture([{ reference }])).exact[0].matchingRule, 'Exact amount and date')
+  assert.equal(
+    (await fixture([{}], [{}], { reference: false })).exact[0].matchingRule,
+    'Exact amount and date',
+  )
+  assert.equal((await fixture([{}], [{}], { automatic: false })).pending.length, 1)
+})
+test('coefficient alignment, grouping, signed values and precision', async () => {
+  const huge = '9'.repeat(60) + '.' + '1'.repeat(18)
+  for (const [a, b] of [
+    ['100.00', '100.00'],
+    ['100', '100.00'],
+    ['1,000.50', '1000.50'],
+    [huge, huge],
+    ['-0.100', '-0.1'],
+  ]) {
+    const r = await fixture([{ value: a }], [{ value: b }])
+    assert.equal(r.exact.length, 1)
+    assert.equal(r.bankRevision, 7)
+  }
+  await assert.rejects(fixture([{ value: huge }], [{ value: huge.slice(0, -1) + '2' }]))
+  for (const diff of [{ value: '-100' }, { currencyCode: 'INR' }, { value: '101' }])
+    await assert.rejects(fixture([diff]))
+})
+test('ineligible zeros, invalid dates, BS calendar and direction conflicts', async () => {
+  const bank = await prepare(
+    data('b', [
+      { value: '0', direction: 'zero' },
+      { date: '2026-02-29' },
+      { transactionDate: { calendar: 'BS', date: '2082-02-01' } },
+      { direction: 'outflow' },
+      { currencyCode: null },
+      { amount: null },
+      { amount: { canonical: '1', coefficient: '2', scale: 0 } },
+    ]),
+  )
+  const r = results({ bank, ledger: await prepare(data('l', [])), config: configDefaults }, [])
+  assert.equal(r.ineligible.length, 7)
+})
+for (const days of [1, 2, 3, 7])
+  test('Gregorian year boundary ' + days, async () => {
+    const b = [{ date: '2026-01-0' + days }]
+    const r = await fixture([{}], b, { days })
+    assert.equal(r.pending[0].dateDifferenceDays, days)
+    await assert.rejects(fixture([{}], b, { days: days - 1 }))
+    await assert.rejects(fixture([{ reference: 'conflict' }], b, { days }))
+  })
+for (const [a, b] of [
+  [1, 2],
+  [2, 1],
+  [2, 2],
+])
+  test('bidirectional collision ' + a + 'x' + b, async () => {
+    const r = await fixture(Array(a).fill({}), Array(b).fill({}))
+    assert.equal(r.exact.length, 0)
+    assert.equal(r.duplicates.length, (a === 2 ? 2 : 0) + (b === 2 ? 2 : 0))
+    const p = r.pending[0],
+      accepted = decide(r, p, 'accepted')
+    assert.equal(accepted.pending.length, (a - 1) * (b - 1))
+    assert.throws(() => validate(r.input, [accepted.accepted[0], accepted.accepted[0]]))
+    assert.throws(() => decide(accepted, r.pending[1], 'accepted'))
+    const undone = decide(accepted, accepted.accepted[0], 'undo')
+    assert.equal(undone.pending.length, a * b)
+    const rejected = decide(undone, undone.pending[0], 'rejected')
+    assert.equal(rejected.pending.length, a * b - 1)
+    assert.equal(rejected.history.length, 3)
+    assert.equal(decide(rejected, rejected.rejected[0], 'undo').pending.length, a * b)
+  })
+test('later tolerance collision blocks exact; acceptance revalidates source', async () => {
+  const r = await fixture([{}], [{}, { date: '2026-01-01' }], { days: 1 })
+  assert.equal(r.pending.length, 2)
+  assert.equal(r.duplicates.length, 0)
+  r.input.bank.rows[0].row.amount.canonical = '9'
+  assert.throws(() => decide(r, r.pending[0], 'accepted'))
+})
+test('ownership and confirmation', async () => {
+  const d = data('b', [{}])
+  await assert.rejects(prepare({ ...d, confirmed: false }))
+  await assert.rejects(prepare({ ...d, sourceDatasetId: 'x' }))
+  d.rows[0].id = 'stale'
+  await assert.rejects(prepare(d))
+})

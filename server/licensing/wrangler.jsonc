@@ -1,0 +1,37 @@
+{
+  "name": "recondesk-licensing",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "vars": {
+    "MODE": "DEVELOPMENT"
+  },
+  "triggers":{"crons":["17 * * * *"]},
+  "env": {
+    "sandbox": {
+      "name": "recondesk-sandbox",
+      "vars": {
+        "MODE": "PADDLE_SANDBOX"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "licensing-sandbox",
+          "database_id": "REPLACE_sandbox"
+        }
+      ]
+    },
+    "production": {
+      "name": "recondesk-production",
+      "vars": {
+        "MODE": "PADDLE_LIVE"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "licensing-production",
+          "database_id": "REPLACE_production"
+        }
+      ]
+    }
+  }
+}
