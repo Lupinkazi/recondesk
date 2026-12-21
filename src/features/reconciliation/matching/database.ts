@@ -9,21 +9,16 @@ function strings(values: string[]) {
   return builder.finish().toVector()
 }
 import type { NormalizedDataset } from '../normalization/engine'
-import { check, classify, key, prepare, results, verify, type Config, type Side } from './engine'
+import { check, classify, prepare, results, verify, type Config, type Side } from './engine'
 import type { AsyncDuckDBConnection } from '@duckdb/duckdb-wasm'
 
+// Transfer only SQL candidate fields. Source identity and review data stay in Side.
 const columns = [
-  'transaction_id',
-  'source_dataset_id',
-  'source_row_number',
   'transaction_date',
   'amount_key',
   'direction',
   'currency_code',
   'reference_key',
-  'description_key',
-  'row_status',
-  'calendar_system',
   'idx',
 ]
 async function stage(
@@ -38,17 +33,11 @@ async function stage(
     const batch = side.rows
       .slice(start, start + 4096)
       .map(({ row: r, date, amount, ref }, i) => [
-        r.id,
-        r.sourceDatasetId,
-        String(r.sourceRowNumber),
         date,
         amount,
         r.direction,
         r.currencyCode ?? '',
         ref,
-        key(r.description),
-        r.rowStatus,
-        r.transactionDate?.calendar ?? '',
         String(start + i),
       ])
     const vectors = Object.fromEntries(columns.map((k, j) => [k, strings(batch.map((row) => row[j]))]))
