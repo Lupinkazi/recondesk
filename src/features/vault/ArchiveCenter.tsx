@@ -158,8 +158,8 @@ export function ArchiveCenter({
     ['history', 'queue', 'reports'].includes(page) ? 'Saved Reconciliations' : ''),
     [name, rename] = useState(''),
     [unassigned, allow] = useState(false)
-  const [quota, estimate] = useState(''),
-    [download, stamp] = useState('No download this session')
+  const [quota, estimate] = useState('')
+  const { download, recordDownload: stamp } = v
   const data = v.data
   if (!data) return <div className="vault archive">{v.exists !== undefined && <Restore v={v} />}</div>
   const list = data.archives ?? [],

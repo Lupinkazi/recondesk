@@ -96,6 +96,13 @@ def restore(browser,page,size,errors,requests):
     expect(a).to_contain_text("Download initiated")
     a.screenshot(path="screenshots/archive-backup.png")
     assert b"Synthetic close" not in file.read_bytes()
+    if journey:
+        page.get_by_role("navigation").get_by_role("link", name="Overview").click()
+        expect(page.locator(".activity")).to_contain_text("Backup: Download initiated")
+        expect(page.get_by_role("region",name="Recent reports")).to_be_visible()
+        button("Lock Now")
+        expect(page.locator(".activity")).not_to_contain_text("Download initiated")
+        expect(page.get_by_role("region",name="Recent reports")).to_have_count(0)
     page=browser.new_page(viewport={"width":1440,"height":1100})
     page.set_default_timeout(8000)
     page.on("pageerror",lambda e:errors.append(str(e)))

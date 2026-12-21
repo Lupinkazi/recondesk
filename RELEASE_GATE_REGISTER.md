@@ -54,3 +54,7 @@ Added manifest and app icons, offline warning, asset cache guards, packaging ver
 ## H — commercial preparation; external verification BLOCKED
 
 Scoped sandbox destination validation passed negative fixtures. Forced types, lint, 81/81 tests, build, Pages verification, Chromium normalization and synthetic activation/offline/recovery passed. Revoked and suspended synthetic grants each passed draft, finalized and reopened exports, encrypted backup, historical restore, privacy and 12 axe scans. No provider contact, real mail, merchant approval or public checkout. See commercial register.
+
+## D follow-up — session indicators
+
+Backup initiation metadata now survives route changes and clears at lock. Recent report manifests are shown only for a session associated with the unlocked archive list. No persisted vault fields added. Forced types, lint, 81/81 tests, build, Pages, Chromium archive navigation/lock checks, 12 axe checks, normalization and matching passed. Separate timeout, termination, replacement and privacy tests passed Chrome 159, Edge 159, Firefox 157, WebKit 27.2 and Chromium 156.

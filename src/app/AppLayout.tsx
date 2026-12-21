@@ -205,7 +205,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
                 ledgerMapping={ledgerMapping}
               />
             ) : (
-              page === 'overview' ? <DashboardPage v={v} /> : null
+              page === 'overview' ? <DashboardPage v={v} session={matching.session} /> : null
             )}
           </Preferences.Provider></>}
         </main>

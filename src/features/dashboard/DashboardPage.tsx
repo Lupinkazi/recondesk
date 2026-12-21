@@ -1,3 +1,4 @@
+import type { Review } from '../reconciliation/review/service'
 import type { Vault } from '../vault/useVault'
 import { histories } from '../vault/history'
 import { useLicence } from '../../licensing/client'
@@ -50,9 +51,11 @@ function WelcomeSection() {
   )
 }
 
-export default function DashboardPage({ v }: { v: Vault }) {
+export default function DashboardPage({ v, session }: { v: Vault; session?: Review }) {
   const { current } = useLicence()
   const data = v.data
+  const reports = session && data?.archives?.some(a => a.session === session.session)
+    ? session.reports?.slice(-5).reverse() ?? [] : []
   const latest = histories(data?.archives ?? []).map(rows => rows.at(-1)!)
   const outstanding = latest.reduce((sum,a)=>sum+a.outstanding,0)
   const finalized = latest.filter(a=>a.status==='FINALIZED').length
@@ -88,6 +91,11 @@ export default function DashboardPage({ v }: { v: Vault }) {
               {!latest.length && <p>No saved reconciliations yet. Complete matching, then save a revision.</p>}
               {latest.slice(0,5).map(a=><p key={a.id}><strong>{a.name}</strong> · {data.clients.find(c=>c.id===a.client)?.name ?? 'Unassigned'} · {a.status} · Revision {a.revision} · {new Date(a.saved).toLocaleString()} · {a.pairs} pairs · {a.outstanding} outstanding</p>)}
               <p><a href={pages.history.href}>Open saved work</a> · <a href={pages.backup.href}>Back up and verify</a></p>
+              <p>Backup: {v.download}. A download does not verify restoration.</p>
+              {reports.length > 0 && <section aria-label="Recent reports">
+                <h3 className="card-heading">Generated in the open reconciliation</h3>
+                {reports.map(report=><p key={report.reportId}>{report.exportFormat} / {report.reportStatus} / {new Date(report.generatedAt).toLocaleString()}</p>)}
+              </section>}
               <p>Encrypted archive chunks: {(data.archives ?? []).reduce((sum,a)=>sum+a.bytes,0).toLocaleString()} bytes. Verify a separate backup before clearing browser data.</p>
             </>}
             <p><a href={pages.license.href}>Licence status</a>: {current ? current.state : 'No verified grant loaded'}</p>
