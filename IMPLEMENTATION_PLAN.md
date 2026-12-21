@@ -19,3 +19,4 @@ B: local structure checks, dependency remediation and regression evidence record
 C: local website and isolated demo validated. Publication remains gated. D reuses existing encrypted revision metadata.
 D — workspace checkpoint: see release register for validated scope and outstanding work.
 E — regional starting points: see release register for validated scope and outstanding work.
+F — advisory settlement checkpoint: see release register for validated scope and outstanding work.

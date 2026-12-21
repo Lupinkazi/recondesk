@@ -42,3 +42,7 @@ Latest unlocked revision summaries, searchable client/status/UTC save-date histo
 ## E — regional starting points
 
 Explicit Nepal, India, US, UK, Germany, Canada and Australia presets reuse existing date-only and exact decimal parsers. Mapped currency keeps priority; default use requires confirmation and direction resets. English catalogue fallback only. No BS conversion, reviewed translations, FX or vendor integration claims. Forced types, lint, 79/79 tests, build, Pages package, Chromium normalization, matching retry, archive journey and 12 axe samples passed. More UI catalogue coverage, audit timezone display and vendor adapters remain open.
+
+## F — advisory settlement checkpoint
+
+whole-reference-v1 explicitly opted-in suggestions compare one unmatched row against 2–20 rows on the opposite side. Equal BigInt magnitudes, normalized reference, date, direction and currency required. Excludes duplicates and reserved rows. No posting, approval mutation, persisted schema or exact engine change. Split posting, fees, partial payments, tolerances and balance reconciliation remain open. Forced types, lint, 80/80 tests on rerun, build, Pages package, matching browser, archive restore and 12 axe checks passed. First suite encountered an intermittent ExcelJS Node streaming-reader missing workbook model at worksheet parse; unchanged isolated and full reruns passed. Browser uses in-memory load, not this test-only stream. Keep reliability follow-up open.

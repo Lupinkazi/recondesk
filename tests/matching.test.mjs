@@ -136,3 +136,25 @@ test('ownership and confirmation', async () => {
   d.rows[0].id = 'stale'
   await assert.rejects(prepare(d))
 })
+
+test('whole-reference-v1 exact grouped settlements are advisory in either direction', async () => {
+  const { settlementSuggestions, settlementVersion } = await import('../src/features/reconciliation/matching/settlements.ts')
+  assert.equal(settlementVersion, 'whole-reference-v1')
+  async function singles(left,right) {
+    const input = { bank:await prepare(data('b',left)),ledger:await prepare(data('l',right)),config:configDefaults }
+    return results(input, [])
+  }
+  const one = [{value:'9007199254740993.30'}]
+  const many = [{value:'9007199254740993.1'}, {value:'0.20'}]
+  for (const [a,b] of [[one,many],[many,one]]) {
+    const r = await singles(a,b)
+    const before = structuredClone(r)
+    const [proposal] = settlementSuggestions(r)
+    assert.equal(proposal.value,'9007199254740993.30')
+    assert.deepEqual(proposal.bank.map(x=>x.row.id),a.map((_,i)=>'b:'+(i+2)))
+    assert.deepEqual(r,before)
+  }
+  for (const diff of [{value:'0.21'}, {date:'2026-01-01'}, {currencyCode:'NPR'}, {reference:'other'}, {value:'-0.20'}])
+    assert.deepEqual(settlementSuggestions(await singles(one,[many[0],{...many[1],...diff}])),[])
+  assert.deepEqual(settlementSuggestions(await singles([{value:'2'}],[{value:'1'},{value:'1'}])),[])
+})
