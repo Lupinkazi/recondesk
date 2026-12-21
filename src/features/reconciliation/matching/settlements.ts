@@ -53,6 +53,7 @@ export function settlementChecks(result: Results) {
     }
   }
   const suggestions = [];
+  const months = new Map<string, Map<number, number>>();
   for (const { bank, ledger, blocked } of groups.values()) {
     if (
       blocked ||
@@ -75,7 +76,20 @@ export function settlementChecks(result: Results) {
     const left = sum(bank), right = sum(ledger);
     const exact = left === right;
     if (exact && bank.length === ledger.length) continue;
+    const first = bank[0];
+    const row = first.row;
+    const date = row.transactionDate?.date;
+    const [year, month, day] = date?.split("-").map(Number) ?? [];
+    const monthIndex = year * 12 + month - 1;
+    const series = JSON.stringify([result.input.bank.rows[first.i].ref, row.currencyCode,
+      row.direction, day, display(left, scale), display(right, scale), bank.length, ledger.length]);
+    if (date && row.transactionDate?.calendar === "AD") {
+      let seen = months.get(series);
+      if (!seen) months.set(series, seen = new Map());
+      seen.set(monthIndex, first.i);
+    }
     suggestions.push({
+      series, monthIndex,
       version: checkVersion, approval: "Unapproved", bank, ledger, exact,
       value: display(left, scale), ledgerValue: display(right, scale),
       residual: display(left > right ? left - right : right - left, scale),
@@ -83,5 +97,13 @@ export function settlementChecks(result: Results) {
       explanation: exact ? "Equal grouped totals" : "Unequal totals: check for a partial payment, fee or missing entry",
     });
   }
-  return suggestions;
+  // Monthly advisory v1: no tolerance, date rolling, inferred fees or automatic approval.
+  return suggestions.map(({ series, monthIndex, ...check }) => {
+    const previous = months.get(series)?.get(monthIndex - 1);
+    if (previous === undefined) return check;
+    const prior = result.input.bank.rows[previous].row;
+    return { ...check, explanation: check.explanation +
+      ". Monthly check v1: same reference, direction, currency, day, group size and totals as prior month (bank row " +
+      prior.sourceRowNumber + ", " + prior.transactionDate!.date + ")" };
+  });
 }

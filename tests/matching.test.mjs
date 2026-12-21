@@ -174,3 +174,15 @@ test('v2 residual checks verify source decimals, never post, and bound groups', 
   }
   assert.deepEqual(settlementChecks(await check(one,Array.from({length:21},(_,i)=>({value:String(i+1)})))),[])
 })
+
+test('monthly advisory requires consecutive dates and unchanged group totals across year boundary', async () => {
+  const { settlementChecks } = await import('../src/features/reconciliation/matching/settlements.ts')
+  const days=['2025-12-10','2026-01-10','2026-03-10','2026-04-10']
+  const bank=await prepare(data('b',days.map(date=>({date,value:'50'}))))
+  const ledger=await prepare(data('l',days.map((date,i)=>({date,value:i===3?'49.98':'49.99'}))))
+  const checks=settlementChecks(results({bank,ledger,config:configDefaults},[]))
+  assert.equal(checks.length,4)
+  assert.deepEqual(checks.map(c=>c.explanation.includes('Monthly check v1')),[false,true,false,false])
+  assert.match(checks[1].explanation,/bank row 2, 2025-12-10/)
+  assert.ok(checks.every(c=>c.approval==='Unapproved'))
+})
