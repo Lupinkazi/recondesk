@@ -145,12 +145,15 @@ function NormalizedPreview({ data, result: r }: { data: ImportedDataset; result:
   )
 }
 
-export function NormalizationPanel({ data, mapping }: { data: ImportedDataset; mapping: MappingSlot }) {
+import { proposal, type Profile } from './importProfiles'
+
+export function NormalizationPanel({ data, mapping, profile }: { profile?: Profile; data: ImportedDataset; mapping: MappingSlot }) {
   const { settings: s, result: r, update, run, pending, confirm, revision } = mapping.normalization
   const { amount, core } = mapping.state.mapping
   const bank = data.role === 'bank-statement'
   const title = (bank ? 'Bank Statement' : 'Accounting Ledger') + ' normalization'
   const split = amount.kind === 'debit-credit'
+  const suggested = profile && proposal(profile, split, !!core.currency)
   const labels = !split && amount.direction
   const text = messages()
   const custom = s.profile === 'Custom'
@@ -209,6 +212,9 @@ export function NormalizationPanel({ data, mapping }: { data: ImportedDataset; m
               Use text for exact trailing zeros or long identifiers.
             </Alert>
           )}
+          {profile && (suggested ?
+            <Button variant="outline" onClick={() => update(suggested)}>Apply {profile.name} and review settings</Button>
+            : <p role="alert">Profile amount rule conflicts with the confirmed columns. Check the mapping or edit the profile.</p>)}
           <div className="norm-grid">
             <Select label={text.preset} helperText={text.confirm} value=""
               options={[{ value: '', label: text.manual }, ...Object.entries(regions).map(([value, [name, currency, format, profile]]) =>

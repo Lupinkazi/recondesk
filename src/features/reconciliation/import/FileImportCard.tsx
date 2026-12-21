@@ -10,6 +10,8 @@ function formatSize(bytes: number) {
   return bytes < 1024 ** 2 ? (bytes / 1024).toFixed(1) + ' KiB' : (bytes / 1024 ** 2).toFixed(2) + ' MiB'
 }
 
+import { ProfileEditor } from './ProfileEditor'
+
 export function FileImportCard({ slot }: { slot: FileSlot }) {
   const input = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -37,12 +39,13 @@ export function FileImportCard({ slot }: { slot: FileSlot }) {
             <h2 className="section-heading">{title}</h2>
           </div>
           <p>{bank ? 'Import the statement provided by your bank.' : 'Import your accounting or bookkeeping records.'}</p>
-          <details>
+          <ProfileEditor slot={slot} />
+          {!slot.profile && <details>
             <summary>CSV options</summary>
             <Select label="Delimiter for next CSV" value={slot.delimiter} disabled={busy}
               options={Object.entries(csvDelimiters).map(([value, label]) => ({ value, label }))}
               onChange={event => slot.setDelimiter(event.target.value as CsvDelimiter)} />
-          </details>
+          </details>}
           <input hidden type="file" accept=".csv,.xlsx" aria-label={title}
             ref={input} onChange={event => {
               if (event.target.files) slot.start(event.target.files)

@@ -23,3 +23,19 @@ test('explicit Gregorian presets retain exact values and require confirmation', 
   }
   for(const lang of ['ne','hi','de','fr','es']) assert.equal(messages(lang),messages('en'))
 })
+
+test('portable v1 profiles round trip without accepting signs or fallback currency implicitly', async () => {
+  const { presets, parseProfile, proposal } = await import('../src/features/reconciliation/normalization/importProfiles.ts')
+  assert.equal(presets.length,8)
+  for (const p of presets) {
+    assert.deepEqual(parseProfile(JSON.stringify(p)),p)
+    assert.equal(proposal(p,false,true).fallback,'')
+    assert.equal(proposal(p,false,false).accepted,false)
+    assert.equal(proposal(p,false,false).convention,'')
+  }
+  const split = {...presets[1],convention:'Debit outflow'}
+  assert.equal(proposal(split,false,false),undefined)
+  assert.equal(proposal(split,true,false).fallback,'NPR')
+  for (const change of [{version:2},{profile:'constructor'},{currency:'XYZ'},{delimiter:'unknown'},{accepted:true},{name:null},{format:'auto'},{encoding:'ANSI'}])
+    assert.throws(()=>parseProfile(JSON.stringify({...split,...change})))
+})

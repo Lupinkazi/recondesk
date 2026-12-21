@@ -26,7 +26,20 @@ with sync_playwright() as pw:
             area.get_by_label("Amount representation").select_option("debit-credit")
         area.get_by_text("Apply Suggestions").click()
     area.get_by_text("Confirm Mappings",exact=True).click()
+    bank_card=page.get_by_role("region",name="Bank Statement",exact=True)
+    bank_card.get_by_text("Reusable import profile").click()
+    bank_card.get_by_label("Starting point").select_option(label="United States")
+    bank_card.get_by_text("Duplicate profile").click()
+    bank_card.get_by_label("Profile name").fill("Synthetic bank")
+    with page.expect_download() as download:
+        bank_card.get_by_text("Export profile").click()
+    bank_card.get_by_text("Clear profile").click()
+    bank_card.get_by_label("Import profile").set_input_files(download.value.path())
+    expect(bank_card.get_by_label("Profile name")).to_have_value("Synthetic bank")
+    bank_card.get_by_text("Reusable import profile").click()
     panels = page.locator(".normalization")
+    panels.first.get_by_text("Apply Synthetic bank and review settings").click()
+    expect(panels.first.get_by_label("Input date format",exact=True)).to_have_value("MM/DD/YYYY")
     for i, name in enumerate(["bank", "ledger"]):
         panel = panels.nth(i)
         def choose(label, value):

@@ -11,6 +11,7 @@ interface Slot {
 }
 
 export function useFileImport(role: FileRole) {
+  const [profile, setProfile] = useState<import('../normalization/importProfiles').Profile>()
   const [delimiter, setDelimiter] = useState<CsvDelimiter>('auto')
   const [slot, setSlot] = useState<Slot>({ status: 'idle' })
   const active = useRef<Worker | null>(null)
@@ -78,7 +79,7 @@ export function useFileImport(role: FileRole) {
   }
 
   const busy = slot.status === 'validating' || slot.status === 'parsing' || slot.status === 'selecting-worksheet'
-  return { restore:(dataset:ImportedDataset)=>{stop();setSlot({dataset,status:"ready"})}, ...slot, role, busy, delimiter, setDelimiter, start, select, remove, cancel: () => fail('Import cancelled. Select a file to retry.') }
+  return { profile, setProfile, restore:(dataset:ImportedDataset)=>{stop();setSlot({dataset,status:"ready"})}, ...slot, role, busy, delimiter, setDelimiter, start, select, remove, cancel: () => fail('Import cancelled. Select a file to retry.') }
 }
 
 export type FileSlot = ReturnType<typeof useFileImport>
