@@ -48,7 +48,7 @@
   max-width: 100%;
   padding: 7px 11px;
   border-radius: 6px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--control-border);
   font-weight: 500;
 }
@@ -64,7 +64,7 @@
 .vault summary {
   cursor: pointer;
   font-weight: 600;
-  color: #1d4ed8;
+  color: var(--primary-hover);
   font-size: 13px;
 }
 .vault button {
@@ -77,11 +77,11 @@
 }
 .vault button.primary {
   background: var(--primary);
-  color: white;
+  color: var(--surface);
 }
 .vault .danger,
 .vault [role='alert'] {
-  color: #b91c1c;
+  color: var(--error-text, #b91c1c);
 }
 .vault :disabled:not(fieldset) {
   opacity: 0.65;

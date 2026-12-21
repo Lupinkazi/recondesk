@@ -28,3 +28,4 @@ I: local audit recorded. Continue independent product work; publication and comm
 Check opening and closing balances by source and currency: local checkpoint recorded in release register.
 Add private browser diagnostics and matching cache checks: local checkpoint recorded in release register.
 Support explicit CSV delimiters and BOM-marked UTF-16: local checkpoint recorded in release register.
+Add workspace color schemes and table density controls: local checkpoint recorded in release register.

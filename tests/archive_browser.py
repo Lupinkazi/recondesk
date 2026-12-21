@@ -11,6 +11,9 @@ restriction = os.getenv("RECON_RESTRICTION")
 journey = os.getenv("RECON_JOURNEY") == "1"
 
 def setup(page):
+    if os.getenv('RECON_DARK') == '1':
+        page.emulate_media(color_scheme='dark')
+        expect(page.locator('.workspace')).to_have_attribute('data-theme', 'dark')
     if restriction:
         tab=page
         tab.goto(origin+"/?page=license")
@@ -104,6 +107,8 @@ def restore(browser,page,size,errors,requests):
         expect(page.locator(".activity")).not_to_contain_text("Download initiated")
         expect(page.get_by_role("region",name="Recent reports")).to_have_count(0)
     page=browser.new_page(viewport={"width":1440,"height":1100})
+    if os.getenv('RECON_DARK') == '1':
+        page.emulate_media(color_scheme='dark')
     page.set_default_timeout(8000)
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("websocket",lambda ws:errors.append("Unexpected WebSocket"))

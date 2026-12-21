@@ -17,15 +17,15 @@
   margin-bottom: 6px;
 }
 .licensing p {
-  color: #475569;
+  color: var(--subtle);
   margin: 6px 0 14px;
 }
 .licensing fieldset {
   min-width: 0;
 }
 .licensing article {
-  background: white;
-  border: 1px solid #dce3ed;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 22px;
   margin: 16px 0;
@@ -33,12 +33,12 @@
 .licensing button,
 .licensing input,
 .licensing textarea {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--control-border);
   border-radius: 7px;
   padding: 9px 13px;
   margin: 5px 6px 5px 0;
   max-width: 100%;
-  background: white;
+  background: var(--surface);
 }
 .licensing button {
   font-weight: 600;
@@ -55,7 +55,7 @@
 .licensing .primary,
 .licensing button[aria-pressed='true'] {
   background: var(--primary);
-  color: white;
+  color: var(--surface);
   border-color: var(--primary);
 }
 .licensing textarea,
@@ -89,6 +89,6 @@
   margin: 20px 0;
 }
 .licensing [role='status'] {
-  color: #1e40af;
+  color: var(--primary-hover);
   font-weight: 600;
 }

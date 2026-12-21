@@ -51,7 +51,7 @@ Stop at Block 14. Reassess against the [release checklist](RELEASE_CHECKLIST.md)
 
 ### Source and architecture
 
-Branch feature/recondesk-global-evolution. Original main 0fb480bd46c2349674d49df67450b1651f3e8b50; resumed cc35052. Evaluated code through f112f35. [Architecture](ARCHITECTURE.md) retains React, TypeScript, Vite, local DuckDB, immutable review snapshots, encrypted IndexedDB and separate device-bound licensing. A standalone static distribution now excludes workspace code. No origin change, vault migration, entitlement change, remote statement processing or new financial persistence.
+Branch feature/recondesk-global-evolution. Original main 0fb480bd46c2349674d49df67450b1651f3e8b50; resumed cc35052. Initial assessment through f112f35; subsequent local checks below. [Architecture](ARCHITECTURE.md) retains React, TypeScript, Vite, local DuckDB, immutable review snapshots, encrypted IndexedDB and separate device-bound licensing. A standalone static distribution now excludes workspace code. No origin change, vault migration, entitlement change, remote statement processing or new financial persistence.
 
 | Checkpoint | Changed surfaces and purpose |
 |---|---|
@@ -61,9 +61,13 @@ Branch feature/recondesk-global-evolution. Original main 0fb480bd46c2349674d49df
 | be2b85a | Regional starting points and English message catalogue. No browser-locale inference. |
 | d94fef1 | Opt-in whole-reference-v1 grouping for investigation only. No automatic or posted grouped matches. |
 | 69720af | Install metadata, cache guards, CI definition, local Worker verifier and repository reporting guidance. |
+| 7d0a9b1 | Review controls for independent temporary opening and closing balances, split by source and currency. |
+| 3778939 | Workspace help, local-only capability export, service-worker cache status and eviction tests. |
+| 536f2de | Per-source CSV separators, strict UTF-16 BOM support and row diagnostics. |
+| Appearance follow-up | Workspace settings, shared color tokens, compact tables, accessibility and browser CI coverage. No new runtime package. PyMuPDF used only by CI to inspect synthetic PDFs. |
 | 5322684 | Isolated sandbox checkout destination and returned transaction validation. No live adapter. |
 
-For the exact path inventory use git diff --name-status cc35052..f112f35. See the [register](RELEASE_GATE_REGISTER.md) for per-checkpoint failures, corrections and scope.
+For the exact path inventory use git diff --name-status cc35052..HEAD. See the [register](RELEASE_GATE_REGISTER.md) for per-checkpoint failures, corrections and scope.
 
 ### Evidence and limits
 
@@ -76,8 +80,8 @@ For the exact path inventory use git diff --name-status cc35052..f112f35. See th
 
 ### Remaining work in order
 
-1. Keep trusted input limits. Stress workbook object allocations, constrained devices, timing variance and failure recovery. Finish workspace theme/density, account metadata, reporting customization, regional profiles, reviewed translations and validated calendar research. Do not infer missing account fields, BS dates or exchange rates.
-2. Design versioned approval and residual accounting for advanced settlements, fees, reversals and partial payments before any mutation. Require independent totals, audit provenance and immutable history. Broader adapters and additional report types remain outstanding. Temporary opening and closing checks and local browser diagnostics now supplement the original assessment. See the [register](RELEASE_GATE_REGISTER.md) for follow-up results; these do not certify a release artifact.
+1. Keep trusted input limits. Stress workbook object allocations, constrained devices, timing variance and failure recovery. Finish account metadata, reporting customization, regional profiles, reviewed translations and validated calendar research. Do not infer missing account fields, BS dates or exchange rates.
+2. Design versioned approval and residual accounting for advanced settlements, fees, reversals and partial payments before any mutation. Require independent totals, audit provenance and immutable history. Broader adapters, persisted delimiter profiles and additional report types remain outstanding. Temporary opening and closing checks and local browser diagnostics now supplement the original assessment. See the [register](RELEASE_GATE_REGISTER.md) for follow-up results; these do not certify a release artifact.
 3. Assign isolated staging resources and test DNS, HTTPS, worker routing, D1, budgets, cache eviction, interrupted updates, previous releases, rollback and enforced CSP. Run actual Safari, Android, iOS and human assistive-technology walkthroughs. Verify CI on a reviewed PR.
 4. Obtain written seller and Nepal payout eligibility, real sandbox IDs and controlled delivery. Verify provider orders, callbacks, duplicate handling, adjustments, email retry and device recovery. Preserve named-user USD 39/99 once, two/three browsers, perpetual eligible v1 and twelve months of updates.
 5. Confirm entity, contact, publication domain, processor terms, distribution rights and counsel review. Reassess both decisions against the [checklist](RELEASE_CHECKLIST.md). Require separate explicit approval for publication, deployment and live sales.
@@ -85,3 +89,7 @@ For the exact path inventory use git diff --name-status cc35052..f112f35. See th
 ### Rollback
 
 No server change to undo. Preserve original storage and verify an encrypted backup in another profile first. Create a separate review branch at cc35052 for comparison, or revert the focused changes newest first on a review branch. Use isolated npm ci, rebuild and repeat synthetic revision, grant and restore checks. Do not clear the original profile or assume a different origin shares storage. Apply the [runbook](ROLLBACK_RUNBOOK.md) for any future hosted rollback.
+
+### Local follow-up validation
+
+With regional CSV, balance checks, diagnostics and appearance changes: forced TypeScript, ESLint, 87/87 tests, workspace and standalone public builds, both npm audits (zero findings), local Pages verifier and simulated activation, cache eviction and offline recovery passed. Disposable SHA256SUMS digest F59B67B18683242F5BF74C076860D19A5085A420798884F61A4EA73B7C91DD4F. Chromium returned zero violations in 36 axe samples (19 site, 13 dark archive journey, two help, two appearance). Forced-color navigation was checked by emulation only. No hosted CI execution, new device certification, merchant evidence or release clearance. Both decisions remain NO-GO.

@@ -57,3 +57,7 @@ Rows | Three columns | Ten columns (--wide)
 100,000 | 155 / 3215 / 1292 | 254 / 7975 / 1239
 
 The extra SAX pass trades CPU for rejecting large ranges before materialization. At 100k narrow, 3215 ms versus 2371 ms before preflight and 3025 ms at baseline. Not a median or device memory measurement. Both fixtures independently checked each source against 500,005,100,000 USD cents at 100k.
+
+### Follow-up after regional CSV changes
+
+Repeated single local samples at 100k, CSV / XLSX / both normalizations (ms): narrow 153 / 2979 / 1263; wide 252 / 8004 / 1275. Both scripts passed independent financial controls at 1k, 10k, 50k and 100k. Not a statistically controlled speed comparison. Browser peak RSS and constrained-device ceilings still unverified.

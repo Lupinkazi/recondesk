@@ -26,3 +26,7 @@ Open Help and Documentation and select Check this browser. The preview lists bro
 ### Regional CSV files
 
 Each source has its own CSV options. Automatic checks commas, semicolons and tabs. Choose an explicit separator before selecting or dropping a file, including Pipe for vertical bars. Changes affect the next CSV, never an existing preview. Replace the file to retry. Check identifiers, decimal commas, quoted lines and column boundaries before confirming. Use UTF-8 or UTF-16 with a byte order mark. Other encodings are not inferred. Re-export as UTF-8 if text looks wrong.
+
+### Workspace appearance
+
+Open Settings even while locked. Use device setting follows light and dark changes, or select either mode explicitly. Compact reduces table padding without changing values. Appearance settings last across workspace navigation until reload. They are not stored in the vault, backup or browser storage.

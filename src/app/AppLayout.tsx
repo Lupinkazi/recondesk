@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useColumnMapping } from '../features/reconciliation/mapping/useColumnMapping'
 import { useFileImport } from '../features/reconciliation/import/useFileImport'
 import { Icon } from '../components/Icon'
-import { Button } from '../components/ui'
+import { Button, Card, CardContent, Select } from '../components/ui'
 import DashboardPage from '../features/dashboard/DashboardPage'
 import NewReconciliationPage from '../features/reconciliation/NewReconciliationPage'
 import { currentPage, groups, pages, type Page } from './navigation'
@@ -55,6 +55,15 @@ function AppSidebar({ page, close }: SidebarProps) {
 
 export default function AppLayout({ page: initialPage }: { page: Page }) {
   const [page, setPage] = useState(initialPage)
+  const [theme, setTheme] = useState('system')
+  const [density, setDensity] = useState('comfortable')
+  const [systemDark, setSystemDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setSystemDark(media.matches)
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
   const [online, setOnline] = useState(navigator.onLine)
   useEffect(() => {
     const sync = () => setOnline(navigator.onLine)
@@ -130,7 +139,8 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
   }, [])
 
   return (
-    <div className="workspace" onClick={navigate}>
+    <div className="workspace" onClick={navigate} data-density={density}
+      data-theme={theme === 'system' ? (systemDark ? 'dark' : 'light') : theme}>
       <title>{pages[page].title + ' — ReconDesk'}</title>
       <AppSidebar page={page} />
       <dialog className="drawer" ref={drawer} aria-label="Navigation">
@@ -157,6 +167,16 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
           {!online && <p role="alert">Offline. Matching requires cached database files. Reconnect if a tool cannot load.</p>}
           {page==='license'?<Licensing/>:page==='help'?<HelpPage/>:<>
           {page !== 'overview' && page !== 'new' && <h1 className="page-title">{pages[page].title}</h1>}
+          {page === 'settings' && <Card><CardContent>
+            <h2 className="section-heading">Appearance</h2>
+            <p>Applies until reload. No vault or browser storage needed.</p>
+            <div className="appearance-options">
+              <Select label="Color scheme" value={theme} onChange={event => setTheme(event.target.value)}
+                options={[{value:'system', label:'Use device setting'}, {value:'light', label:'Light'}, {value:'dark', label:'Dark'}]} />
+              <Select label="Table density" value={density} onChange={event => setDensity(event.target.value)}
+                options={[{value:'comfortable', label:'Comfortable'}, {value:'compact', label:'Compact'}]} />
+            </div>
+          </CardContent></Card>}
           <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />
           {!v.data && page !== 'new' && page !== 'overview' && <p>Create or unlock a vault to view saved work. No saved data is shown while locked.</p>}
           {page==='reports' && v.data && <p>Open a saved revision, then choose Export Center in the review workspace. Downloads are not tracked.</p>}

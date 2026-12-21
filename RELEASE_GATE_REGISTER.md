@@ -78,3 +78,7 @@ Help now previews and downloads capability flags only. Chromium verified missing
 ## Support explicit CSV delimiters and BOM-marked UTF-16
 
 Independent next-file settings, strict decoding, malformed record locations and one-column warnings. Forced types, lint, 87/87 tests, production build and Pages passed. Chromium confirmed decimal commas, Unicode, mobile slot isolation, cancellation, replacement, archive restore, diagnostics and 15 clean axe scans. No automatic legacy code page guessing or saved profile migration. Technical and commercial NO-GO unchanged.
+
+## Add workspace color schemes and table density controls
+
+Session-only device, light and dark settings plus compact tables. Tested device preference changes, history, reload, 320px reflow, forced-color current navigation, exact text and spacing. Forced types, lint, 87/87 tests, both production builds, local Pages, full and production audits (zero), simulated licensing, cache eviction, import and encrypted archive restore passed. Chromium axe returned zero violations in 36 samples including dark review. Repeated 100k narrow and wide exact controls passed. CI expanded but hosted run not available. Technical and commercial NO-GO unchanged.
