@@ -44,3 +44,16 @@ Wrangler 4.176.0 GET of the packaged WASM with Accept-Encoding: br, gzip returne
 Same three-column synthetic harness and original sizes, CSV / XLSX / normalization milliseconds: 1k 6/102/29, 10k 34/283/181, 100k 157/2371/1355. Parser worker 968,914 bytes (+311). See [baseline](RELEASE_GATE_REGISTER.md). Single runs cannot establish a speedup.
 
 Extended harness now verifies scale and an independent arithmetic-series USD cents total for each source. Concurrent browser run: 1k 7/136/58, 10k 63/616/249, 50k 84/1218/656, 100k 154/2440/1587. The 10k variance warrants controlled repeated measurements; no performance gate closed. Wide-file peak memory and constrained hardware remain outstanding.
+
+## Structural preflight (Phase B)
+
+Node 24.21.0, single Windows samples. CSV / XLSX / normalize both, milliseconds:
+
+Rows | Three columns | Ten columns (--wide)
+---|---|---
+1,000 | 7 / 125 / 27 | 9 / 238 / 36
+10,000 | 24 / 406 / 175 | 49 / 949 / 231
+50,000 | 81 / 1677 / 712 | 138 / 4357 / 706
+100,000 | 155 / 3215 / 1292 | 254 / 7975 / 1239
+
+The extra SAX pass trades CPU for rejecting large ranges before materialization. At 100k narrow, 3215 ms versus 2371 ms before preflight and 3025 ms at baseline. Not a median or device memory measurement. Both fixtures independently checked each source against 500,005,100,000 USD cents at 100k.

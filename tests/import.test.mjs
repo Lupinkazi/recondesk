@@ -119,3 +119,14 @@ test('XLSX rejects incorrect expansion sizes and checksum, then recovers', async
   await assert.rejects(openWorkbook(bytes.buffer), /checksum/)
   assert.ok((await open(fixture(true))).usable.length)
 })
+
+test('preflight rejects sparse coordinates, oversized ranges, DTD and depth before ExcelJS', async () => {
+  const { checkStructure } = await import('../src/features/reconciliation/import/structure.ts')
+  const check = xml => checkStructure({ 'xl/worksheets/sheet1.xml': new TextEncoder().encode(xml) })
+  for (const part of ['<row r="100001"/>', '<c r="GS1"/>', '<mergeCell ref="A1:D100000"/>',
+    '<dataValidation sqref="A1:B100000 C1:D100000"/>', '<col max="99999"/>', '<x>'.repeat(65) + '</x>'.repeat(65)]) {
+    assert.throws(() => check('<worksheet><c r="A1"/>' + part + '</worksheet>'), /limits|columns|rows/)
+  }
+  assert.throws(() => check('<!DOCTYPE worksheet><worksheet><c r="A1"/></worksheet>'), /limits/)
+  check('<worksheet><row r="100000"><c r="GR100000"/></row></worksheet>')
+})

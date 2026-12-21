@@ -13,6 +13,7 @@ for (const n of [1000, 10000, 50000, 100000]) {
     "2024-02-29",
     String(i + 1) + ".01",
     "USD",
+    ...(process.argv.includes("--wide") ? ["INV-001", "Synthetic supplier", "Transfer", "Branch", "REF", "Cleared", "A"] : []),
   ]);
   book.addWorksheet("Ledger").addRows(rows);
   const bytes = Uint8Array.from(await book.xlsx.writeBuffer()).buffer;

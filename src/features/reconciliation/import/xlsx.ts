@@ -1,3 +1,4 @@
+import { checkStructure } from './structure.ts'
 import ExcelJS from 'exceljs'
 import { Inflate, strFromU8, strToU8, zipSync } from 'fflate'
 import { dimensions, ImportError, limits } from './limits.ts'
@@ -32,6 +33,7 @@ function unpack(input: Uint8Array, method: number, expected: number, checksum: n
 
 // Check declared ZIP expansion before ExcelJS materializes the document.
 function checkArchive(buffer: ArrayBuffer) {
+  if (buffer.byteLength > limits.xlsx) throw new ImportError('File too large. Export a smaller XLSX file.')
   const view = new DataView(buffer)
   const u32 = (i: number) => view.getUint32(i, true)
   const u16 = (i: number) => view.getUint16(i, true)
@@ -54,7 +56,7 @@ function checkArchive(buffer: ArrayBuffer) {
     if (name.startsWith('/') || name.includes('\\') || name.split('/').includes('..') || /^[a-z]:/i.test(name))
       throw new ImportError('Invalid workbook entry path. Export a plain XLSX file.')
     if (name === 'xl/workbook.xml') workbook = true
-    if (!name || name in parts || name in Object.prototype || name.includes('\0')) throw new Error()
+    if (!name || name.split('/').includes('.') || name.includes('//') || name in parts || name in Object.prototype || name.includes('\0')) throw new Error()
     const local = u32(pos + 42)
     const method = u16(pos + 10)
     if (u32(local) !== 0x04034b50 || u16(local + 6) !== u16(pos + 8) ||
@@ -76,6 +78,7 @@ function checkArchive(buffer: ArrayBuffer) {
 function excelInput(buffer: ArrayBuffer) {
   // Pass only checked bytes to ExcelJS, never the original compressed stream.
   const parts = checkArchive(buffer)
+  checkStructure(parts)
   const path = 'xl/workbook.xml'
   if (!/<[\w.-]+:workbook\b/.test(strFromU8(parts[path]))) return zipSync(parts, { level: 0 }).buffer as ArrayBuffer
   for (const [name, part] of Object.entries(parts)) {

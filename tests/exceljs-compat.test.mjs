@@ -19,3 +19,13 @@ test('ExcelJS override compatibility: extended formatting and streaming ZIP read
   }
   assert.deepEqual(rows, [['Reference', 'Amount'], ['0001', '1234.50']])
 })
+
+test('both ExcelJS archiver utilities retain synchronous inclusion and exclusion', async () => {
+  const { createRequire } = await import('node:module')
+  const fromExcel = createRequire(import.meta.resolve('exceljs'))
+  const fromArchive = createRequire(fromExcel.resolve('archiver'))
+  for (const load of [fromArchive, createRequire(fromArchive.resolve('zip-stream'))]) {
+    const { file } = load('archiver-utils')
+    assert.deepEqual(file.expand({ cwd: process.cwd() }, ['package*.json', '!package-lock.json']), ['package.json'])
+  }
+})

@@ -15,3 +15,4 @@ Each phase ends with a reviewed diff, focused commit, evidence and updated gates
 | I decision | G, H, counsel | Review evidence, artifact hashes, notices, support and owner sign-off. No automatic deployment or merge. |
 
 Rollback local changes by reverting focused commits newest first on a review branch. Rebuild from the original lock and rerun the same gates. Never clear browser storage. For hosted rollback use [the runbook](ROLLBACK_RUNBOOK.md).
+B: local structure checks, dependency remediation and regression evidence recorded. Continue C independently of hardware gates.

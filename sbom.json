@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:579fe4ba-1fa3-4baf-9dba-3ee992d79425",
+  "serialNumber": "urn:uuid:ee642f3e-b608-4262-bb11-98b0b7608314",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T12:38:56.445Z",
+    "timestamp": "2026-12-21T05:51:34.420Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -1567,40 +1567,6 @@
       ]
     },
     {
-      "bom-ref": "concat-map@0.0.1",
-      "type": "library",
-      "name": "concat-map",
-      "version": "0.0.1",
-      "scope": "required",
-      "author": "James Halliday",
-      "description": "concatenative mapdashery",
-      "purl": "pkg:npm/concat-map@0.0.1",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/substack/node-concat-map.git"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "fd2aefe1db30c903417e8846a73f68e986f71b3dd2ad40ea047e6b4ee84647b6a1b656d82a7571c366c214c4658da03b1171da5d9f30b07768745bdb9212a6aa"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "core-js@3.51.0",
       "type": "library",
       "name": "core-js",
@@ -2287,179 +2253,35 @@
       ]
     },
     {
-      "bom-ref": "fs.realpath@1.0.0",
-      "type": "library",
-      "name": "fs.realpath",
-      "version": "1.0.0",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-      "description": "Use node's fs.realpath, but fall back to the JS implementation if the native one fails",
-      "purl": "pkg:npm/fs.realpath@1.0.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/isaacs/fs.realpath.git"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "38ed291f694ae9ad2166701d6aee48b731cf23aa5496f23b8cc567c54411b70e28c05db093c94e49a6ed1830933f81a0ae0d8c6c69d63bd5fc2b5b78f9f18c0f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "glob@7.2.3",
+      "bom-ref": "glob@15.0.8",
       "type": "library",
       "name": "glob",
-      "version": "7.2.3",
+      "version": "15.0.8",
       "scope": "required",
-      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-      "description": "a little globber",
-      "purl": "pkg:npm/glob@7.2.3",
+      "author": "Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/)",
+      "description": "the correct fast glob implementation in JavaScript",
+      "purl": "pkg:npm/glob@15.0.8",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz"
+          "url": "https://registry.npmjs.org/glob/-/glob-15.0.8.tgz"
         },
         {
           "type": "vcs",
-          "url": "git://github.com/isaacs/node-glob.git"
+          "url": "git@github.com:isaacs/node-glob.git"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9c5474ccba54d9809a471c28089bcbe94bc21f6245c85548bf04cbb087f6d40b8794cb240358614dd93e2e5609b4e958b7dbfa76fb330f604646a04bfa240af5"
+          "content": "ed50f7e5d3fd94f803e84f1022541c17152fdbc72ed381c4ec4b0b3b36f87ef6c999dcb735ace02c631df921ab6568e86f464f62e6d1cfde409bd33b6c7fd10d"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "balanced-match@1.0.2",
-      "type": "library",
-      "name": "balanced-match",
-      "version": "1.0.2",
-      "scope": "required",
-      "author": "Julian Gruber",
-      "description": "Match balanced character pairs, like \"{\" and \"}\"",
-      "purl": "pkg:npm/balanced-match@1.0.2",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/juliangruber/balanced-match.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/juliangruber/balanced-match"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "brace-expansion@1.1.22",
-      "type": "library",
-      "name": "brace-expansion",
-      "version": "1.1.22",
-      "scope": "required",
-      "author": "Julian Gruber",
-      "description": "Brace expansion as known from sh/bash",
-      "purl": "pkg:npm/brace-expansion@1.1.22",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/juliangruber/brace-expansion.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/juliangruber/brace-expansion"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "08a2c34ee4ac374fabd5384cd16933cc123b7673c8eb11067dafc99d56082bd24d040d4dd4dc8fc17547a2bfff34a0ffcb7b03c69efae2c65d2e114aee91fc5d"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "minimatch@3.1.5",
-      "type": "library",
-      "name": "minimatch",
-      "version": "3.1.5",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)",
-      "description": "a glob matcher in javascript",
-      "purl": "pkg:npm/minimatch@3.1.5",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/isaacs/minimatch.git"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "5608d652c9e74fa9fe35493a799abbef37857695b62d60f33facc51ab09b1d789836e9790f3aa4d871d0e6e147d83356e576e9f3e8d5cda78db7de2cb04125e3"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
+            "id": "BlueOak-1.0.0"
           }
         }
       ]
@@ -2641,48 +2463,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "inflight@1.0.6",
-      "type": "library",
-      "name": "inflight",
-      "version": "1.0.6",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-      "description": "Add callbacks to requests in flight to avoid async duplication",
-      "purl": "pkg:npm/inflight@1.0.6",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/npm/inflight.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/isaacs/inflight"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/isaacs/inflight/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "93dd88fdbd3cab8c2f16c71708bbea7ec1c2ae3ac5ef2897b10b8856f544ecdf365b7f9aaa9cee51d05b7e159ccbf159477ff82207e532028b3acbcf0eb18224"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
           }
         }
       ]
@@ -3664,31 +3444,35 @@
       ]
     },
     {
-      "bom-ref": "path-is-absolute@1.0.1",
+      "bom-ref": "path-scurry@4.1.4",
       "type": "library",
-      "name": "path-is-absolute",
-      "version": "1.0.1",
+      "name": "path-scurry",
+      "version": "4.1.4",
       "scope": "required",
-      "author": "Sindre Sorhus",
-      "description": "Node.js 0.12 path.isAbsolute() ponyfill",
-      "purl": "pkg:npm/path-is-absolute@1.0.1",
+      "author": "Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me)",
+      "description": "walk paths fast and efficiently",
+      "purl": "pkg:npm/path-scurry@4.1.4",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz"
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/isaacs/path-scurry"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0156f0dd42767bd6eaeb8bd2692f409b47e37b53daf296c6a934ec9977da2223299ebe4394385f24eb8b8fd49ff7964f5430147ab0df124f3c30f98f7bb50242"
+          "content": "05b5857ba602a785f10555c1b286709105abfa1bd52677d540d210f2e1353aa2e494074cd96311b58e2aacc4191f22d3edb40fae4a00e07641ee0ad7cbdbc247"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "MIT"
+            "id": "BlueOak-1.0.0"
           }
         }
       ]
@@ -3951,6 +3735,44 @@
         {
           "license": {
             "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "balanced-match@1.0.2",
+      "type": "library",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "scope": "required",
+      "author": "Julian Gruber",
+      "description": "Match balanced character pairs, like \"{\" and \"}\"",
+      "purl": "pkg:npm/balanced-match@1.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/juliangruber/balanced-match.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/juliangruber/balanced-match"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
           }
         }
       ]
@@ -4992,7 +4814,8 @@
         "jspdf@4.2.1",
         "papaparse@5.7.2",
         "react@19.3.1",
-        "react-dom@19.3.1"
+        "react-dom@19.3.1",
+        "saxes@5.0.1"
       ]
     },
     {
@@ -5109,7 +4932,7 @@
     {
       "ref": "archiver-utils@2.1.0",
       "dependsOn": [
-        "glob@7.2.3",
+        "glob@15.0.8",
         "lazystream@1.0.1",
         "lodash.defaults@4.2.0",
         "lodash.difference@4.5.0",
@@ -5257,10 +5080,6 @@
       ]
     },
     {
-      "ref": "concat-map@0.0.1",
-      "dependsOn": []
-    },
-    {
       "ref": "core-js@3.51.0",
       "dependsOn": []
     },
@@ -5366,35 +5185,9 @@
       ]
     },
     {
-      "ref": "fs.realpath@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "glob@7.2.3",
+      "ref": "glob@15.0.8",
       "dependsOn": [
-        "fs.realpath@1.0.0",
-        "inflight@1.0.6",
-        "inherits@2.0.4",
-        "minimatch@3.1.5",
-        "once@1.4.0",
-        "path-is-absolute@1.0.1"
-      ]
-    },
-    {
-      "ref": "balanced-match@1.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "brace-expansion@1.1.22",
-      "dependsOn": [
-        "balanced-match@1.0.2",
-        "concat-map@0.0.1"
-      ]
-    },
-    {
-      "ref": "minimatch@3.1.5",
-      "dependsOn": [
-        "brace-expansion@1.1.22"
+        "path-scurry@4.1.4"
       ]
     },
     {
@@ -5419,13 +5212,6 @@
     {
       "ref": "immediate@3.0.6",
       "dependsOn": []
-    },
-    {
-      "ref": "inflight@1.0.6",
-      "dependsOn": [
-        "once@1.4.0",
-        "wrappy@1.0.2"
-      ]
     },
     {
       "ref": "inherits@2.0.4",
@@ -5561,7 +5347,7 @@
       "dependsOn": []
     },
     {
-      "ref": "path-is-absolute@1.0.1",
+      "ref": "path-scurry@4.1.4",
       "dependsOn": []
     },
     {
@@ -5602,6 +5388,10 @@
       "dependsOn": [
         "minimatch@5.1.9"
       ]
+    },
+    {
+      "ref": "balanced-match@1.0.2",
+      "dependsOn": []
     },
     {
       "ref": "brace-expansion@2.1.8",
@@ -5746,7 +5536,7 @@
     {
       "ref": "archiver-utils@3.0.4",
       "dependsOn": [
-        "glob@7.2.3",
+        "glob@15.0.8",
         "lazystream@1.0.1",
         "lodash.defaults@4.2.0",
         "lodash.difference@4.5.0",

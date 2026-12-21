@@ -22,7 +22,8 @@
     "jspdf": "^4.2.1",
     "papaparse": "^5.7.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "saxes": "5.0.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261216.1",
@@ -49,7 +50,10 @@
   "overrides": {
     "exceljs": {
       "unzipper": "0.12.5",
-      "uuid": "11.1.1"
+      "uuid": "11.1.1",
+      "archiver-utils": {
+        "glob": "15.0.8"
+      }
     }
   }
 }

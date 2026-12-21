@@ -42,6 +42,20 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
         page.set_viewport_size(dict(width=1280,height=960))
         print(state,"six widths passed")
     expect(page.get_by_text("No files imported.")).to_be_visible()
+    # Stall only the first parser. Shorten the watchdog in this disposable page.
+    page.evaluate("""() => {
+      const timer = window.setTimeout
+      window.setTimeout = (fn, ms, ...args) => timer(fn, ms === 60000 ? 150 : ms, ...args)
+      window.stopped = 0
+      const terminate = Worker.prototype.terminate
+      Worker.prototype.terminate = function(){ window.stopped++; return terminate.call(this) }
+      window.restoreTimer = () => { window.setTimeout = timer }
+    }""")
+    page.route("**/parser.worker-*.js", lambda route: route.fulfill(content_type="application/javascript", body="self.onmessage=()=>{}"), times=1)
+    upload(bank, "timeout.csv", b"a,b")
+    expect(bank.get_by_role("alert")).to_contain_text("timed out")
+    assert page.evaluate("stopped") == 1
+    page.evaluate("restoreTimer()")
     layout("empty")
     page.screenshot(path=shots/"import-empty.png",full_page=True)
     upload(bank,"bad.xls",b"x")
