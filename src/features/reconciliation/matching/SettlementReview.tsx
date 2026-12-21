@@ -28,8 +28,8 @@ function Suggestions({ result }: { result: Results }) {
       <p>
         {checkVersion} · {suggestions.length} suggestions. Same normalized
         reference, date, currency and direction. One entry against 1–20 entries.
-        Review required. These suggestions do not change matches, reports or
-        balances.
+        Review required. These checks do not change matches or balances.
+        Export the advisory CSV separately from the review workspace.
       </p>
       {suggestions.slice(start, start + 10).map((check) => {
         const { bank, ledger, value } = check;

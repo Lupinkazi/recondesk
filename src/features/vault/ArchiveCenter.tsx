@@ -153,6 +153,8 @@ export function ArchiveCenter({
   capture?: Capture
   load: (c: Capture) => void
 }) {
+  const [month, setMonth] = useState('')
+  const [period, setPeriod] = useState<{ month: string; tokens: Set<string> }>()
   const [history, setHistory] = useState<{ token: string; reports: Capture['s']['reports'] }>()
   const [filters, setFilters] = useState(emptyFilters)
   const [tab, open] = useState(page === 'backup' ? 'Backup Center' :
@@ -165,7 +167,26 @@ export function ArchiveCenter({
   if (!data) return <div className="vault archive">{v.exists !== undefined && <Restore v={v} />}</div>
   const list = data.archives ?? [],
     ids = [...new Set(list.map((a) => a.id))]
-  const visible = tab === 'Saved Reconciliations' ? histories(list, filters, page === 'queue') : []
+  const visible = tab === 'Saved Reconciliations' ? histories(list, filters, page === 'queue')
+    .filter(rows => !period || period.tokens.has(rows.at(-1)!.token)) : []
+  function scanPeriod() {
+    v.operation(async (session, live, progress) => {
+      const tokens = new Set<string>()
+      const groups = histories(list)
+      for (const [index, rows] of groups.entries()) {
+        if (!live()) throw Error('Vault locked')
+        progress('Checking transaction dates ' + (index + 1) + ' of ' + groups.length)
+        const latest = rows.at(-1)!
+        const { s } = await readArchive(session, latest)
+        const { bank, ledger } = s.result.input
+        if ([bank, ledger].some(side => side.data.rows.some(row =>
+          row.transactionDate?.calendar === 'AD' && row.transactionDate.date.startsWith(month + '-')
+        ))) tokens.add(latest.token)
+      }
+      await assertCurrent(session)
+      return { text: 'Latest revisions checked.', done: () => setPeriod({ month, tokens }) }
+    })
+  }
   const current = list.findLast((a) => a.session === capture?.s.session && a.client === v.client)
   const client = (id: string) => data.clients.find((c) => c.id === id)?.name ?? 'Unassigned'
   const total = list.reduce((n, a) => n + a.bytes, 0)
@@ -282,7 +303,15 @@ export function ArchiveCenter({
                 <option value="">All statuses</option>{[...new Set(list.map(a=>a.status))].map(status=><option key={status}>{status}</option>)}
               </select></label>
               {(['from','to'] as const).map(key=><label key={key}>Saved {key} (UTC)<input type="date" value={filters[key]} onChange={e=>setFilters({...filters,[key]:e.target.value})}/></label>)}
-              <button onClick={()=>setFilters(emptyFilters)}>Clear filters</button>
+              {page === 'history' && <>
+                <label>Transaction month (AD)<input type="month" value={month} onChange={e=>{
+                  setMonth(e.target.value)
+                  setPeriod(undefined)
+                }}/></label>
+                <button disabled={!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)} onClick={scanPeriod}>Check transaction month</button>
+                <p>{period ? 'Showing ' + period.month + ' on either source.' : 'Checks dated rows in each latest revision. Large archives may take time.'}</p>
+              </>}
+              <button onClick={()=>{setFilters(emptyFilters);setMonth('');setPeriod(undefined)}}>Clear filters</button>
             </div>}
             {!!ids.length && !visible.length && <p role="status">No archives match this view.</p>}
             {visible.map(rows => {
@@ -345,7 +374,7 @@ export function ArchiveCenter({
                           <button onClick={() => show(x, true)}>Report history for revision {x.revision}</button>
                           {history?.token === x.token && <span role="status">
                             {history.reports?.length ? history.reports.map(r =>
-                              <span key={r.reportId}><br />{r.reportId} · {r.exportFormat} · {r.reportStatus} · {new Date(r.generatedAt).toLocaleString()}</span>
+                              <span key={r.reportId}><br />{r.reportId} · {r.reportCategories.join(', ')} · {r.exportFormat} · {r.reportStatus} · {new Date(r.generatedAt).toLocaleString()}</span>
                             ) : 'No reports recorded in this revision.'}
                           </span>}
                         </>}

@@ -243,3 +243,16 @@ test('Excel overlength fails explicitly while CSV keeps the complete description
     (await csv(j, 'Matched', manifest({ ...j, choice: 'Matched' })).blob.text()).includes(description),
   )
 })
+
+test('advisory CSV v2 includes independent residual and both source lists, never posts', async () => {
+  const s = await manual([{value:'10.01'}],[{value:'3.4'},{value:'6.60'}])
+  const j = {...job(s),choice:'Settlement checks'}
+  const m = manifest(j)
+  assert.equal(m.reportVersion,2)
+  const before = totals(s)
+  const text = await csv(j,j.choice,m).blob.text()
+  for(const value of ['settlement-control-v2','Unapproved','Advisory only','0.01','b:2','l:2','l:3'])
+    assert.ok(text.includes(value),value)
+  assert.deepEqual(totals(s),before)
+  assert.equal(s.events.length,0)
+})
