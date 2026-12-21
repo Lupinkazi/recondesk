@@ -91,3 +91,7 @@ export function NameExample() {
 - Give tables a caption or accessible name. TableHead defaults to column scope; use scope="row" for row headers.
 - Keep decorative icons hidden from assistive technology. Respect reduced motion and verify narrow layouts without page-level horizontal scrolling.
 
+
+## Public product surface
+
+Use local Inter, blue actions, slate text and a single live statement comparison. Paired entries use tabular digits and text plus symbols, never color alone. Responsive navigation collapses at 940 px. Honor system dark and forced colors, avoid required motion, and keep keyboard focus visible. Preview the live layout on /product.html and the standalone demo at /guide/demo/.

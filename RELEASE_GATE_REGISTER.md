@@ -28,3 +28,9 @@ Forced TypeScript, lint, 73/73 Node tests, production build and disposable Pages
 ## B — local hardening checkpoint
 
 Supersedes the earlier five flags: both npm audits clean after scoped override. See [dependency analysis](DEPENDENCY_SECURITY_AUDIT.md), [allocation budgets](APPLICATION_SECURITY_AUDIT.md) and [measurements](PERFORMANCE_AUDIT.md). Fresh install, forced types, lint, 75/75 tests, build, Pages packaging and Chromium import and archive journeys passed. Stalled parser with shortened test-only watchdog terminated; retry, replacement cancellation and previous dataset retention passed. Eleven axe scans returned no violations. Separate Chromium storage suites passed tamper, conflict, quota, interrupted installation, retry and restore checks. No codec, grant or matching changes. Physical memory, human accessibility, distribution review and external gates remain BLOCKED. NO-GO unchanged.
+
+## C — local website checkpoint
+
+Standalone allowlisted build includes home, 16 destinations, custom 404, local fonts, synthetic review screenshot and CSV pair. Demo compares aligned amounts in memory, not a production match or balance conclusion. No workspace code, activation, checkout or storage. Workspace and preview noindex. Deployment guide covers public-only canonical generation.
+
+Types, lint, 77/77 tests, build, Pages package, Chromium import, Chromium/Firefox/WebKit keyboard checks passed. Standalone Chromium checked 18 pages at 320/390/768/1440 px, demo reset, no storage and same-origin GETs only. Nineteen axe scans returned no violations including dark mobile home. Public publication BLOCKED: domain, support contact, policy approval, distribution review and physical testing not verified.
