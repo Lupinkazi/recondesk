@@ -25,3 +25,4 @@ H — commercial preparation; external verification BLOCKED: see release registe
 D follow-up — session indicators: see release register for validated scope and outstanding work.
 C follow-up — repeatable isolated output: see release register for validated scope and outstanding work.
 I: local audit recorded. Continue independent product work; publication and commerce remain blocked.
+Check opening and closing balances by source and currency: local checkpoint recorded in release register.

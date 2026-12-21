@@ -66,3 +66,7 @@ Standalone builds accept repeat generation while rejecting unexpected private fi
 ## I — local assessment complete; release BLOCKED
 
 Clean Git export at f112f35 plus report drafts: npm ci, forced types, lint, 81/81 tests, both builds, 19 site axe scans, Chromium import recovery, Pages packaging and Worker simulation passed. Technical and commercial gates remain NO-GO. See the final readiness report for unmet product scope, rollback, evidence and external requirements.
+
+## Check opening and closing balances by source and currency
+
+Review-only balance panel uses fixed 18-place BigInt arithmetic over confirmed normalized rows, independent of pairing. Invalid rows block source results. Manual balances are temporary, not part of the frozen snapshot. Verified residuals at 100k rows, negative conventions, zero, duplicates, mixed currencies and precision limits. Clean install, forced types, lint, 84/84 tests, build, Pages verification and Chromium archive journey with 13 axe checks passed. Technical and commercial NO-GO unchanged.

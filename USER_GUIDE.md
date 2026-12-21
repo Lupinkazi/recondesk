@@ -14,3 +14,7 @@ Use a disposable profile and synthetic data until release approval. Start on Ove
 The local site preview includes sample files under Documentation. On the workspace Overview, unlock to see recent saved revisions. Use Reconciliations to search names and filter latest saved status, client and UTC dates. The Review Queue counts outstanding items, including groups; it is not a monetary balance. A backup download indicator is not proof of recovery.
 
 Regional presets set a Gregorian date order and grouping example. Review the original file, choose direction and explicitly confirm any fallback currency. In matching, Preview grouped settlements compares complete reference groups on one day. Inspect source rows independently. Suggestions never change balances or approve matches.
+
+## Independent balance check
+
+In Reconciliation review, select Check opening and closing balances. Use statements covering one account and period per source. Enter each currency separately, using a minus sign for negatives and a decimal point. No thousands separators. Expected closing equals opening plus normalized inflows minus normalized outflows, including unmatched and duplicate rows. Difference is entered closing minus expected. Investigate nonzero differences. A zero residual does not prove completeness or matching accuracy. Closing the panel clears these entries. They do not modify saved work, finalization or exports.
