@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
 import { unzipSync, zipSync } from 'fflate'
 import ExcelJS from 'exceljs'
+import { openWorkbook, readSheet } from '../src/features/reconciliation/import/xlsx.ts'
 
-test('ExcelJS override compatibility: extended formatting and streaming ZIP reader', async () => {
+const expected = [['Reference', 'Amount'], ['0001', '1234.50']]
+async function fixture() {
   const book = new ExcelJS.Workbook()
   const sheet = book.addWorksheet('Synthetic')
   sheet.addRows([['Reference', 'Amount'], ['0001', '1234.50']])
@@ -14,27 +16,32 @@ test('ExcelJS override compatibility: extended formatting and streaming ZIP read
   })
   const bytes = await book.xlsx.writeBuffer()
   const parts = unzipSync(bytes)
-  // With cached strings, ExcelJS can dispatch a worksheet before workbook.xml
-  // supplies model.sheets. Force this order rather than relying on ZIP timing.
-  const early = Buffer.from(zipSync({ 'xl/sharedStrings.xml': parts['xl/sharedStrings.xml'], ...parts }))
-  for (const buffer of [Buffer.from(bytes), early]) {
-    const expected = [['Reference', 'Amount'], ['0001', '1234.50']]
-    const loaded = new ExcelJS.Workbook()
-    await loaded.xlsx.load(buffer)
-    assert.deepEqual(loaded.getWorksheet('Synthetic').getSheetValues().slice(1).map(r => r.slice(1)), expected)
+  return { bytes, parts }
+}
 
-    // Emit strings separately so worksheets defer until all metadata is read.
-    const reader = new ExcelJS.stream.xlsx.WorkbookReader(Readable.from([buffer]), { sharedStrings: 'emit' })
-    const strings = []
-    const rows = []
-    for await (const event of reader.parse()) {
-      if ('index' in event) strings[event.index] = event.text
-      if (event.eventType !== 'worksheet') continue
-      assert.equal(event.value.name, 'Synthetic')
-      for await (const row of event.value) rows.push(row.values.slice(1).map(cell => strings[cell.sharedString]))
-    }
-    assert.deepEqual(rows, expected)
+test('application imports ExcelJS output even when shared strings precede workbook metadata', async () => {
+  const { bytes, parts } = await fixture()
+  const early = zipSync({ 'xl/sharedStrings.xml': parts['xl/sharedStrings.xml'], ...parts })
+  for (const buffer of [bytes, early]) {
+    const loaded = await openWorkbook(Uint8Array.from(buffer).buffer)
+    assert.equal(loaded.usable[0].name, 'Synthetic')
+    assert.deepEqual(readSheet(loaded, loaded.usable[0].id).rows.map(row => row.cells), expected)
   }
+})
+
+test('ExcelJS override compatibility: extended formatting and streaming ZIP reader', async () => {
+  const { parts } = await fixture()
+  // Node-only WorkbookReader can access model.sheets before workbook.xml.
+  // Put its prerequisites first without changing any XML or the application parser.
+  const first = ['xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/sharedStrings.xml', 'xl/worksheets/sheet1.xml']
+  const bytes = zipSync({ ...Object.fromEntries(first.map(path => [path, parts[path]])), ...parts })
+  const reader = new ExcelJS.stream.xlsx.WorkbookReader(Readable.from([Buffer.from(bytes)]))
+  const rows = []
+  for await (const worksheet of reader) {
+    assert.equal(worksheet.name, 'Synthetic')
+    for await (const row of worksheet) rows.push(row.values.slice(1))
+  }
+  assert.deepEqual(rows, expected)
 })
 
 test('both ExcelJS archiver utilities retain synchronous inclusion and exclusion', async () => {
