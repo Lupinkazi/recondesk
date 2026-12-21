@@ -27,3 +27,4 @@ C follow-up — repeatable isolated output: see release register for validated s
 I: local audit recorded. Continue independent product work; publication and commerce remain blocked.
 Check opening and closing balances by source and currency: local checkpoint recorded in release register.
 Add private browser diagnostics and matching cache checks: local checkpoint recorded in release register.
+Support explicit CSV delimiters and BOM-marked UTF-16: local checkpoint recorded in release register.

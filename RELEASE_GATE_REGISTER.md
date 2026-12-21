@@ -74,3 +74,7 @@ Review-only balance panel uses fixed 18-place BigInt arithmetic over confirmed n
 ## Add private browser diagnostics and matching cache checks
 
 Help now previews and downloads capability flags only. Chromium verified missing, present, then evicted WASM, offline reload and simulated licence recovery. A blocked worker returned unknown. Download matched preview without network traffic after font readiness. Forced types, lint, 85/85 tests, build, Pages, Edge and Chromium archive journeys, three-engine keyboard checks and 15 Chromium axe scans passed. Technical and commercial NO-GO unchanged.
+
+## Support explicit CSV delimiters and BOM-marked UTF-16
+
+Independent next-file settings, strict decoding, malformed record locations and one-column warnings. Forced types, lint, 87/87 tests, production build and Pages passed. Chromium confirmed decimal commas, Unicode, mobile slot isolation, cancellation, replacement, archive restore, diagnostics and 15 clean axe scans. No automatic legacy code page guessing or saved profile migration. Technical and commercial NO-GO unchanged.

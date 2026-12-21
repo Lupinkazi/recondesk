@@ -22,3 +22,7 @@ In Reconciliation review, select Check opening and closing balances. Use stateme
 ### Check this browser
 
 Open Help and Documentation and select Check this browser. The preview lists browser capability flags and cache status only. Present means matching files are listed, not that they are intact or will remain available. Missing or unknown? Stay online and retry matching with trusted samples before disconnecting. Download diagnostics saves the displayed JSON locally. Review it before sharing. Never send passwords, tokens, backups or financial data.
+
+### Regional CSV files
+
+Each source has its own CSV options. Automatic checks commas, semicolons and tabs. Choose an explicit separator before selecting or dropping a file, including Pipe for vertical bars. Changes affect the next CSV, never an existing preview. Replace the file to retry. Check identifiers, decimal commas, quoted lines and column boundaries before confirming. Use UTF-8 or UTF-16 with a byte order mark. Other encodings are not inferred. Re-export as UTF-8 if text looks wrong.

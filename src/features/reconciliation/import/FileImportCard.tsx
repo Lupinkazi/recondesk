@@ -3,6 +3,7 @@ import { Icon } from '../../../components/Icon'
 import { Alert, Badge, Button, Card, CardContent, Select } from '../../../components/ui'
 import type { FileSlot } from './useFileImport'
 import { limits } from './limits'
+import { csvDelimiters, type CsvDelimiter } from './model'
 
 function formatSize(bytes: number) {
   if (bytes < 1024) return bytes + ' B'
@@ -36,6 +37,12 @@ export function FileImportCard({ slot }: { slot: FileSlot }) {
             <h2 className="section-heading">{title}</h2>
           </div>
           <p>{bank ? 'Import the statement provided by your bank.' : 'Import your accounting or bookkeeping records.'}</p>
+          <details>
+            <summary>CSV options</summary>
+            <Select label="Delimiter for next CSV" value={slot.delimiter} disabled={busy}
+              options={Object.entries(csvDelimiters).map(([value, label]) => ({ value, label }))}
+              onChange={event => slot.setDelimiter(event.target.value as CsvDelimiter)} />
+          </details>
           <input hidden type="file" accept=".csv,.xlsx" aria-label={title}
             ref={input} onChange={event => {
               if (event.target.files) slot.start(event.target.files)

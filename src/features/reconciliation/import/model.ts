@@ -31,7 +31,9 @@ export interface Sheet {
   issue?: string
 }
 
-export type Request = { file: File; role: FileRole } | { sheetId: number }
+export const csvDelimiters = { auto: 'Automatic', comma: 'Comma', semicolon: 'Semicolon', tab: 'Tab', pipe: 'Pipe' }
+export type CsvDelimiter = keyof typeof csvDelimiters
+export type Request = { file: File; role: FileRole; delimiter: CsvDelimiter } | { sheetId: number }
 export type Response =
   | { status: 'parsing' }
   | { status: 'selecting-worksheet'; sheets: Sheet[] }

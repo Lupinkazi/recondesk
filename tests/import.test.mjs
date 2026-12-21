@@ -7,6 +7,27 @@ import { openWorkbook, readSheet } from '../src/features/reconciliation/import/x
 import { limits, validate } from '../src/features/reconciliation/import/limits.ts'
 
 const csv = text => parseCsv(new TextEncoder().encode(text).buffer)
+test('explicit CSV separators preserve identifiers, quotes and decimal commas', () => {
+  for (const [choice, d] of Object.entries({comma:',',semicolon:';',tab:'\t',pipe:'|'})) {
+    const text = 'ref'+d+'amount\n"00'+d+'12"'+d+'"1.234,50"'
+    const data = parseCsv(new TextEncoder().encode(text).buffer,choice)
+    assert.deepEqual(data.rows[1].cells, ['00'+d+'12','1.234,50'])
+  }
+  const input = new TextEncoder().encode('a,b\nc,d').buffer
+  assert.match(parseCsv(input,'pipe').warnings[0], /One column/)
+  assert.throws(() => parseCsv(input,'constructor'), /delimiter/)
+  assert.throws(() => csv('a,b\n"a\nb",2\nc,"broken'), /line 4/)
+})
+test('BOM-marked UTF-16 decodes strictly in both byte orders without numeric conversion', () => {
+  const le = Buffer.from('\uFEFFनाम|ID\nमाया|000001','utf16le')
+  for (const bytes of [le, Buffer.from(le).swap16()]) {
+    const data = parseCsv(Uint8Array.from(bytes).buffer,'pipe')
+    assert.deepEqual(data.rows[1].cells, ['माया','000001'])
+    assert.throws(() => parseCsv(Uint8Array.from(bytes.subarray(0,-1)).buffer), /Unreadable/)
+  }
+  assert.throws(() => parseCsv(Uint8Array.from(le.subarray(2)).buffer))
+  assert.throws(() => parseCsv(new Uint8Array([0xff,0xfe,0,0,65,0,0,0]).buffer))
+})
 async function open(book) {
   const buffer = await book.xlsx.writeBuffer()
   return openWorkbook(Uint8Array.from(buffer).buffer)
