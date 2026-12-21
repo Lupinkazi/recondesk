@@ -23,3 +23,4 @@ F — advisory settlement checkpoint: see release register for validated scope a
 G — local preparation; remote BLOCKED: see release register for validated scope and outstanding work.
 H — commercial preparation; external verification BLOCKED: see release register for validated scope and outstanding work.
 D follow-up — session indicators: see release register for validated scope and outstanding work.
+C follow-up — repeatable isolated output: see release register for validated scope and outstanding work.

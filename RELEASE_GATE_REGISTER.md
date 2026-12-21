@@ -58,3 +58,7 @@ Scoped sandbox destination validation passed negative fixtures. Forced types, li
 ## D follow-up — session indicators
 
 Backup initiation metadata now survives route changes and clears at lock. Recent report manifests are shown only for a session associated with the unlocked archive list. No persisted vault fields added. Forced types, lint, 81/81 tests, build, Pages, Chromium archive navigation/lock checks, 12 axe checks, normalization and matching passed. Separate timeout, termination, replacement and privacy tests passed Chrome 159, Edge 159, Firefox 157, WebKit 27.2 and Chromium 156.
+
+## C follow-up — repeatable isolated output
+
+Standalone builds accept repeat generation while rejecting unexpected private files without deletion. Preview and configured-origin tests, forced types, lint, 81/81 tests, production build, local Pages verifier, 19 public axe scans, 12 Chromium archive axe scans and full restore journey passed. Both audits clean; npm ls --all passed and npm audit signatures verified 321 registry signatures and 99 attestations.

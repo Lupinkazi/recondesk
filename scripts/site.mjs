@@ -2,7 +2,7 @@ import {
   readFileSync,
   writeFileSync,
   mkdirSync,
-  copyFileSync,
+  lstatSync,
   existsSync,
   readdirSync,
 } from "node:fs";
@@ -126,14 +126,9 @@ if (
 )
   throw Error("Use a bare HTTPS site origin");
 const root = resolve(isolated ? "dist-site" : "public");
-if (isolated && existsSync(root) && readdirSync(root).length)
-  throw Error(
-    "Build into an empty dist-site directory to prevent stale or private files",
-  );
+const outputs = new Map();
 function write(path, data) {
-  const target = resolve(root, path);
-  mkdirSync(resolve(target, ".."), { recursive: true });
-  writeFileSync(target, data);
+  outputs.set(resolve(root, path), data);
 }
 function render(slug, title, description, body) {
   const path = slug ? "/guide/" + slug + "/" : "/";
@@ -197,7 +192,7 @@ if (isolated) {
     "inter-latin.woff2",
     "report-licenses.txt",
   ])
-    copyFileSync("public/" + file, root + "/" + file);
+    write(file, readFileSync("public/" + file));
   write(
     "index.html",
     render(
@@ -237,4 +232,19 @@ if (isolated) {
           .join("") +
         "</urlset>",
     );
+}
+
+// Rebuild the same distribution without deleting unknown files or publishing stale routes.
+if (isolated && existsSync(root)) {
+  if (lstatSync(root).isSymbolicLink()) throw Error("Unexpected site output link");
+  for (const path of readdirSync(root, { recursive: true })) {
+    const target = resolve(root, path);
+    const entry = lstatSync(target);
+    if (!entry.isDirectory() && (!entry.isFile() || !outputs.has(target)))
+      throw Error("Unexpected site output. Use a clean distribution directory.");
+  }
+}
+for (const [target, data] of outputs) {
+  mkdirSync(resolve(target, ".."), { recursive: true });
+  writeFileSync(target, data);
 }

@@ -7,6 +7,7 @@ import {
   cpSync,
   rmSync,
   existsSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -57,5 +58,12 @@ for (const origin of ["", "https://product.example"]) {
     assert.match(read("guide/pricing/index.html"), /Professional · \$99/);
     assert.match(read("guide/ledger.csv"), /PO-221,-68.00,USD/);
     assert.match(read("guide/bank.csv"), /PO-221,-86.00,USD/);
+    const rebuild = () => execFileSync(process.execPath, [resolve("scripts/site.mjs"), "--standalone"], {
+      cwd, env: { ...process.env, PUBLIC_SITE_ORIGIN: origin }, stdio: "pipe",
+    });
+    rebuild();
+    writeFileSync(join(root, "workspace.js"), "unexpected");
+    assert.throws(rebuild, /Unexpected site output/);
+    assert.equal(read("workspace.js"), "unexpected");
   });
 }
