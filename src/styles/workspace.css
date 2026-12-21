@@ -167,3 +167,27 @@ body:has(.workspace dialog[open]) { overflow: hidden; }
     text-decoration: underline;
   }
 }
+
+.import-card details > summary {
+  min-height: 36px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.import-card details fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding-block: 12px;
+}
+.import-card details fieldset label { display: grid; gap: 4px; min-width: 0; }
+.import-card details fieldset :is(input, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: inherit;
+  color: inherit;
+}
+.import-card details fieldset :is(button, a) { cursor: pointer; text-decoration: underline; }
