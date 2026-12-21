@@ -38,3 +38,7 @@ Types, lint, 77/77 tests, build, Pages package, Chromium import, Chromium/Firefo
 ## D — workspace checkpoint
 
 Latest unlocked revision summaries, searchable client/status/UTC save-date history, outstanding queue, report source navigation, vault destinations, corrected help and unload warning. No account field or report download log exists; neither is inferred. The first browser run caught duplicate React sibling keys during client creation. Namespaced archive keys fixed it. Forced types, lint, 78/78 tests, build, Pages package, Chromium import, full archive journey including dashboard lock redaction, history filters, 12 axe checks and three-engine keyboard checks passed. No archive migration. Dedicated account history, report customization and full workspace theme coverage remain open.
+
+## E — regional starting points
+
+Explicit Nepal, India, US, UK, Germany, Canada and Australia presets reuse existing date-only and exact decimal parsers. Mapped currency keeps priority; default use requires confirmation and direction resets. English catalogue fallback only. No BS conversion, reviewed translations, FX or vendor integration claims. Forced types, lint, 79/79 tests, build, Pages package, Chromium normalization, matching retry, archive journey and 12 axe samples passed. More UI catalogue coverage, audit timezone display and vendor adapters remain open.

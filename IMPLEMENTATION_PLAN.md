@@ -18,3 +18,4 @@ Rollback local changes by reverting focused commits newest first on a review bra
 B: local structure checks, dependency remediation and regression evidence recorded. Continue C independently of hardware gates.
 C: local website and isolated demo validated. Publication remains gated. D reuses existing encrypted revision metadata.
 D — workspace checkpoint: see release register for validated scope and outstanding work.
+E — regional starting points: see release register for validated scope and outstanding work.

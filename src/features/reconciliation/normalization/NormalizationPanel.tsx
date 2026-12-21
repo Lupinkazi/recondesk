@@ -1,3 +1,5 @@
+import { messages } from '../../../app/messages'
+import { regions, regionalSettings } from './regions'
 import { useState } from 'react'
 import {
   Alert,
@@ -150,6 +152,7 @@ export function NormalizationPanel({ data, mapping }: { data: ImportedDataset; m
   const title = (bank ? 'Bank Statement' : 'Accounting Ledger') + ' normalization'
   const split = amount.kind === 'debit-credit'
   const labels = !split && amount.direction
+  const text = messages()
   const custom = s.profile === 'Custom'
   const ready =
     s.negative &&
@@ -207,17 +210,25 @@ export function NormalizationPanel({ data, mapping }: { data: ImportedDataset; m
             </Alert>
           )}
           <div className="norm-grid">
+            <Select label={text.preset} helperText={text.confirm} value=""
+              options={[{ value: '', label: text.manual }, ...Object.entries(regions).map(([value, [name, currency, format, profile]]) =>
+                ({ value, label: name + ' / ' + currency + ' / ' + format + ' / ' + profile }))]}
+              onChange={event => {
+                const key = event.target.value as keyof typeof regions
+                if (Object.hasOwn(regions,key)) update(regionalSettings(key, !!core.currency))
+              }}
+            />
             {select('calendar', 'Calendar', ['AD', 'BS'], 'Gregorian (AD) or Bikram Sambat (BS)')}
-            {select('format', 'Input date format', dates)}
+            {select('format', text.date, dates)}
             {select(
               'profile',
-              'Number profile',
+              text.profile,
               [...Object.keys(profiles), 'Custom'],
               'International 1,234.56 · European 1.234,56 · South Asian 1,23,456.78 · Plain 1234.56',
             )}
             {select(
               'convention',
-              'Direction rule',
+              text.direction,
               split
                 ? ['Debit outflow', 'Debit inflow']
                 : ['Positive inflow', 'Positive outflow', ...(labels ? ['Direction column'] : [])],
@@ -239,7 +250,7 @@ export function NormalizationPanel({ data, mapping }: { data: ImportedDataset; m
               ))}
             {select(
               'fallback',
-              'Default currency',
+              text.currency,
               currencies,
               core.currency
                 ? 'Mapped column ' +

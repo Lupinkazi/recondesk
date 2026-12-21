@@ -31,6 +31,11 @@ with sync_playwright() as pw:
         panel = panels.nth(i)
         def choose(label, value):
             panel.get_by_label(label,exact=True).select_option(value)
+        choose("Regional starting point","NP" if i else "US")
+        expect(panel.get_by_label("Input date format",exact=True)).to_have_value("YYYY-MM-DD" if i else "MM/DD/YYYY")
+        expect(panel.get_by_label("Default currency",exact=True)).to_have_value("NPR" if i else "")
+        expect(panel.get_by_label("Direction rule",exact=True)).to_have_value("")
+        if i: expect(panel.get_by_role("checkbox")).not_to_be_checked()
         choose("Calendar","AD")
         choose("Input date format","YYYY-MM-DD" if i else "MM/DD/YYYY")
         choose("Number profile","Plain" if i else "International")
