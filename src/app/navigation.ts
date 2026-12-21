@@ -1,4 +1,5 @@
 export const pages = {
+  help: { title: 'Help and Documentation', href: '?page=help', icon: 'help' },
   overview: { title: 'Overview', href: './', icon: 'overview' },
   new: { title: 'New Reconciliation', href: '?page=new', icon: 'new' },
   history: { title: 'Reconciliations', href: '?page=history', icon: 'files' },
@@ -15,7 +16,7 @@ export type Page = keyof typeof pages
 export const groups = [
   ['Workspace', ['overview', 'new', 'history', 'queue']],
   ['Management', ['clients', 'templates', 'reports']],
-  ['System', ['backup', 'settings', 'license']],
+  ['System', ['backup', 'settings', 'license', 'help']],
 ] as const
 export function currentPage(): Page {
   const page = new URLSearchParams(location.search).get('page')

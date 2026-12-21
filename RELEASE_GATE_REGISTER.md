@@ -70,3 +70,7 @@ Clean Git export at f112f35 plus report drafts: npm ci, forced types, lint, 81/8
 ## Check opening and closing balances by source and currency
 
 Review-only balance panel uses fixed 18-place BigInt arithmetic over confirmed normalized rows, independent of pairing. Invalid rows block source results. Manual balances are temporary, not part of the frozen snapshot. Verified residuals at 100k rows, negative conventions, zero, duplicates, mixed currencies and precision limits. Clean install, forced types, lint, 84/84 tests, build, Pages verification and Chromium archive journey with 13 axe checks passed. Technical and commercial NO-GO unchanged.
+
+## Add private browser diagnostics and matching cache checks
+
+Help now previews and downloads capability flags only. Chromium verified missing, present, then evicted WASM, offline reload and simulated licence recovery. A blocked worker returned unknown. Download matched preview without network traffic after font readiness. Forced types, lint, 85/85 tests, build, Pages, Edge and Chromium archive journeys, three-engine keyboard checks and 15 Chromium axe scans passed. Technical and commercial NO-GO unchanged.

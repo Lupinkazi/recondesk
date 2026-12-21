@@ -1,4 +1,5 @@
 import Licensing from '../licensing/Licensing'
+import HelpPage from './HelpPage'
 import { ArchiveCenter } from '../features/vault/ArchiveCenter'
 import { defaults } from '../features/vault/storage'
 import { VaultBar } from '../features/vault/Vault'
@@ -43,7 +44,6 @@ function AppSidebar({ page, close }: SidebarProps) {
             ))}
           </div>
         ))}
-        <a href="/guide/docs/" target="_blank" rel="noopener noreferrer"><Icon name="help" />Help and Documentation</a>
       </nav>
       <footer>
         <Icon name="shield" />
@@ -155,7 +155,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
         </header>
         <main tabIndex={-1}>
           {!online && <p role="alert">Offline. Matching requires cached database files. Reconnect if a tool cannot load.</p>}
-          {page==='license'?<Licensing/>:<>
+          {page==='license'?<Licensing/>:page==='help'?<HelpPage/>:<>
           {page !== 'overview' && page !== 'new' && <h1 className="page-title">{pages[page].title}</h1>}
           <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />
           {!v.data && page !== 'new' && page !== 'overview' && <p>Create or unlock a vault to view saved work. No saved data is shown while locked.</p>}

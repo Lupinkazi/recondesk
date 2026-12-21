@@ -18,3 +18,7 @@ Regional presets set a Gregorian date order and grouping example. Review the ori
 ## Independent balance check
 
 In Reconciliation review, select Check opening and closing balances. Use statements covering one account and period per source. Enter each currency separately, using a minus sign for negatives and a decimal point. No thousands separators. Expected closing equals opening plus normalized inflows minus normalized outflows, including unmatched and duplicate rows. Difference is entered closing minus expected. Investigate nonzero differences. A zero residual does not prove completeness or matching accuracy. Closing the panel clears these entries. They do not modify saved work, finalization or exports.
+
+### Check this browser
+
+Open Help and Documentation and select Check this browser. The preview lists browser capability flags and cache status only. Present means matching files are listed, not that they are intact or will remain available. Missing or unknown? Stay online and retry matching with trusted samples before disconnecting. Download diagnostics saves the displayed JSON locally. Review it before sharing. Never send passwords, tokens, backups or financial data.
