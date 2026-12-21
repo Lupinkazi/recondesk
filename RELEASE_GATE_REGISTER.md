@@ -82,3 +82,7 @@ Independent next-file settings, strict decoding, malformed record locations and 
 ## Add workspace color schemes and table density controls
 
 Session-only device, light and dark settings plus compact tables. Tested device preference changes, history, reload, 320px reflow, forced-color current navigation, exact text and spacing. Forced types, lint, 87/87 tests, both production builds, local Pages, full and production audits (zero), simulated licensing, cache eviction, import and encrypted archive restore passed. Chromium axe returned zero violations in 36 samples including dark review. Repeated 100k narrow and wide exact controls passed. CI expanded but hosted run not available. Technical and commercial NO-GO unchanged.
+
+## International staging checkpoint — 2026-12-21
+
+Technical and commercial NO-GO. 97 tests on final run; 38 clean axe scans. Track intermediate streaming-reader failure, benchmark page error, 670 ms review gap, physical-device evidence, protected edge rollback and merchant approval separately. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

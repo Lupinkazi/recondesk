@@ -10,3 +10,7 @@ Internal synthetic preview only. Reconcile with confidence. Keep control of your
 ## Separate proposals, not commitments
 
 Firm administration, bulk and multi-account reconciliation, team approvals, enterprise reports, accounting APIs and desktop distribution require independent product review. Shared workspaces and optional encrypted sync need consent, identity, authorization, key lifecycle, conflict and retention design, migration tests and independent threat review. No default sync. Evaluate merchant-of-record alternatives only if the approved arrangement cannot support Nepal payouts; compare eligibility, tax handling, settlement, refunds and signed event delivery without switching providers.
+
+## International staging checkpoint — 2026-12-21
+
+D: revision metadata and transaction-month lookup delivered. E: portable profile v1 and off-runtime Nepali draft. F: advisory settlement CSV and monthly checks only. Next: approved allocation model, independent vendor samples and device validation. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

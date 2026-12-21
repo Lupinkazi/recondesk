@@ -23,3 +23,7 @@ device proof + signed grants <-> licensing Worker + D1 <-> provider events
 - Browser verifies signed device grants. Only new client/template creation is gated; preserve saved-data access. Unconfigured preview is unrestricted and must stay private. Never send statement data to checkout, licensing, support or analytics. Only public verification material belongs in Vite.
 - UI debt: three page keys, static recent activity and obsolete help despite working exports. Existing regional profiles are not translated UI. Extend existing vault and review services rather than duplicating data.
 The standalone static site uses an explicit asset allowlist. No workspace bundle, financial file input, service worker or licensing API is included. The workspace build remains private.
+
+## International staging checkpoint — 2026-12-21
+
+The archive reader supplies session-scoped period search and report metadata. No index, vault schema change or second storage layer. JSON profile v1 drives file-slot separator and explicit normalization proposal. Settlement control v2 groups whole references, verifies decimal magnitudes and emits non-posting CSV v2 in the existing worker. Monthly check v1 annotates evidence only. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

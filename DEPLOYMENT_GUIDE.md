@@ -45,3 +45,7 @@ The [Pages limit](https://developers.cloudflare.com/pages/platform/limits/) is 2
 Run node scripts/verify-pages.mjs after packaging. It checks the local SHA-256 manifest, Worker route, GET decoding, HEAD, MIME, immutable caching and no-store fallback. These checks are not a signature, edge test or rollback rehearsal. Keep the private build behind access control. Verify overlapping tabs, cache loss, prior grants and backup restoration before promoting an offline-shell version.
 
 [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) lists 100,000 requests per day on Free. Standard includes 10 million monthly requests and 30 million CPU milliseconds before usage overages. Recheck account plan, D1 usage and mail pricing before launch; this is not a capacity or cost guarantee.
+
+## International staging checkpoint — 2026-12-21
+
+Use [controlled staging setup](STAGING_SETUP.md) and [validation](STAGING_VALIDATION_CHECKLIST.md). Remote changes require explicit authorization. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

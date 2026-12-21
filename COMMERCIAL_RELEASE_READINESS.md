@@ -42,3 +42,7 @@ Missing real sandbox catalog, callback origin, secrets, verified sender and test
 [Paddle country guidance](https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle) describes supplier exclusions, not approval for a specific Nepal entity, bank, currency or payout. Obtain written confirmation for the seller, supported customers and settlement route. Compare the existing raw-body verifier with [Paddle signature guidance](https://developer.paddle.com/webhooks/about/signature-verification/) during the signed callback exercise. Do not rely on a redirect.
 
 The sandbox adapter rejects credential-bearing or non-HTTPS checkout destinations, shared workspace origins, preset queries/fragments, path changes and duplicate or mismatched transaction identifiers. Validate the exact path with the sandbox catalog before enabling sandbox checkout. Real provider identifiers, verified sender, controlled inbox, test orders, duplicate callbacks, refunds, chargebacks and reversal evidence remain unavailable. No customer or live credentials used. Preserve original one-time prices and existing data access.
+
+## International staging checkpoint — 2026-12-21
+
+See [merchant checklist](MERCHANT_ONBOARDING.md). Nepal absence from the exclusion list is not payout or seller approval. No change to existing licence terms. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

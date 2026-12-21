@@ -93,3 +93,7 @@ No server change to undo. Preserve original storage and verify an encrypted back
 ### Local follow-up validation
 
 With regional CSV, balance checks, diagnostics and appearance changes: forced TypeScript, ESLint, 87/87 tests, workspace and standalone public builds, both npm audits (zero findings), local Pages verifier and simulated activation, cache eviction and offline recovery passed. Disposable SHA256SUMS digest F59B67B18683242F5BF74C076860D19A5085A420798884F61A4EA73B7C91DD4F. Chromium returned zero violations in 36 axe samples (19 site, 13 dark archive journey, two help, two appearance). Forced-color navigation was checked by emulation only. No hosted CI execution, new device certification, merchant evidence or release clearance. Both decisions remain NO-GO.
+
+## International staging checkpoint — 2026-12-21
+
+Historical evidence below earlier headings is not a current release approval. Both decisions remain NO-GO. No hosted rehearsal, live payments or approved commercial build. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

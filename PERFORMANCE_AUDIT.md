@@ -61,3 +61,7 @@ The extra SAX pass trades CPU for rejecting large ranges before materialization.
 ### Follow-up after regional CSV changes
 
 Repeated single local samples at 100k, CSV / XLSX / both normalizations (ms): narrow 153 / 2979 / 1263; wide 252 / 8004 / 1275. Both scripts passed independent financial controls at 1k, 10k, 50k and 100k. Not a statistically controlled speed comparison. Browser peak RSS and constrained-device ceilings still unverified.
+
+## International staging checkpoint — 2026-12-21
+
+Four-size timings, separate advanced fixture, RSS limitations and review gaps are recorded in the latest evidence. No new file limits. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

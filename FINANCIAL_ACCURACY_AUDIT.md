@@ -12,3 +12,7 @@ Reproduce with npm test, node tests/import-benchmark.mjs and [browser steps](DEP
 ## Global evolution — independent local controls
 
 The narrow and ten-column import harnesses checked 1,000 / 10,000 / 50,000 / 100,000 transactions. For each CSV and XLSX source separately, i = 1 through n contributes 100i + 1 cents. Expected USD cents = 50n(n + 1) + n. Both 100k results were 500,005,100,000 cents. No FX or cross-currency summation. Grouped suggestions tested both directions above safe Number precision and excluded date, currency, sign, amount, reference and duplicate conflicts. These do not authorize settlement posting or certify end-to-end 100k report rendering.
+
+## International staging checkpoint — 2026-12-21
+
+Independent series totals verified for import, both matched sides, balances and synthetic residuals. Advisory checks are not allocations or posted financial results. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

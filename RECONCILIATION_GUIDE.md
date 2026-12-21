@@ -10,3 +10,7 @@ Open Finalization. Check counts and independent totals by currency and direction
 In Export Center generate the PDF summary, detailed Excel workbook or individual CSV categories. Download and inspect report status, totals and audit trail. Drafts are not final. Prefer XLSX for exact text. CSV uses protective apostrophes; do not strip them or enable formulas. PDF can substitute a warning for unsupported text. Protect downloads separately.
 
 ![Excel export](screenshots/export-workbook.png)
+
+## International staging checkpoint — 2026-12-21
+
+Preview grouped settlements compares unmatched magnitudes on both sides. Export Settlement checks from review for unapproved evidence. A residual does not prove a fee. Use Reports → Revision history for saved generation metadata, not file recovery. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

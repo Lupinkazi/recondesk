@@ -29,3 +29,7 @@ Check opening and closing balances by source and currency: local checkpoint reco
 Add private browser diagnostics and matching cache checks: local checkpoint recorded in release register.
 Support explicit CSV delimiters and BOM-marked UTF-16: local checkpoint recorded in release register.
 Add workspace color schemes and table density controls: local checkpoint recorded in release register.
+
+## International staging checkpoint — 2026-12-21
+
+Local D–F increment verified. Next design review: allocation ownership, fees, reversals, residual carry and immutable reporting. Investigate ExcelJS streaming flake and review responsiveness before hosted rehearsal. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).
