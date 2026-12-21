@@ -34,3 +34,7 @@ Supersedes the earlier five flags: both npm audits clean after scoped override. 
 Standalone allowlisted build includes home, 16 destinations, custom 404, local fonts, synthetic review screenshot and CSV pair. Demo compares aligned amounts in memory, not a production match or balance conclusion. No workspace code, activation, checkout or storage. Workspace and preview noindex. Deployment guide covers public-only canonical generation.
 
 Types, lint, 77/77 tests, build, Pages package, Chromium import, Chromium/Firefox/WebKit keyboard checks passed. Standalone Chromium checked 18 pages at 320/390/768/1440 px, demo reset, no storage and same-origin GETs only. Nineteen axe scans returned no violations including dark mobile home. Public publication BLOCKED: domain, support contact, policy approval, distribution review and physical testing not verified.
+
+## D — workspace checkpoint
+
+Latest unlocked revision summaries, searchable client/status/UTC save-date history, outstanding queue, report source navigation, vault destinations, corrected help and unload warning. No account field or report download log exists; neither is inferred. The first browser run caught duplicate React sibling keys during client creation. Namespaced archive keys fixed it. Forced types, lint, 78/78 tests, build, Pages package, Chromium import, full archive journey including dashboard lock redaction, history filters, 12 axe checks and three-engine keyboard checks passed. No archive migration. Dedicated account history, report customization and full workspace theme coverage remain open.

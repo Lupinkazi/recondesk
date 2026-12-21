@@ -12,18 +12,8 @@ import { Icon } from '../components/Icon'
 import { Button } from '../components/ui'
 import DashboardPage from '../features/dashboard/DashboardPage'
 import NewReconciliationPage from '../features/reconciliation/NewReconciliationPage'
-import { currentPage, pages, type Page } from './navigation'
+import { currentPage, groups, pages, type Page } from './navigation'
 import '../styles/workspace.css'
-
-const upcoming = [
-  [
-    'Manage',
-    [
-      ['files', 'Reconciliations'],
-      ['reports', 'Reports'],
-    ],
-  ],
-] as const
 
 interface SidebarProps {
   page: Page
@@ -43,30 +33,17 @@ function AppSidebar({ page, close }: SidebarProps) {
         )}
       </div>
       <nav aria-label="Main">
-        <h2>Workspace</h2>
-        {(['overview', 'new', 'license'] as const).map((key) => (
-          <a
-            key={key}
-            href={pages[key].href}
-            aria-current={page === key ? 'page' : undefined}
-            onClick={close}
-          >
-            <Icon name={key === 'license' ? 'shield' : key} />
-            {pages[key].title}
-          </a>
-        ))}
-        {upcoming.map(([group, items]) => (
+        {groups.map(([group, keys]) => (
           <div key={group}>
             <h2>{group}</h2>
-            {items.map(([icon, title]) => (
-              <span key={icon} aria-disabled="true">
-                <Icon name={icon} />
-                {title}
-                <small>Coming Soon</small>
-              </span>
+            {keys.map(key => (
+              <a key={key} href={pages[key].href} aria-current={page === key ? 'page' : undefined} onClick={close}>
+                <Icon name={pages[key].icon} />{pages[key].title}
+              </a>
             ))}
           </div>
         ))}
+        <a href="/guide/docs/" target="_blank" rel="noopener noreferrer"><Icon name="help" />Help and Documentation</a>
       </nav>
       <footer>
         <Icon name="shield" />
@@ -93,6 +70,16 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
     }
   })
 
+  useEffect(() => {
+    if (!v.active) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [v.active])
+
   // Keep the two in-memory slots alive across workspace history entries.
   useEffect(() => {
     const sync = () => setPage(currentPage())
@@ -112,7 +99,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
       return
     const link = event.target instanceof Element && event.target.closest('a')
     if (!link || link.target || link.hasAttribute('download')) return
-    const next = (['overview', 'new', 'license'] as const).find((key) => pages[key].href === link.getAttribute('href'))
+    const next = (Object.keys(pages) as Page[]).find((key) => pages[key].href === link.getAttribute('href'))
     if (!next) return
     event.preventDefault()
     if (next !== page) {
@@ -158,9 +145,13 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
         </header>
         <main tabIndex={-1}>
           {page==='license'?<Licensing/>:<>
-          <VaultBar key={v.data ? 'open' : 'locked'} v={v} />
+          {page !== 'overview' && page !== 'new' && <h1 className="page-title">{pages[page].title}</h1>}
+          <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />
+          {!v.data && page !== 'new' && page !== 'overview' && <p>Create or unlock a vault to view saved work. No saved data is shown while locked.</p>}
+          {page==='reports' && v.data && <p>Open a saved revision, then choose Export Center in the review workspace. Downloads are not tracked.</p>}
+          {page==='queue' && v.data && <p>Latest saved revisions with outstanding items. Counts include duplicate groups, not just transactions.</p>}
           <ArchiveCenter
-            key={v.data ? 'library' : 'restore'}
+            key={v.data ? 'archive-' + page : 'restore'} page={page}
             v={v}
             capture={
               matching.session && bank.dataset && ledger.dataset
@@ -203,7 +194,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
                 ledgerMapping={ledgerMapping}
               />
             ) : (
-              <DashboardPage />
+              page === 'overview' ? <DashboardPage v={v} /> : null
             )}
           </Preferences.Provider></>}
         </main>

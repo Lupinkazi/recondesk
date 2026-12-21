@@ -1,3 +1,5 @@
+import { histories, emptyFilters } from './history'
+import type { Page } from '../../app/navigation'
 import { useState } from 'react'
 import type { Vault } from './useVault'
 import { saveArchive, manage, readArchive, assertCurrent, type Capture } from './archive'
@@ -143,13 +145,17 @@ function Restore({ v }: { v: Vault }) {
 export function ArchiveCenter({
   v,
   capture,
+  page,
   load,
 }: {
   v: Vault
+  page: Page
   capture?: Capture
   load: (c: Capture) => void
 }) {
-  const [tab, open] = useState(''),
+  const [filters, setFilters] = useState(emptyFilters)
+  const [tab, open] = useState(page === 'backup' ? 'Backup Center' :
+    ['history', 'queue', 'reports'].includes(page) ? 'Saved Reconciliations' : ''),
     [name, rename] = useState(''),
     [unassigned, allow] = useState(false)
   const [quota, estimate] = useState(''),
@@ -158,6 +164,7 @@ export function ArchiveCenter({
   if (!data) return <div className="vault archive">{v.exists !== undefined && <Restore v={v} />}</div>
   const list = data.archives ?? [],
     ids = [...new Set(list.map((a) => a.id))]
+  const visible = tab === 'Saved Reconciliations' ? histories(list, filters, page === 'queue') : []
   const current = list.findLast((a) => a.session === capture?.s.session && a.client === v.client)
   const client = (id: string) => data.clients.find((c) => c.id === id)?.name ?? 'Unassigned'
   const total = list.reduce((n, a) => n + a.bytes, 0)
@@ -261,9 +268,20 @@ export function ArchiveCenter({
               <p>Complete matching to save a reconciliation.</p>
             )}
             {!ids.length && <p>No saved reconciliations yet.</p>}
-            {ids.map((id) => {
-              const rows = list.filter((a) => a.id === id),
-                a = rows.at(-1)!
+            {!!ids.length && <div className="rail">
+              <label>Search archives<input type="search" value={filters.query} onChange={e=>setFilters({...filters,query:e.target.value})}/></label>
+              <label>Filter by client<select value={filters.client} onChange={e=>setFilters({...filters,client:e.target.value})}>
+                <option value="">All clients</option>{data.clients.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+              </select></label>
+              <label>Latest status<select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}>
+                <option value="">All statuses</option>{[...new Set(list.map(a=>a.status))].map(status=><option key={status}>{status}</option>)}
+              </select></label>
+              {(['from','to'] as const).map(key=><label key={key}>Saved {key} (UTC)<input type="date" value={filters[key]} onChange={e=>setFilters({...filters,[key]:e.target.value})}/></label>)}
+              <button onClick={()=>setFilters(emptyFilters)}>Clear filters</button>
+            </div>}
+            {!!ids.length && !visible.length && <p role="status">No archives match this view.</p>}
+            {visible.map(rows => {
+              const a = rows.at(-1)!, id = a.id
               return (
                 <article key={id} className="item">
                   <strong>
