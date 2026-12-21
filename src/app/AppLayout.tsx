@@ -179,7 +179,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
           </CardContent></Card>}
           <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />
           {!v.data && page !== 'new' && page !== 'overview' && <p>Create or unlock a vault to view saved work. No saved data is shown while locked.</p>}
-          {page==='reports' && v.data && <p>Open a saved revision, then choose Export Center in the review workspace. Downloads are not tracked.</p>}
+          {page==='reports' && v.data && <p>Expand Revision history to inspect saved report metadata without replacing your work. Open a revision to generate a new report. Downloads are not tracked.</p>}
           {page==='queue' && v.data && <p>Latest saved revisions with outstanding items. Counts include duplicate groups, not just transactions.</p>}
           <ArchiveCenter
             key={v.data ? 'archive-' + page : 'restore'} page={page}

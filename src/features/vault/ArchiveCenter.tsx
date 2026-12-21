@@ -153,6 +153,7 @@ export function ArchiveCenter({
   capture?: Capture
   load: (c: Capture) => void
 }) {
+  const [history, setHistory] = useState<{ token: string; reports: Capture['s']['reports'] }>()
   const [filters, setFilters] = useState(emptyFilters)
   const [tab, open] = useState(page === 'backup' ? 'Backup Center' :
     ['history', 'queue', 'reports'].includes(page) ? 'Saved Reconciliations' : ''),
@@ -168,13 +169,17 @@ export function ArchiveCenter({
   const current = list.findLast((a) => a.session === capture?.s.session && a.client === v.client)
   const client = (id: string) => data.clients.find((c) => c.id === id)?.name ?? 'Unassigned'
   const total = list.reduce((n, a) => n + a.bytes, 0)
-  function show(a: Revision) {
+  function show(a: Revision, reportsOnly = false) {
     v.operation(async (s) => {
       const c = await readArchive(s, a)
       await assertCurrent(s)
       return {
         text: 'Verified revision ' + a.revision,
         done: () => {
+          if (reportsOnly) {
+            setHistory({ token: a.token, reports: c.s.reports })
+            return
+          }
           if (!confirm('Replace the current workspace? Unsaved changes will be lost.')) return
           v.select(a.client)
           load(c)
@@ -336,6 +341,14 @@ export function ArchiveCenter({
                       <p key={x.token}>
                         <button onClick={() => show(x)}>Open revision {x.revision}</button> {date(x.saved)} ·{' '}
                         {x.status}
+                        {page === 'reports' && <>
+                          <button onClick={() => show(x, true)}>Report history for revision {x.revision}</button>
+                          {history?.token === x.token && <span role="status">
+                            {history.reports?.length ? history.reports.map(r =>
+                              <span key={r.reportId}><br />{r.reportId} · {r.exportFormat} · {r.reportStatus} · {new Date(r.generatedAt).toLocaleString()}</span>
+                            ) : 'No reports recorded in this revision.'}
+                          </span>}
+                        </>}
                       </p>
                     ))}
                   </details>
