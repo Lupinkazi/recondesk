@@ -1,3 +1,43 @@
+# Feature freeze checkpoint — 2026-12-22
+
+Proposed **1.0.0-rc.2**, not tagged. Build metadata remains **1.0.0-rc.1**. This checkpoint supersedes the decisions and timing samples below. Started at 69d2713; application change de50b68, checks through 8c0c31c. No push, merge, remote provisioning, migration, DNS change, deployment or payment activation.
+
+**Local GO** for synthetic evaluation. **Hosted staging NO-GO** pending owner authorization, protected origins, sandbox bindings and approved artifact. **Technical release NO-GO** pending hosted security, recovery, performance, financial and device sign-off. **Commercial NO-GO** additionally requires seller eligibility, payout and merchant evidence, approved policies and support readiness. Stop feature work. Use the [staging checklist](STAGING_VALIDATION_CHECKLIST.md) for owner inputs, [setup](STAGING_SETUP.md) for commands and [recovery](DISASTER_RECOVERY_PLAN.md) for rollback.
+
+## Regression evidence and remaining limits
+
+- ExcelJS 4.4.0 Node streaming reader accessed model.sheets before workbook metadata. Moving shared strings first in the generated ZIP reproduced 5/5. Deferring strings alone also failed under repetition. The compatibility fixture now places workbook, relationships and strings before the sheet, retaining XML, extended formatting and default streaming row checks. The app regression exercises original and strings-first bytes through openWorkbook/readSheet. 100 repetitions of all three compatibility tests passed. This fixes the fixture, **not** arbitrary ZIP order in the upstream streaming reader. No dependency change. Browser imports use non-streaming load in a dedicated module worker. Timeout, cancellation, replacement and stale-worker guards remain.
+- Clean npm ci on Node 24.21.0, app and Worker TypeScript, ESLint, 100/100 Node tests on three complete runs (original 97 retained), full and production-only npm audits zero findings. Production, standalone site, staging, local Pages package and sandbox Worker dry-run passed. Staging used licensing.invalid, an ephemeral public key and checkout off. Local production without API enables trial access and does not register the offline worker. **Neither artifact is for hosting.**
+- Chromium: import, mapping, normalization, matching, review, archives, vault, both storage suites and simulated licensing passed. One repeat archive run hit a Windows screenshot write error; isolated rerun and full journey passed. A two-build test created a backup using 69d2713 matching code (only changed application module), switched to current production code, verified, installed and unlocked three revisions including read-only final and reopened history. Tamper, interrupted writes, conflicts and quota recovery tested. No assurance for untested historical versions.
+- Sampled website and documentation navigation, dashboard, workspace, profile duplication/export/reimport, review, reports, vault, licensing, settings and help. 18 public pages; 38 clean axe scans in the final journey/site/appearance/help/constrained set, not unique screens. Chromium, Firefox and WebKit import/replacement/cancellation and keyboard checks passed. No verified UI defect requiring changes. Actual Safari, physical mobile, assistive technology sign-off, hosted staging and real merchant tests **BLOCKED**. Emulation is not hardware evidence.
+- Eight v1 presets: Unicode and BOM UTF-16 both orders, explicit separator, date, currency and decimal checks, ambiguous settings rejection and JSON round trips. No new translation or vendor assurance. Unsupported layouts require reviewed CSV/XLSX conversion. See scope below.
+- Security: 20 MiB CSV, 10 MiB XLSX, 128 MiB expanded, 100k rows, 200 columns and 60 s worker timeout retained. Malformed files, signed licence/replay/refund tests and six negative build guards passed. No financial payload observed leaving the browser in tested flows. Argon2id and AES-GCM unchanged. Enforced HTML meta CSP; HTTP CSP header is report-only, with DENY framing. Bundle scans found no localhost, test edition, sandbox payment markers, private-key headers, known secret binding names, Vite client or maps in checked JS/HTML and map inventory. Not a penetration test or proof of every path.
+- Local Pages manifest, gzip round trip, WASM MIME/validation, GET/HEAD, method rejection and failure handling passed. Local SHA256SUMS digest: 23C1A12BB3560A17D2D526B3464D7234A0A735A8D55DCFABE85FCB6522CA7E95. Configured Chromium shell recovered from missing matching cache after reconnect and served warm assets offline. Hosted Access redirects, update/rollback, offline matching and export still require edge evidence. On failure restrict access, restore compatible Pages/Worker versions, reconcile D1 in a fresh database if needed, verify cache and backup before reopening. Never overwrite the only vault.
+
+## 100k controls and variability
+
+Synthetic harnesses below, Node and Chromium 156 on loopback. One pre-change run then two after; overlapping QA load, final archive sample repeated separately on December 22. Milliseconds, not guarantees. Only matching transfer changed: six SQL fields instead of twelve, same 4,096-row batches, candidate SQL and independent verification. All source, audit and revision data stay intact.
+
+|Operation|Earlier baseline|Before|After A|After B|
+|---|---:|---:|---:|---:|
+|CSV|150|159|163|157|
+|XLSX|3184|3220|3212|3362|
+|Normalize|1268|1323|1479|1381|
+|Match|10727|10708|7831|7922|
+|Detailed XLSX|9497|9284|9188|9139|
+|Encrypted save|15732|16576|17699|18583|
+|Backup|12975|11053|14107|12099|
+|Verify|10607|10658|9407|11663|
+|Install|12477|11061|9791|13944|
+|Review max timer gap|670|822|707|620|
+
+Matching improved about 26–27% versus this pre-change run. Matching timer gaps fell from 247 to about 189–190 ms. Review still stalls; synchronous advisory checks took 603–656 ms with process RSS about 321–323 MiB. Browser heap samples are not peak evidence. Export transfers in cancellable batches of 2,000. Archive profiling separately serializes the graph; that extra pass is benchmark-only. Save streams encrypted chunks with progress and verifies before commit. Backup rechecks captured ciphertext and archive integrity. Both later saves exceeded the baseline; no archive speedup or general cancellation claim. In the last sample serialization alone took 6,078 ms versus 214 ms measured encryption time. Vite warned of a missing DuckDB development source map; the worker completed.
+
+All three financial runs: each USD import 500,005,100,000 cents; eligible and matched NPR 5,000,050,000 per side, zero closing difference. 25,000 exact groups and 25,000 one-cent residuals (USD 250.00). Both split directions, mixed scales and isolated USD/EUR partial or possible fee differences verified without mutation. No automatic fee inference, approval or ledger posting. Require external review and explicit approval against source evidence; reconciliation finalization is not settlement approval.
+
+---
+
+
 # International staging handover — 2026-12-21
 
 **Technical NO-GO. Commercial NO-GO.** Local synthetic evaluation only. No hosted artifact, account creation, remote SQL, DNS, push, merge or payment activation. Proposed next internal label: 1.0.0-rc.2; built metadata remains 1.0.0-rc.1. Do not ship under either label pending gates.
