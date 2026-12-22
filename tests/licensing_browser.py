@@ -1,6 +1,7 @@
 from browser_engine import launch
 """Local, ephemeral signing keys only. Never write tokens to disk."""
 import json, base64
+from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 token=input()
 with sync_playwright() as pw:
@@ -40,9 +41,38 @@ with sync_playwright() as pw:
     assert page.evaluate('''async () => {
       const keys = await caches.keys()
       const shell = keys.find(k=>k.startsWith('rd-shell-'))
-      return !!shell && !(await (await caches.open(shell)).keys()).some(r=>r.url.endsWith('.wasm') || r.url.includes('duckdb-'))
+      if (!shell) return false
+      const cache = await caches.open(shell)
+      for (const asset of ['/manifest.webmanifest','/icon-192.png','/icon-512.png'])
+        if (!await cache.match(asset)) return false
+      return !(await cache.keys()).some(r=>r.url.endsWith('.wasm') || r.url.includes('duckdb-'))
     }''')
+    page.get_by_role('link',name='Help and Documentation').click()
+    click('Check this browser')
+    expect(page.get_by_role('status')).to_have_text('Matching assets: missing')
+    assets = ['/assets/' + f.name for f in Path('node_modules/.tmp/licensing-browser/assets').iterdir()
+              if f.suffix == '.wasm' or f.name.startswith(('duckdb-', 'database-'))]
+    assert len(assets) >= 3
+    page.evaluate('''async paths => {
+      for (const path of paths) {
+        const response = await fetch(path)
+        if (!response.ok) throw Error('Asset unavailable')
+        await response.arrayBuffer()
+      }
+    }''', assets)
+    click('Check this browser')
+    expect(page.get_by_role('status')).to_have_text('Matching assets: present')
+    assert page.evaluate('''async () => {
+      const shell = (await caches.keys()).find(k=>k.startsWith('rd-shell-'))
+      const cache = await caches.open(shell)
+      return cache.delete((await cache.keys()).find(r=>r.url.endsWith('.wasm')))
+    }''')
+    click('Check this browser')
+    expect(page.get_by_role('status')).to_have_text('Matching assets: missing')
+    page.go_back()
+    verified()
     page.context.set_offline(True)
+    expect(page.get_by_text('Offline. Matching requires',exact=False)).to_be_visible()
     page.reload(wait_until='networkidle')
     verified()
     click('Devices')

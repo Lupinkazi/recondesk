@@ -1,6 +1,7 @@
 import { outcomes, type Single } from '../review/service.ts'
 import { check } from '../matching/engine.ts'
-import type { Category, Job, ReportManifest } from './report.ts'
+import { settlementChecks } from '../matching/settlements.ts'
+import type { CsvChoice, Job, ReportManifest } from './report.ts'
 
 const fields = [
   'Transaction ID',
@@ -47,8 +48,11 @@ const eventFields = [
   'ledgerNormalization',
   'version',
 ] as const
-export function headers(c: Category) {
+export function headers(c: CsvChoice) {
   switch (c) {
+    case 'Settlement checks':
+      return ['Check version', 'Approval', 'Explanation', 'Reference', 'Date', 'Currency', 'Direction',
+        'Bank magnitude', 'Ledger magnitude', 'Absolute residual', 'Larger side', 'Bank sources', 'Ledger sources']
     case 'Matched':
     case 'Needs Review':
       return [
@@ -83,8 +87,18 @@ export function headers(c: Category) {
       ]
   }
 }
-export function* rows({ s, sources }: Job, c: Category): Generator<string[]> {
+export function* rows({ s, sources }: Job, c: CsvChoice): Generator<string[]> {
   const r = s.result
+  if (c === 'Settlement checks') {
+    const refs = (items: Single[]) => JSON.stringify(items.map(({row}) =>
+      [row.id, row.sourceRowNumber, row.amount!.canonical]))
+    for (const x of settlementChecks(r)) {
+      const row = x.bank[0].row
+      yield [x.version, x.approval, x.explanation, row.reference ?? '', row.transactionDate!.date,
+        row.currencyCode!, row.direction, x.value, x.ledgerValue, x.residual, x.larger, refs(x.bank), refs(x.ledger)]
+    }
+    return
+  }
   if (c === 'Audit Trail') {
     for (const e of s.events)
       yield eventFields.map((k) => (Array.isArray(e[k]) ? JSON.stringify(e[k]) : String(e[k] ?? '')))
@@ -179,7 +193,7 @@ export function csvLine(values: string[]) {
       .join(',') + '\r\n'
   )
 }
-export function csv(job: Job, c: Category, m: ReportManifest) {
+export function csv(job: Job, c: CsvChoice, m: ReportManifest) {
   const { recordCounts, finalizationSnapshotId, finalizedAt, ...metadata } = m
   const provenance = {
     ...metadata,
@@ -187,7 +201,8 @@ export function csv(job: Job, c: Category, m: ReportManifest) {
     finalizedAt: finalizedAt ?? '',
     openTasks: recordCounts['Open tasks (pairs, groups, records)'],
     unacknowledged: recordCounts['Unacknowledged records'],
-    notice: job.s.snapshot ? 'Final statement' : 'Working results may change',
+    notice: c === 'Settlement checks' ? 'Advisory only; not posted. Same normalized reference, date, currency and direction. Sources: ID, row, amount.'
+      : job.s.snapshot ? 'Final statement' : 'Working results may change',
   }
   const suffix = Object.values(provenance).map((v) =>
     Array.isArray(v) ? JSON.stringify(v) : String(v ?? ''),

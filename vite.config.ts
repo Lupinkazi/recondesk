@@ -132,6 +132,7 @@ export default defineConfig({
           "/index.html",
           "/recondesk.svg",
           "/comparison.svg",
+          "/manifest.webmanifest", "/icon-192.png", "/icon-512.png",
           ...Object.keys(bundle)
             .filter((k) => k.startsWith("assets/"))
             .map((k) => "/" + k),
@@ -142,7 +143,20 @@ export default defineConfig({
           source: `
 const files=${JSON.stringify(urls)}
 const version='rd-shell-${version}-${built}'
-self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.filter(path=>!path.endsWith('.wasm')&&!path.includes('duckdb-')&&!path.includes('/database-'))))))
+const matching=files.filter(path=>path.endsWith('.wasm')||path.includes('duckdb-')||path.includes('/database-'))
+self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.filter(path=>!matching.includes(path))))))
+self.addEventListener('message', event=>{
+  const port=event.ports[0]
+  if(event.data!=='matching-assets-v1'||!port)return
+  event.waitUntil((async()=>{
+    try{
+      const keys=await (await caches.open(version)).keys()
+      const urls=new Set(keys.map(request=>request.url))
+      const complete=matching.some(p=>p.endsWith('.wasm'))&&matching.some(p=>p.includes('.worker-'))&&matching.some(p=>p.includes('/database-'))
+      port.postMessage(!complete?'unknown':matching.every(p=>urls.has(new URL(p,self.location.origin).href))?'present':'missing')
+    }catch{port.postMessage('unknown')}
+  })())
+})
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rd-shell-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url)
@@ -151,7 +165,7 @@ self.addEventListener('fetch',event=>{
  if(files.includes(path))event.respondWith(caches.open(version).then(cache=>cache.match(path)).then(async hit=>{
    if(hit)return hit
    const response=await fetch(event.request)
-   if(response.ok&&!response.headers.get('content-type')?.includes('text/html')){
+   if(response.status===200&&!response.redirected&&!response.headers.get('content-type')?.includes('text/html')&&(!path.endsWith('.wasm')||response.headers.get('content-type')?.startsWith('application/wasm'))){
      try{await (await caches.open(version)).put(path,response.clone())}catch{/* Storage pressure must not prevent matching. */}
    }
    return response

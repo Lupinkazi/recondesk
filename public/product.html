@@ -1,33 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
 <title>ReconDesk | Local bank reconciliation</title>
-<link rel="stylesheet" href="/product.css">
-<link rel="icon" href="/recondesk.svg">
-</head>
+<meta name="description" content="Compare bank statements with your ledger, investigate differences and export reports without uploading your financial files.">
+<link rel="icon" href="/recondesk.svg"><link rel="stylesheet" href="/product.css">
+<script defer src="/product.js"></script></head>
 <body>
-<header><strong><img src="/recondesk.svg" width="32" height="32" alt="">ReconDesk</strong><nav><a href="#plans">Pricing</a><a href="#help">FAQ</a><a href="/">Open app</a></nav></header>
-<main>
-<section class="hero">
-<div><h1>Professional financial reconciliation. Your data stays on your device.</h1>
-<p>Compare bank statements with your ledger, resolve discrepancies and document each decision. Built for bookkeepers, accountants and small finance teams.</p>
-<a class="start" href="/?page=new">Start a reconciliation</a></div>
-<figure><a href="/review.png"><img src="/review.png" alt="Open a full-size example of the review workspace with synthetic bank and ledger entries"></a><figcaption>Review workspace · Synthetic example</figcaption></figure>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/product.html"><img src="/recondesk.svg" alt="" width="38" height="38">ReconDesk</a>
+<button id="toggle" aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links" aria-label="Main"><a href="/guide/features/">Features</a><a href="/guide/workflow/">How it works</a><a href="/guide/pricing/">Pricing</a><a href="/guide/security/">Security</a><a href="/guide/docs/">Docs</a></nav>
+<a class="primary" href="/guide/demo/">Try the demo <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<div><div class="eyebrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg> Local-first bank reconciliation</div>
+<h1>Reconcile with confidence.<br>Keep control of your data.</h1>
+<p>Compare bank statements with your ledger, investigate differences and export reports. ReconDesk processes financial files in your browser. You choose where to save reports and encrypted backups.</p>
+<div class="actions"><a class="primary" href="/guide/demo/">Try the interactive demo <span aria-hidden="true">→</span></a><a href="#workflow">How it works</a></div></div>
+<!-- example -->
+<section class="example" aria-labelledby="example-title">
+<div class="top"><h2 id="example-title">Statement comparison</h2><small>Synthetic data</small></div>
+<div class="pair headings"><b>Bank statement</b><b>Ledger</b></div>
+<div id="rows"></div>
+<p role="status" id="result">Compare three sample entries in USD.</p>
+<button class="primary" id="match">Find exact matches</button>
+<noscript>Enable JavaScript to compare these sample entries.</noscript>
 </section>
-<section><h2>From two files to a signed-off report</h2>
-<ol><li><b>Map the columns</b>Choose CSV or XLSX files. Confirm dates, separators and what debit means on each side.</li>
-<li><b>Review the differences</b>Check exact matches first. Compare ambiguous entries, inspect duplicates and record exceptions.</li>
-<li><b>Keep the evidence</b>Finalize the review. Export PDF, Excel or CSV and save a revision in your encrypted local vault.</li></ol></section>
-<section id="plans"><h2>One-time pricing</h2>
-<p>Planned USD prices for one user. Checkout is closed. No subscription required for perpetual use of the purchased major version.</p>
-<dl><dt>Personal · $39</dt><dd>One client workspace, two browser activations.</dd>
-<dt>Professional · $99</dt><dd>Multiple clients, reusable mapping and normalization templates, three browser activations.</dd></dl></section>
-<section id="help"><h2>Frequently asked questions</h2>
-<details open><summary>What leaves my device?</summary>Financial files are processed locally. Licensing uses limited purchase, activation and recovery metadata. A separate provider handles payment. Exports are not encrypted by the vault.</details>
-<details><summary>Can I recover my work?</summary>Save a revision and download an encrypted backup before changing browsers or clearing site data. Keep the passphrase separately. Licence recovery cannot unlock your vault.</details>
-<details><summary>What do I need?</summary>Use a current desktop browser with WebAssembly, Web Crypto, workers, downloads and IndexedDB enabled. Allow storage for archives and memory for large workbooks. Test your file formats before relying on results.</details>
-<details><summary>How do I get support?</summary>For preview support, contact the person who provided your build. Include your browser version and a synthetic example, never your statement, backup or passphrase. Public contact details are pending.</details>
-</section></main></body></html>
+<!-- /example -->
+</div>
+<section class="band" id="workflow"><div class="wrap"><h2>From two files to a reviewed report</h2>
+<ol class="columns"><li><h3>Import your records</h3>Choose trusted CSV or XLSX files. Preview source rows and confirm dates, amounts and direction.</li>
+<li><h3>Investigate differences</h3>Compare exact matches. Review duplicates, timing differences and outstanding transactions.</li>
+<li><h3>Keep the evidence</h3>Export PDF, Excel or CSV. Save an encrypted revision to revisit the decisions behind your report.</li></ol>
+<figure><a href="/review.png"><img loading="lazy" src="/review.png" alt="Enlarge the ReconDesk review workspace showing synthetic transactions and exception filters"></a><figcaption>Review workspace · Synthetic example</figcaption></figure></div></section>
+<div class="wrap split"><section><h2>Your files stay local</h2><p>ReconDesk runs matching and reporting in your browser. An optional encrypted vault holds saved work. Download a backup before changing browsers.</p><a href="/guide/security/">What the vault protects</a></section>
+<section><h2>Built for the month-end review</h2><p>Bookkeepers can trace differences to source rows. Firms can separate client work. Finance teams can share exported reports without handing over a vault.</p><a href="/guide/solutions/">Explore workflows</a></section></div>
+<section class="band" id="plans"><div class="wrap"><h2>One-time pricing</h2>
+<p>Planned USD prices per named user. Perpetual use of eligible v1 builds, with 12 months of updates. Checkout is closed.</p>
+<div class="split"><div><h3>Personal · $39</h3>One client, two activated browsers.</div><div><h3>Professional · $99</h3>Multiple clients, reusable templates and three activated browsers.</div></div>
+<a href="/guide/pricing/">Compare editions</a></div></section>
+<section class="wrap article" id="help"><h2>Frequently asked questions</h2>
+<details><summary>Can I work offline?</summary>On a configured build, run matching online first. Test offline reload and export before disconnecting. Browser caches can be evicted.</details>
+<details><summary>Can I restore a lost vault?</summary>Only with your encrypted backup and passphrase. A licence reset cannot recover either.</details>
+<details><summary>Does a match prove the books balance?</summary>No. Check opening and closing balances, outstanding items and control totals separately for each currency.</details>
+<div class="actions"><a class="primary" href="/guide/demo/">Try the demo</a><a href="/guide/faq/">More questions</a></div></section>
+</main>
+<footer><div class="wrap"><strong>ReconDesk</strong><nav aria-label="Footer">
+<a href="/guide/features/">Features</a><a href="/guide/workflow/">How it works</a><a href="/guide/solutions/">Solutions</a><a href="/guide/pricing/">Pricing</a><a href="/guide/demo/">Demo</a><a href="/guide/security/">Security and privacy</a><a href="/guide/docs/">Documentation</a><a href="/guide/faq/">FAQ</a><a href="/guide/releases/">Release notes</a><a href="/guide/about/">About</a><a href="/guide/support/">Contact and support</a><a href="/guide/privacy/">Privacy policy</a><a href="/guide/terms/">Terms of service</a><a href="/guide/licence/">Licence agreement</a><a href="/guide/refunds/">Refund policy</a><a href="/guide/updates/">Update policy</a></nav>
+<small>Preview · No live sales. Policies are drafts pending review.</small></div></footer>
+</body></html>

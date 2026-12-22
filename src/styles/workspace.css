@@ -129,3 +129,65 @@ body:has(.workspace dialog[open]) { overflow: hidden; }
   .topbar .card-heading { font-size: 14px; line-height: 18px; }
   .local-status { font-size: 12px; }
 }
+
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.workspace[data-density="compact"] table :is(td, th) { padding-block: 5px; }
+.workspace[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b1320;
+  --surface: #142136;
+  --text: #f1f5fb;
+  --subtle: #c3d0e3;
+  --secondary-text: #b1c1d8;
+  --control-border: #8297b5;
+  --border: #364965;
+  --primary: #91c4ff;
+  --primary-hover: #c1ddff;
+  --danger: #ffb2b2;
+  --error-text: var(--danger);
+  --warning-text: #ffda91;
+  color: var(--text);
+  background: var(--page);
+}
+.workspace[data-theme="dark"] .tone-success { --ink: #96efbd; }
+.workspace[data-theme="dark"] .tone-warning { --ink: var(--warning-text); }
+.workspace[data-theme="dark"] .tone-danger { --ink: var(--error-text); }
+.workspace[data-theme="dark"] .tone-information { --ink: #a2dfff; }
+.workspace[data-theme="dark"] .rd-secondary { background: var(--wash); }
+.workspace[data-theme="dark"] .rd-danger:enabled:hover { background: #ffd4d4; }
+@media (forced-colors: active) {
+  .workspace :is([aria-current="page"], button[aria-pressed="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
+}
+
+.import-card details > summary {
+  min-height: 36px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.import-card details fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding-block: 12px;
+}
+.import-card details fieldset label { display: grid; gap: 4px; min-width: 0; }
+.import-card details fieldset :is(input, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: inherit;
+  color: inherit;
+}
+.import-card details fieldset :is(button, a) { cursor: pointer; text-decoration: underline; }

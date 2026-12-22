@@ -11,3 +11,7 @@
 ## Block 14 review
 
 Local dependency and browser evidence does not close the combined release items above. [Current gate record](FINAL_PRODUCTION_READINESS_REPORT.md). Do not mark release, payment or remote checks complete from local tests. Unresolved checks retain their original acceptance conditions.
+
+## International staging checkpoint — 2026-12-21
+
+Do not promote on local checks alone. Require protected host checks, approved D1 migration, offline version transition, rollback drill, financial review and independent commercial approval. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

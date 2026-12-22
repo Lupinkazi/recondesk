@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ImportError, limits, validate } from './limits'
-import type { FileRole, ImportedDataset, ImportStatus, Response, Sheet } from './model'
+import type { CsvDelimiter, FileRole, ImportedDataset, ImportStatus, Response, Sheet } from './model'
 
 interface Slot {
   status: ImportStatus
@@ -11,6 +11,8 @@ interface Slot {
 }
 
 export function useFileImport(role: FileRole) {
+  const [profile, setProfile] = useState<import('../normalization/importProfiles').Profile>()
+  const [delimiter, setDelimiter] = useState<CsvDelimiter>('auto')
   const [slot, setSlot] = useState<Slot>({ status: 'idle' })
   const active = useRef<Worker | null>(null)
   const timeout = useRef<number | undefined>(undefined)
@@ -58,7 +60,7 @@ export function useFileImport(role: FileRole) {
         }
       }
       watch()
-      worker.postMessage({ file, role })
+      worker.postMessage({ file, role, delimiter })
     } catch (error) {
       fail(error instanceof ImportError ? error.message : 'Could not start import. Retry in a current browser.')
     }
@@ -77,7 +79,7 @@ export function useFileImport(role: FileRole) {
   }
 
   const busy = slot.status === 'validating' || slot.status === 'parsing' || slot.status === 'selecting-worksheet'
-  return { restore:(dataset:ImportedDataset)=>{stop();setSlot({dataset,status:"ready"})}, ...slot, role, busy, start, select, remove, cancel: () => fail('Import cancelled. Select a file to retry.') }
+  return { profile, setProfile, restore:(dataset:ImportedDataset)=>{stop();setSlot({dataset,status:"ready"})}, ...slot, role, busy, delimiter, setDelimiter, start, select, remove, cancel: () => fail('Import cancelled. Select a file to retry.') }
 }
 
 export type FileSlot = ReturnType<typeof useFileImport>

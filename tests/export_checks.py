@@ -48,7 +48,7 @@ def check_exports(page, root, state):
         assert data.startswith(b'PK')
         center.screenshot(path="screenshots/export-workbook.png")
         audit(page, "workbook")
-        for c in ["Matched","Needs Review","Bank Only","Ledger Only","Duplicate Candidates","Ineligible Records","Audit Trail"]:
+        for c in ["Matched","Needs Review","Bank Only","Ledger Only","Duplicate Candidates","Ineligible Records","Settlement checks","Audit Trail"]:
             data=generate("Export "+c,"CSV")
             assert data.startswith(b'\xef\xbb\xbf')
             records=list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))

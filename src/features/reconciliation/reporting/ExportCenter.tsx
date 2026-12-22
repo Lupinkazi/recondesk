@@ -131,7 +131,7 @@ export function ExportCenter({ s, bank, ledger }: Sources & Pick<Job, 's'>) {
       'CSV',
       'Transaction and Exception Data',
       'Download individual machine-readable reconciliation datasets.',
-      categories
+      [...categories, 'Settlement checks' as const]
         .filter((c) => c !== 'Audit Trail' && c !== 'Exceptions')
         .map((c) => action(c, 'Export ' + (c === 'Ineligible' ? 'Ineligible Records' : c))),
     ],

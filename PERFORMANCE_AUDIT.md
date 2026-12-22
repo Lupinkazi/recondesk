@@ -38,3 +38,30 @@ Raw 39,362,651 bytes; gzip level 9 package 8,730,849, Brotli quality 5 local est
 
 ### Actual local Pages emulator HTTP responses
 Wrangler 4.176.0 GET of the packaged WASM with Accept-Encoding: br, gzip returned Content-Encoding: br and 7,261,668 body bytes. With gzip alone it returned 8,779,312 bytes. Both decoded byte-for-byte to the original. These are HTTP response bodies without headers, not production edge measurements.
+
+## Phase B local checkpoint — 2026-12-21
+
+Same three-column synthetic harness and original sizes, CSV / XLSX / normalization milliseconds: 1k 6/102/29, 10k 34/283/181, 100k 157/2371/1355. Parser worker 968,914 bytes (+311). See [baseline](RELEASE_GATE_REGISTER.md). Single runs cannot establish a speedup.
+
+Extended harness now verifies scale and an independent arithmetic-series USD cents total for each source. Concurrent browser run: 1k 7/136/58, 10k 63/616/249, 50k 84/1218/656, 100k 154/2440/1587. The 10k variance warrants controlled repeated measurements; no performance gate closed. Wide-file peak memory and constrained hardware remain outstanding.
+
+## Structural preflight (Phase B)
+
+Node 24.21.0, single Windows samples. CSV / XLSX / normalize both, milliseconds:
+
+Rows | Three columns | Ten columns (--wide)
+---|---|---
+1,000 | 7 / 125 / 27 | 9 / 238 / 36
+10,000 | 24 / 406 / 175 | 49 / 949 / 231
+50,000 | 81 / 1677 / 712 | 138 / 4357 / 706
+100,000 | 155 / 3215 / 1292 | 254 / 7975 / 1239
+
+The extra SAX pass trades CPU for rejecting large ranges before materialization. At 100k narrow, 3215 ms versus 2371 ms before preflight and 3025 ms at baseline. Not a median or device memory measurement. Both fixtures independently checked each source against 500,005,100,000 USD cents at 100k.
+
+### Follow-up after regional CSV changes
+
+Repeated single local samples at 100k, CSV / XLSX / both normalizations (ms): narrow 153 / 2979 / 1263; wide 252 / 8004 / 1275. Both scripts passed independent financial controls at 1k, 10k, 50k and 100k. Not a statistically controlled speed comparison. Browser peak RSS and constrained-device ceilings still unverified.
+
+## International staging checkpoint — 2026-12-21
+
+Four-size timings, separate advanced fixture, RSS limitations and review gaps are recorded in the latest evidence. No new file limits. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

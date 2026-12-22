@@ -301,8 +301,8 @@ function Settings({ v, data }: { v: Vault; data: Workspace }) {
     </>
   )
 }
-export function VaultBar({ v }: { v: Vault }) {
-  const [tab, open] = useState('')
+export function VaultBar({ v, initial = '' }: { v: Vault; initial?: string }) {
+  const [tab, open] = useState(initial)
   const { data, client, active } = v
   const mode = v.exists ? 'Unlock Local Vault' : 'Create Local Vault'
   const templates = data?.templates.filter((t) => t.client === client) ?? []

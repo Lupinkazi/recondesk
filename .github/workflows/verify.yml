@@ -1,0 +1,50 @@
+name: Verify private release candidate
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global npm@11.12.1
+      - run: npm ci
+      - run: npx tsc -b --force
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:site
+      - run: npm sbom --omit=dev --sbom-format cyclonedx > runner-sbom.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.64.1 pymupdf==2.2
+          python -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/a11y" --no-audit --ignore-scripts axe-core
+      - name: Synthetic browser checks
+        env:
+          RECON_BROWSER: chromium
+          RECON_URL: http://localhost:4186
+        run: |
+          export AXE_PATH="$RUNNER_TEMP/a11y/node_modules/axe-core/axe.min.js"
+          python -B tests/site_browser.py
+          python -B tests/stage.py &
+          preview=$!
+          trap 'kill "$preview"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent "$RECON_URL/" > /dev/null
+          python -B tests/import_browser.py
+          python -B tests/help_browser.py
+          python -B tests/appearance_browser.py
+          RECON_DARK=1 RECON_JOURNEY=1 python -B tests/archive_browser.py
+          node tests/licensing-browser.mjs
+      - run: node scripts/package.mjs --pages
+      - run: node scripts/verify-pages.mjs
+      - run: npm audit --audit-level=moderate

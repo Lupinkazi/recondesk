@@ -1,3 +1,5 @@
+import { histories, emptyFilters } from './history'
+import type { Page } from '../../app/navigation'
 import { useState } from 'react'
 import type { Vault } from './useVault'
 import { saveArchive, manage, readArchive, assertCurrent, type Capture } from './archive'
@@ -143,31 +145,62 @@ function Restore({ v }: { v: Vault }) {
 export function ArchiveCenter({
   v,
   capture,
+  page,
   load,
 }: {
   v: Vault
+  page: Page
   capture?: Capture
   load: (c: Capture) => void
 }) {
-  const [tab, open] = useState(''),
+  const [month, setMonth] = useState('')
+  const [period, setPeriod] = useState<{ month: string; tokens: Set<string> }>()
+  const [history, setHistory] = useState<{ token: string; reports: Capture['s']['reports'] }>()
+  const [filters, setFilters] = useState(emptyFilters)
+  const [tab, open] = useState(page === 'backup' ? 'Backup Center' :
+    ['history', 'queue', 'reports'].includes(page) ? 'Saved Reconciliations' : ''),
     [name, rename] = useState(''),
     [unassigned, allow] = useState(false)
-  const [quota, estimate] = useState(''),
-    [download, stamp] = useState('No download this session')
+  const [quota, estimate] = useState('')
+  const { download, recordDownload: stamp } = v
   const data = v.data
   if (!data) return <div className="vault archive">{v.exists !== undefined && <Restore v={v} />}</div>
   const list = data.archives ?? [],
     ids = [...new Set(list.map((a) => a.id))]
+  const visible = tab === 'Saved Reconciliations' ? histories(list, filters, page === 'queue')
+    .filter(rows => !period || period.tokens.has(rows.at(-1)!.token)) : []
+  function scanPeriod() {
+    v.operation(async (session, live, progress) => {
+      const tokens = new Set<string>()
+      const groups = histories(list)
+      for (const [index, rows] of groups.entries()) {
+        if (!live()) throw Error('Vault locked')
+        progress('Checking transaction dates ' + (index + 1) + ' of ' + groups.length)
+        const latest = rows.at(-1)!
+        const { s } = await readArchive(session, latest)
+        const { bank, ledger } = s.result.input
+        if ([bank, ledger].some(side => side.data.rows.some(row =>
+          row.transactionDate?.calendar === 'AD' && row.transactionDate.date.startsWith(month + '-')
+        ))) tokens.add(latest.token)
+      }
+      await assertCurrent(session)
+      return { text: 'Latest revisions checked.', done: () => setPeriod({ month, tokens }) }
+    })
+  }
   const current = list.findLast((a) => a.session === capture?.s.session && a.client === v.client)
   const client = (id: string) => data.clients.find((c) => c.id === id)?.name ?? 'Unassigned'
   const total = list.reduce((n, a) => n + a.bytes, 0)
-  function show(a: Revision) {
+  function show(a: Revision, reportsOnly = false) {
     v.operation(async (s) => {
       const c = await readArchive(s, a)
       await assertCurrent(s)
       return {
         text: 'Verified revision ' + a.revision,
         done: () => {
+          if (reportsOnly) {
+            setHistory({ token: a.token, reports: c.s.reports })
+            return
+          }
           if (!confirm('Replace the current workspace? Unsaved changes will be lost.')) return
           v.select(a.client)
           load(c)
@@ -261,9 +294,28 @@ export function ArchiveCenter({
               <p>Complete matching to save a reconciliation.</p>
             )}
             {!ids.length && <p>No saved reconciliations yet.</p>}
-            {ids.map((id) => {
-              const rows = list.filter((a) => a.id === id),
-                a = rows.at(-1)!
+            {!!ids.length && <div className="rail">
+              <label>Search archives<input type="search" value={filters.query} onChange={e=>setFilters({...filters,query:e.target.value})}/></label>
+              <label>Filter by client<select value={filters.client} onChange={e=>setFilters({...filters,client:e.target.value})}>
+                <option value="">All clients</option>{data.clients.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+              </select></label>
+              <label>Latest status<select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}>
+                <option value="">All statuses</option>{[...new Set(list.map(a=>a.status))].map(status=><option key={status}>{status}</option>)}
+              </select></label>
+              {(['from','to'] as const).map(key=><label key={key}>Saved {key} (UTC)<input type="date" value={filters[key]} onChange={e=>setFilters({...filters,[key]:e.target.value})}/></label>)}
+              {page === 'history' && <>
+                <label>Transaction month (AD)<input type="month" value={month} onChange={e=>{
+                  setMonth(e.target.value)
+                  setPeriod(undefined)
+                }}/></label>
+                <button disabled={!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)} onClick={scanPeriod}>Check transaction month</button>
+                <p>{period ? 'Showing ' + period.month + ' on either source.' : 'Checks dated rows in each latest revision. Large archives may take time.'}</p>
+              </>}
+              <button onClick={()=>{setFilters(emptyFilters);setMonth('');setPeriod(undefined)}}>Clear filters</button>
+            </div>}
+            {!!ids.length && !visible.length && <p role="status">No archives match this view.</p>}
+            {visible.map(rows => {
+              const a = rows.at(-1)!, id = a.id
               return (
                 <article key={id} className="item">
                   <strong>
@@ -318,6 +370,14 @@ export function ArchiveCenter({
                       <p key={x.token}>
                         <button onClick={() => show(x)}>Open revision {x.revision}</button> {date(x.saved)} ·{' '}
                         {x.status}
+                        {page === 'reports' && <>
+                          <button onClick={() => show(x, true)}>Report history for revision {x.revision}</button>
+                          {history?.token === x.token && <span role="status">
+                            {history.reports?.length ? history.reports.map(r =>
+                              <span key={r.reportId}><br />{r.reportId} · {r.reportCategories.join(', ')} · {r.exportFormat} · {r.reportStatus} · {new Date(r.generatedAt).toLocaleString()}</span>
+                            ) : 'No reports recorded in this revision.'}
+                          </span>}
+                        </>}
                       </p>
                     ))}
                   </details>

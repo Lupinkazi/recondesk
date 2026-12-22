@@ -7,12 +7,13 @@ import {
 import { normalize } from "../src/features/reconciliation/normalization/engine.ts";
 import { defaults } from "../src/features/reconciliation/normalization/values.ts";
 import assert from "node:assert/strict";
-for (const n of [1000, 10000, 100000]) {
+for (const n of [1000, 10000, 50000, 100000]) {
   const book = new ExcelJS.Workbook();
   const rows = Array.from({ length: n }, (_, i) => [
     "2024-02-29",
     String(i + 1) + ".01",
     "USD",
+    ...(process.argv.includes("--wide") ? ["INV-001", "Synthetic supplier", "Transfer", "Branch", "REF", "Cleared", "A"] : []),
   ]);
   book.addWorksheet("Ledger").addRows(rows);
   const bytes = Uint8Array.from(await book.xlsx.writeBuffer()).buffer;
@@ -55,10 +56,15 @@ for (const n of [1000, 10000, 100000]) {
       r.rows.every(
         (row, i) =>
           row.amount?.coefficient === String(i + 1) + "01" &&
+          row.amount.scale === 2 &&
           row.currencyCode === "USD" &&
           row.direction === "inflow",
       ),
     );
+    // USD 1.01 through n.01, independently summed in cents for each source.
+    const count = BigInt(n);
+    const expected = 50n * count * (count + 1n) + count;
+    assert.equal(r.rows.reduce((sum, row) => sum + BigInt(row.amount.coefficient), 0n), expected);
   }
   console.log(
     n,

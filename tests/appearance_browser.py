@@ -1,0 +1,36 @@
+"""Local appearance choices never change imported values or persist to storage."""
+from playwright.sync_api import sync_playwright, expect
+from accessibility_checks import audit
+from browser_engine import launch
+
+with sync_playwright() as pw:
+    browser = launch(pw)
+    page = browser.new_page(color_scheme='dark', viewport={'width': 1280, 'height': 900})
+    page.goto('http://localhost:4186/?page=settings', wait_until='networkidle')
+    root = page.locator('.workspace')
+    expect(root).to_have_attribute('data-theme', 'dark')
+    audit(page, 'dark settings')
+    page.emulate_media(color_scheme='light')
+    expect(root).to_have_attribute('data-theme', 'light')
+    page.get_by_label('Color scheme').select_option('dark')
+    page.get_by_label('Table density').select_option('compact')
+    page.get_by_role('link', name='New Reconciliation').click()
+    page.locator('input[type=file]').first.set_input_files(dict(name='test.csv', mimeType='text/csv', buffer=b'id,value\n0001,1.00'))
+    cell = page.get_by_role('cell', name='0001', exact=True)
+    expect(cell).to_have_css('padding-top','5px')
+    expect(root).to_have_attribute('data-theme', 'dark')
+    audit(page, 'compact dark preview')
+    page.go_back()
+    page.get_by_label('Table density').select_option('comfortable')
+    page.go_forward()
+    expect(cell).to_have_css('padding-top','8px')
+    assert page.evaluate('!localStorage.length && !sessionStorage.length')
+    page.emulate_media(forced_colors='active')
+    expect(page.locator('nav a[aria-current]:visible')).to_have_css('outline-style','solid')
+    page.set_viewport_size({'width': 320, 'height': 720})
+    page.go_back()
+    expect(page.get_by_label('Color scheme')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.reload()
+    expect(root).to_have_attribute('data-theme', 'light')
+    browser.close()

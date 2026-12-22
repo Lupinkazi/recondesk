@@ -28,7 +28,7 @@
 .rv-stats,
 .rv-panel,
 .rv article {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -41,7 +41,7 @@
   background: var(--border);
 }
 .rv-stats div {
-  background: white;
+  background: var(--surface);
   padding: 14px;
 }
 .rv-stats strong {
@@ -65,7 +65,7 @@
 }
 .rv nav button:hover,
 .rv tbody tr:hover {
-  background: #eff6ff;
+  background: var(--wash);
 }
 .rv-panel,
 .rv article {
@@ -85,7 +85,7 @@
   display: block;
   border: 1px solid var(--control-border);
   border-radius: 7px;
-  background: white;
+  background: var(--surface);
   padding: 8px;
   min-height: 42px;
   width: 100%;
@@ -120,7 +120,7 @@
   background: var(--page);
 }
 .rv .rv-warn {
-  color: #92400e;
+  color: var(--warning-text, #92400e);
 }
 .rv dialog {
   margin: auto;
@@ -183,3 +183,15 @@
     min-height: 44px;
   }
 }
+
+.balance-checks fieldset {
+  min-inline-size: 0;
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.balance-checks legend { font-weight: 650; }
+.balance-checks label { min-width: 0; flex: 1 1 210px; }
+.balance-checks input { display: block; max-width: 100%; width: 100%; }
+.balance-checks [role="status"] { font-variant-numeric: tabular-nums; color: var(--text); }

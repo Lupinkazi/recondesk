@@ -1,3 +1,4 @@
+import { SettlementReview } from './SettlementReview'
 import { useEffect, useRef, useState } from 'react'
 import {
   Button,
@@ -332,6 +333,7 @@ export function MatchingWorkspace(props: Props & { open: () => void }) {
           {m.decisionError && <p role="alert">{m.decisionError}</p>}
           {m.error && <p role="alert">{m.error}</p>}
           {m.result && <Button onClick={props.open}>Open review workspace</Button>}
+          {m.result && m.session && !m.session.snapshot && <SettlementReview key={m.session.session} result={m.result} />}
           {m.result && <Report {...props} result={m.result} />}
         </CardContent>
       </Card>

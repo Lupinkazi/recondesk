@@ -28,3 +28,8 @@ dist-ssr
 .env*
 !.env.example
 .wrangler
+
+/public/guide/
+/dist-site/
+__pycache__/
+*.pyc

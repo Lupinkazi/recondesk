@@ -74,10 +74,10 @@ export default function NewReconciliationPage({
       )}
       <MappingWorkspace bank={bank} ledger={ledger} bankMapping={bankMapping} ledgerMapping={ledgerMapping} />
       {bank.dataset && bankMapping.state.confirmed && (
-        <NormalizationPanel data={bank.dataset} mapping={bankMapping} />
+        <NormalizationPanel profile={bank.profile} data={bank.dataset} mapping={bankMapping} />
       )}
       {ledger.dataset && ledgerMapping.state.confirmed && (
-        <NormalizationPanel data={ledger.dataset} mapping={ledgerMapping} />
+        <NormalizationPanel profile={ledger.profile} data={ledger.dataset} mapping={ledgerMapping} />
       )}
       {bank.dataset && ledger.dataset && (
         <MatchingWorkspace

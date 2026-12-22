@@ -7,6 +7,27 @@ import { openWorkbook, readSheet } from '../src/features/reconciliation/import/x
 import { limits, validate } from '../src/features/reconciliation/import/limits.ts'
 
 const csv = text => parseCsv(new TextEncoder().encode(text).buffer)
+test('explicit CSV separators preserve identifiers, quotes and decimal commas', () => {
+  for (const [choice, d] of Object.entries({comma:',',semicolon:';',tab:'\t',pipe:'|'})) {
+    const text = 'ref'+d+'amount\n"00'+d+'12"'+d+'"1.234,50"'
+    const data = parseCsv(new TextEncoder().encode(text).buffer,choice)
+    assert.deepEqual(data.rows[1].cells, ['00'+d+'12','1.234,50'])
+  }
+  const input = new TextEncoder().encode('a,b\nc,d').buffer
+  assert.match(parseCsv(input,'pipe').warnings[0], /One column/)
+  assert.throws(() => parseCsv(input,'constructor'), /delimiter/)
+  assert.throws(() => csv('a,b\n"a\nb",2\nc,"broken'), /line 4/)
+})
+test('BOM-marked UTF-16 decodes strictly in both byte orders without numeric conversion', () => {
+  const le = Buffer.from('\uFEFFनाम|ID\nमाया|000001','utf16le')
+  for (const bytes of [le, Buffer.from(le).swap16()]) {
+    const data = parseCsv(Uint8Array.from(bytes).buffer,'pipe')
+    assert.deepEqual(data.rows[1].cells, ['माया','000001'])
+    assert.throws(() => parseCsv(Uint8Array.from(bytes.subarray(0,-1)).buffer), /Unreadable/)
+  }
+  assert.throws(() => parseCsv(Uint8Array.from(le.subarray(2)).buffer))
+  assert.throws(() => parseCsv(new Uint8Array([0xff,0xfe,0,0,65,0,0,0]).buffer))
+})
 async function open(book) {
   const buffer = await book.xlsx.writeBuffer()
   return openWorkbook(Uint8Array.from(buffer).buffer)
@@ -103,4 +124,30 @@ test('prefixed SpreadsheetML with absolute table targets preserves transaction t
   }
   const data = readSheet(await openWorkbook(zipSync(parts).buffer), 1)
   assert.deepEqual(data.rows[4].cells, ['<x:keep>', '2,500.00'])
+})
+
+test('XLSX rejects incorrect expansion sizes and checksum, then recovers', async () => {
+  const { zipSync } = await import('fflate')
+  const bytes = zipSync({ 'xl/workbook.xml': new Uint8Array(65536) })
+  const view = new DataView(bytes.buffer)
+  const directory = view.getUint32(bytes.length - 6, true)
+  view.setUint32(directory + 24, 32, true)
+  await assert.rejects(openWorkbook(bytes.buffer), /expansion exceeds/)
+  view.setUint32(directory + 24, 65537, true)
+  await assert.rejects(openWorkbook(bytes.buffer), /Corrupt/)
+  view.setUint32(directory + 24, 65536, true)
+  bytes[directory + 16] ^= 1
+  await assert.rejects(openWorkbook(bytes.buffer), /checksum/)
+  assert.ok((await open(fixture(true))).usable.length)
+})
+
+test('preflight rejects sparse coordinates, oversized ranges, DTD and depth before ExcelJS', async () => {
+  const { checkStructure } = await import('../src/features/reconciliation/import/structure.ts')
+  const check = xml => checkStructure({ 'xl/worksheets/sheet1.xml': new TextEncoder().encode(xml) })
+  for (const part of ['<row r="100001"/>', '<c r="GS1"/>', '<mergeCell ref="A1:D100000"/>',
+    '<dataValidation sqref="A1:B100000 C1:D100000"/>', '<col max="99999"/>', '<x>'.repeat(65) + '</x>'.repeat(65)]) {
+    assert.throws(() => check('<worksheet><c r="A1"/>' + part + '</worksheet>'), /limits|columns|rows/)
+  }
+  assert.throws(() => check('<!DOCTYPE worksheet><worksheet><c r="A1"/></worksheet>'), /limits/)
+  check('<worksheet><row r="100000"><c r="GR100000"/></row></worksheet>')
 })

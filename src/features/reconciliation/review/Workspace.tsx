@@ -1,3 +1,4 @@
+import { BalanceChecks } from './BalanceChecks'
 import {useContext} from 'react'
 import {Preferences} from '../../vault/useVault'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
@@ -692,6 +693,7 @@ export function Workspace(props: Props) {
         )}
       </div>
       <p>Session only. Refresh clears results and audit history. Source files stay unchanged.</p>
+      <BalanceChecks key={s.session} s={s} />
       <div className="rv-stats">
         {Object.entries(summary)
           .filter(

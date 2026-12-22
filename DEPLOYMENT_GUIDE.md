@@ -33,3 +33,19 @@ Wrangler authentication allowed read-only listing. [Redacted discovery](docs/blo
 Local only: [staging build](docs/block14/stage-build.txt), [Pages package hashes](docs/block14/pages-hashes.txt), [sandbox Worker dry run](docs/block14/worker.txt), [fresh local D1](docs/block14/d1.txt), [loopback HTTP](docs/block14/http.txt), [Edge rehearsal](docs/block14/emulator/journey.txt). Wrangler's generated CF_PAGES_URL is not a deployment. Keep this unrestricted local preview off public hosting.
 
 On the designated staging account create or select isolated resources and bind the verified custom hostname. Confirm DNS ownership and a valid certificate chain. Follow the sandbox setup above, with checkout unset until sandbox verification. Check migration history before applying reviewed additive migrations. Verify origin-specific CORS, no-store, malformed-request rejection and synthetic activation on /device, /recover, /verify, /devices, /remove, /resend and /reset. Restrict /support. Test /checkout and /webhook only against the real sandbox. Verify the cold/warm asset hashes, downloads, offline update and [recovery procedure](ROLLBACK_RUNBOOK.md) on the actual host before approving staging.
+
+## Product site separation
+
+Run npm run build:site. Repeat builds accept only expected output paths; use a clean output directory when switching from public to preview. Unexpected files stop the build without deletion. The allowlist creates a standalone marketing artifact. By default it is noindex. Only an approved public build should set PUBLIC_SITE_ORIGIN to its bare HTTPS origin; that generates canonical links, Open Graph metadata, sitemap and crawler access. Validate links and 404 behavior on that origin. Public distribution is blocked pending legal drafts, verified contact, domain and notices. Never expose the workspace dist or unrestricted preview; noindex is not access control. Use separate authenticated staging with no public origin setting. No browser storage migration is implied.
+
+## Staging preflight checkpoint
+
+The [Pages limit](https://developers.cloudflare.com/pages/platform/limits/) is 25 MiB per asset. The [Worker limits](https://developers.cloudflare.com/workers/platform/limits/) list 128 MB isolate memory and 10 ms CPU per HTTP request on Free. Do not equate local decoding with edge CPU compliance. Confirm the actual plan, routes, billable requests and available resources before provisioning.
+
+Run node scripts/verify-pages.mjs after packaging. It checks the local SHA-256 manifest, Worker route, GET decoding, HEAD, MIME, immutable caching and no-store fallback. These checks are not a signature, edge test or rollback rehearsal. Keep the private build behind access control. Verify overlapping tabs, cache loss, prior grants and backup restoration before promoting an offline-shell version.
+
+[Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) lists 100,000 requests per day on Free. Standard includes 10 million monthly requests and 30 million CPU milliseconds before usage overages. Recheck account plan, D1 usage and mail pricing before launch; this is not a capacity or cost guarantee.
+
+## International staging checkpoint — 2026-12-21
+
+Use [controlled staging setup](STAGING_SETUP.md) and [validation](STAGING_VALIDATION_CHECKLIST.md). Remote changes require explicit authorization. [Evidence and open gates](INTERNATIONAL_HANDOVER.md).

@@ -1,4 +1,5 @@
 import Licensing from '../licensing/Licensing'
+import HelpPage from './HelpPage'
 import { ArchiveCenter } from '../features/vault/ArchiveCenter'
 import { defaults } from '../features/vault/storage'
 import { VaultBar } from '../features/vault/Vault'
@@ -9,21 +10,11 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useColumnMapping } from '../features/reconciliation/mapping/useColumnMapping'
 import { useFileImport } from '../features/reconciliation/import/useFileImport'
 import { Icon } from '../components/Icon'
-import { Button } from '../components/ui'
+import { Button, Card, CardContent, Select } from '../components/ui'
 import DashboardPage from '../features/dashboard/DashboardPage'
 import NewReconciliationPage from '../features/reconciliation/NewReconciliationPage'
-import { currentPage, pages, type Page } from './navigation'
+import { currentPage, groups, pages, type Page } from './navigation'
 import '../styles/workspace.css'
-
-const upcoming = [
-  [
-    'Manage',
-    [
-      ['files', 'Reconciliations'],
-      ['reports', 'Reports'],
-    ],
-  ],
-] as const
 
 interface SidebarProps {
   page: Page
@@ -43,27 +34,13 @@ function AppSidebar({ page, close }: SidebarProps) {
         )}
       </div>
       <nav aria-label="Main">
-        <h2>Workspace</h2>
-        {(['overview', 'new', 'license'] as const).map((key) => (
-          <a
-            key={key}
-            href={pages[key].href}
-            aria-current={page === key ? 'page' : undefined}
-            onClick={close}
-          >
-            <Icon name={key === 'license' ? 'shield' : key} />
-            {pages[key].title}
-          </a>
-        ))}
-        {upcoming.map(([group, items]) => (
+        {groups.map(([group, keys]) => (
           <div key={group}>
             <h2>{group}</h2>
-            {items.map(([icon, title]) => (
-              <span key={icon} aria-disabled="true">
-                <Icon name={icon} />
-                {title}
-                <small>Coming Soon</small>
-              </span>
+            {keys.map(key => (
+              <a key={key} href={pages[key].href} aria-current={page === key ? 'page' : undefined} onClick={close}>
+                <Icon name={pages[key].icon} />{pages[key].title}
+              </a>
             ))}
           </div>
         ))}
@@ -78,6 +55,25 @@ function AppSidebar({ page, close }: SidebarProps) {
 
 export default function AppLayout({ page: initialPage }: { page: Page }) {
   const [page, setPage] = useState(initialPage)
+  const [theme, setTheme] = useState('system')
+  const [density, setDensity] = useState('comfortable')
+  const [systemDark, setSystemDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setSystemDark(media.matches)
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+  const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    const sync = () => setOnline(navigator.onLine)
+    window.addEventListener('online', sync)
+    window.addEventListener('offline', sync)
+    return () => {
+      window.removeEventListener('online', sync)
+      window.removeEventListener('offline', sync)
+    }
+  }, [])
   const [openedRevision, resetWorkspace] = useState(0)
   const bank = useFileImport('bank-statement')
   const ledger = useFileImport('accounting-ledger')
@@ -92,6 +88,16 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
       setPage(destination)
     }
   })
+
+  useEffect(() => {
+    if (!v.active) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [v.active])
 
   // Keep the two in-memory slots alive across workspace history entries.
   useEffect(() => {
@@ -112,7 +118,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
       return
     const link = event.target instanceof Element && event.target.closest('a')
     if (!link || link.target || link.hasAttribute('download')) return
-    const next = (['overview', 'new', 'license'] as const).find((key) => pages[key].href === link.getAttribute('href'))
+    const next = (Object.keys(pages) as Page[]).find((key) => pages[key].href === link.getAttribute('href'))
     if (!next) return
     event.preventDefault()
     if (next !== page) {
@@ -133,7 +139,8 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
   }, [])
 
   return (
-    <div className="workspace" onClick={navigate}>
+    <div className="workspace" onClick={navigate} data-density={density}
+      data-theme={theme === 'system' ? (systemDark ? 'dark' : 'light') : theme}>
       <title>{pages[page].title + ' — ReconDesk'}</title>
       <AppSidebar page={page} />
       <dialog className="drawer" ref={drawer} aria-label="Navigation">
@@ -157,10 +164,25 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
           <span className="local-status">Local-first</span>
         </header>
         <main tabIndex={-1}>
-          {page==='license'?<Licensing/>:<>
-          <VaultBar key={v.data ? 'open' : 'locked'} v={v} />
+          {!online && <p role="alert">Offline. Matching requires cached database files. Reconnect if a tool cannot load.</p>}
+          {page==='license'?<Licensing/>:page==='help'?<HelpPage/>:<>
+          {page !== 'overview' && page !== 'new' && <h1 className="page-title">{pages[page].title}</h1>}
+          {page === 'settings' && <Card><CardContent>
+            <h2 className="section-heading">Appearance</h2>
+            <p>Applies until reload. No vault or browser storage needed.</p>
+            <div className="appearance-options">
+              <Select label="Color scheme" value={theme} onChange={event => setTheme(event.target.value)}
+                options={[{value:'system', label:'Use device setting'}, {value:'light', label:'Light'}, {value:'dark', label:'Dark'}]} />
+              <Select label="Table density" value={density} onChange={event => setDensity(event.target.value)}
+                options={[{value:'comfortable', label:'Comfortable'}, {value:'compact', label:'Compact'}]} />
+            </div>
+          </CardContent></Card>}
+          <VaultBar key={v.data ? page : 'locked'} v={v} initial={page==='clients' ? 'Clients' : page==='templates' ? 'Templates' : page==='settings' ? 'Vault Settings' : ''} />
+          {!v.data && page !== 'new' && page !== 'overview' && <p>Create or unlock a vault to view saved work. No saved data is shown while locked.</p>}
+          {page==='reports' && v.data && <p>Expand Revision history to inspect saved report metadata without replacing your work. Open a revision to generate a new report. Downloads are not tracked.</p>}
+          {page==='queue' && v.data && <p>Latest saved revisions with outstanding items. Counts include duplicate groups, not just transactions.</p>}
           <ArchiveCenter
-            key={v.data ? 'library' : 'restore'}
+            key={v.data ? 'archive-' + page : 'restore'} page={page}
             v={v}
             capture={
               matching.session && bank.dataset && ledger.dataset
@@ -203,7 +225,7 @@ export default function AppLayout({ page: initialPage }: { page: Page }) {
                 ledgerMapping={ledgerMapping}
               />
             ) : (
-              <DashboardPage />
+              page === 'overview' ? <DashboardPage v={v} session={matching.session} /> : null
             )}
           </Preferences.Provider></>}
         </main>

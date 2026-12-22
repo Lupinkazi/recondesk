@@ -18,7 +18,7 @@ async function processRequest(request: Request) {
     const buffer = await file.arrayBuffer().catch(() => {
       throw new ImportError('File read failed. Check access and select the file again.')
     })
-    if (ext === 'csv') data = parseCsv(buffer)
+    if (ext === 'csv') data = parseCsv(buffer, request.delimiter)
     else {
       const workbook = await openWorkbook(buffer)
       if (workbook.usable.length > 1) {

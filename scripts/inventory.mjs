@@ -21,7 +21,7 @@ await build({
   build: { outDir: "node_modules/.tmp/inventory" },
 });
 let report =
-  "# Production inventory\n\nOne row per installation. Bundle = observed Vite module or font asset; indirect code inside prebuilt libraries is opaque. No means no independent module observed. Maintenance reflects npm deprecation flags only, not an assurance of support. Findings use npm audit 2026-12-18; inherited flags are not separate advisories.\n\nPackage | Version | Purpose | Relationship | Licence | Upstream | Maintenance | Finding | Bundle\n---|---|---|---|---|---|---|---|---\n";
+  "# Production inventory\n\nOne row per installation. Bundle = observed Vite module or font asset; indirect code inside prebuilt libraries is opaque. No means no independent module observed. Maintenance reflects npm deprecation flags only, not an assurance of support. See DEPENDENCY_SECURITY_AUDIT.md for dated findings.\n\nPackage | Version | Purpose | Relationship | Licence | Upstream | Maintenance | Bundle\n---|---|---|---|---|---|---|---\n";
 let notices =
   "# Third-party notices\n\nIncludes conservative production dependency superset. See also [report and font notices](report-licenses.txt).\n";
 const seen = new Set();
@@ -38,15 +38,6 @@ for (const [path, entry] of Object.entries(lock)) {
           .at(-1)
           .includes("node_modules/"),
     ) || name.startsWith("@fontsource");
-  const finding =
-    {
-      glob: "c6wh-w8c3-cv3g",
-    }[name] ||
-    (["exceljs", "zip-stream", "archiver", "archiver-utils"].includes(
-      name,
-    )
-      ? "Inherited"
-      : "—");
   report +=
     [
       name,
@@ -56,7 +47,6 @@ for (const [path, entry] of Object.entries(lock)) {
       entry.license || (name === "json-bignum" ? "MIT (file)" : "Unknown"),
       pkg.repository?.url || pkg.repository || pkg.homepage || "Not stated",
       entry.deprecated ? "Deprecated" : "Unflagged",
-      finding,
       bundle ? "Yes" : "No",
     ]
       .map((x) => String(x).replace(/[|\n]/g, " "))

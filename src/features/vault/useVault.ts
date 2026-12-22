@@ -14,6 +14,7 @@ export function useVault(active: boolean, go: (destination: 'overview' | 'new') 
   const [notice, notify] = useState('')
   const [busy, wait] = useState(false)
   const [times, stamp] = useState({ created: 0, opened: 0 })
+  const [download, recordDownload] = useState('')
   const [hidden, hide] = useState(false)
   useEffect(() => {
     let live = true
@@ -43,6 +44,7 @@ export function useVault(active: boolean, go: (destination: 'overview' | 'new') 
   function lock() {
     epoch.current++
     session.current = null
+    recordDownload('')
     notify('')
     set(null)
     wait(false)
@@ -106,6 +108,7 @@ export function useVault(active: boolean, go: (destination: 'overview' | 'new') 
       session.current = next
       set(next?.data ?? null)
       mark(!!next)
+      if (!next || !old) recordDownload('')
       if (!next) {
         select('')
         hide(true)
@@ -168,6 +171,8 @@ export function useVault(active: boolean, go: (destination: 'overview' | 'new') 
   }
   return {
     operation,
+    download: download || 'No download since unlock',
+    recordDownload,
     restored: () => {
       lock()
       mark(true)

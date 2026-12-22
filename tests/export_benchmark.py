@@ -5,9 +5,9 @@ import os
 with sync_playwright() as pw:
     browser=launch(pw)
     page=browser.new_page()
-    page.on("pageerror",lambda e: print(e.name))
+    page.on("pageerror",lambda e: print(e.name,e.message,e.stack))
     page.goto(os.getenv("RECON_URL","http://localhost:5174"),wait_until="networkidle")
-    for n in [1000,10000,100000]:
+    for n in [1000,10000,50000,100000]:
         print(n,page.evaluate("""async n=>{
         const {runMatching}=await import('/src/features/reconciliation/matching/database.ts')
         const {configDefaults}=await import('/src/features/reconciliation/matching/engine.ts')

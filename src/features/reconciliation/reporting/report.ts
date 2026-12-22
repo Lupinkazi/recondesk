@@ -13,7 +13,8 @@ export const categories = [
   'Audit Trail',
 ] as const
 export type Category = (typeof categories)[number]
-export type Choice = Category | 'Summary' | 'Detailed'
+export type CsvChoice = Category | 'Settlement checks'
+export type Choice = CsvChoice | 'Summary' | 'Detailed'
 export type Sources = Record<Single['side'], ImportedDataset>
 export type Job = { s: Review; sources: Sources; choice: Choice }
 export const status = (s: Review) =>
@@ -117,7 +118,7 @@ export function manifest({ s, sources, choice }: Job) {
   return {
     reportId: crypto.randomUUID(),
     reconciliationId: s.session,
-    reportVersion: 1,
+    reportVersion: choice === 'Settlement checks' ? 2 : 1,
     generatedAt: new Date().toISOString(),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     reportStatus: status(s),
